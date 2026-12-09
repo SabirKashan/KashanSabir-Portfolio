@@ -1,0 +1,260 @@
+{
+  "slug": "grand-trunk-road",
+  "fetchedAt": "2026-12-09T18:00:08.182Z",
+  "allowlist": [
+    "CC0-1.0",
+    "Public domain",
+    "CC BY-SA",
+    "CC BY"
+  ],
+  "chosen": [
+    {
+      "title": "Busy Grand Trunk Road in India, section Ambala ←→ Delhi 1940s.jpg",
+      "pageid": 1584580,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Busy_Grand_Trunk_Road_in_India,_section_Ambala_%E2%86%90%E2%86%92_Delhi_1940s.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Busy_Grand_Trunk_Road_in_India%2C_section_Ambala_%E2%86%90%E2%86%92_Delhi_1940s.jpg/1280px-Busy_Grand_Trunk_Road_in_India%2C_section_Ambala_%E2%86%90%E2%86%92_Delhi_1940s.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Busy_Grand_Trunk_Road_in_India%2C_section_Ambala_%E2%86%90%E2%86%92_Delhi_1940s.jpg",
+      "width": 1280,
+      "height": 853,
+      "mime": "image/jpeg",
+      "author": "Unknown author Unknown author",
+      "credit": "BBC",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Grand Trunk Road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "A591 road, Lake District - June 2009 Edit 1.jpg",
+      "pageid": 9832159,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:A591_road,_Lake_District_-_June_2009_Edit_1.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/A591_road%2C_Lake_District_-_June_2009_Edit_1.jpg/1280px-A591_road%2C_Lake_District_-_June_2009_Edit_1.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/A591_road%2C_Lake_District_-_June_2009_Edit_1.jpg",
+      "width": 1280,
+      "height": 659,
+      "mime": "image/jpeg",
+      "author": "Diliff",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "This road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/02-A591_road_Lake_District_-_June_2009_Edit_1.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Grand Trunk Road - Bataitala - Howrah 2014-06-15 5142.JPG",
+      "pageid": 33427599,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15_5142.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15_5142.JPG/1280px-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15_5142.JPG",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15_5142.JPG",
+      "width": 1280,
+      "height": 851,
+      "mime": "image/jpeg",
+      "author": "Biswarup Ganguly",
+      "credit": "Own work",
+      "license": "CC BY",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Uttarapatha",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/03-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Aerial view of Chandragiri site and Chandragupta Maurya memorial, Shravanabelagola Karnataka.jpg",
+      "pageid": 62704787,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Chandragiri_site_and_Chandragupta_Maurya_memorial,_Shravanabelagola_Karnataka.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Aerial_view_of_Chandragiri_site_and_Chandragupta_Maurya_memorial%2C_Shravanabelagola_Karnataka.jpg/1280px-Aerial_view_of_Chandragiri_site_and_Chandragupta_Maurya_memorial%2C_Shravanabelagola_Karnataka.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Aerial_view_of_Chandragiri_site_and_Chandragupta_Maurya_memorial%2C_Shravanabelagola_Karnataka.jpg",
+      "width": 1280,
+      "height": 885,
+      "mime": "image/jpeg",
+      "author": "Ms Sarah Welch",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Chandragupta Maurya",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/04-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway.jpg",
+      "pageid": 61783990,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg",
+      "width": 1280,
+      "height": 1222,
+      "mime": "image/jpeg",
+      "author": "Photo Dharma from Sadao, Thailand",
+      "credit": "Detail of: .",
+      "license": "CC BY",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Ashoka",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/05-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Nuvoli N.5.png",
+      "pageid": 19560297,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Nuvoli_N.5.png",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Nuvoli_N.5.png/1280px-Nuvoli_N.5.png",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Nuvoli_N.5.png",
+      "width": 1280,
+      "height": 512,
+      "mime": "image/png",
+      "author": "Yiyi",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "N-5",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/08-Nuvoli_N.5.png.png",
+      "cutout": "torn"
+    }
+  ],
+  "rejected": [
+    {
+      "title": "Trowbridge Road-Grand Trunk Western Railroad Bridge Bloomfield Hills MI A.JPG",
+      "reason": "excluded (\"grand trunk western\")"
+    },
+    {
+      "title": "Trowbridge Road-Grand Trunk Western Railroad Bridge Bloomfield Hills MI B.JPG",
+      "reason": "excluded (\"grand trunk western\")"
+    },
+    {
+      "title": "Renumbered National Highways map of India (Schematic) hilight 19 44.png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Chandragupta Maurya Empire.png",
+      "reason": "too small (400px)"
+    },
+    {
+      "title": "Chandragupta mauryan empire 305 BC.png",
+      "reason": "too small (400px)"
+    },
+    {
+      "title": "Chandragupta Maurya and Bhadrabahu.jpg",
+      "reason": "too small (539px)"
+    },
+    {
+      "title": "Porus meet chandragupta maurya.jpg",
+      "reason": "too small (310px)"
+    },
+    {
+      "title": "India, Chandragupta II, Gupta Period - Coin with Figure of an Archer - 1977.62 - Cleveland Museum of Art.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Chandragupta Maurya Stamp.jpg",
+      "reason": "too small (486px)"
+    },
+    {
+      "title": "Painting of Chandragupta and Cāṇakya.png",
+      "reason": "too small (586px)"
+    },
+    {
+      "title": "Mauryan Empire under Chandragupta Maurya.png",
+      "reason": "too small (512px)"
+    },
+    {
+      "title": "Chandragupta Maurya stamp.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "First century BCE sculpture of Emperor Ashoka found at Amravati.png",
+      "reason": "too small (610px)"
+    },
+    {
+      "title": "Samrat Ashoka Samrajya or Emperor Ashoka Empire Map.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Distant view of Sher Shah Suri tomb - 1870s.jpg",
+      "reason": "too small (600px)"
+    },
+    {
+      "title": "Portrait of Sher Shah Sur. Water colour painting.png",
+      "reason": "too small (342px)"
+    },
+    {
+      "title": "Coin of Sher Shah Suri, Agra Mint, circa 949 AH, INHCRF Coin Museum, Nashik, Maharashtra.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Copper Paisa, mintless type, Sher Shah Suri, INHCRF Coin Museum, Nashik, Maharashtra.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Copper Paisa coin, Sher Shah Suri, circa 1542 , Hijri 948-949.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Silver Coin of Sher Shah Suri, Satgaon Mint, circa 950 AH, INHCRF Coin Museum, Nashik, Maharashtra.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Silver Coin of Sher Shah Suri, Shergarh Mint, circa 950 AH, INHCRF Coin Museum, Nashik, Maharashtra.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "PK Truck on N-5 near Thatta asv2020-02 img2.jpg",
+      "reason": "licence not on the allowlist: FAL"
+    },
+    {
+      "title": "Initial N from Three Stories.jpg",
+      "reason": "too small (168px)"
+    },
+    {
+      "title": "Court hand uppercase N.png",
+      "reason": "too small (240px)"
+    },
+    {
+      "title": "Court hand lowercase N-1.png",
+      "reason": "too small (240px)"
+    },
+    {
+      "title": "Court hand lowercase N-2.png",
+      "reason": "too small (240px)"
+    },
+    {
+      "title": "EB1911 - N - longer limb.png",
+      "reason": "too small (52px)"
+    },
+    {
+      "title": "Regular quadrilateral with n.png",
+      "reason": "too small (284px)"
+    },
+    {
+      "title": "Initial N in Great Essays of All Nations.png",
+      "reason": "too small (185px)"
+    },
+    {
+      "title": "Nitin Gadkari unveiling the plaque to lay the foundation stone for widening of two lane with paved shoulder of Agartala-Udaipur section of NH-44 of 48.20 km length under SARDP-NH, at Amtali.jpg",
+      "reason": "licence not on the allowlist: GODL-India"
+    },
+    {
+      "title": "Sher Shah Suri by Breshna.jpg",
+      "reason": "download failed"
+    },
+    {
+      "title": "Caravanserai between Dafdar and Tashkurgan.jpg",
+      "reason": "download failed"
+    },
+    {
+      "title": "National Highway 44 (India).png",
+      "reason": "download failed"
+    }
+  ]
+}
