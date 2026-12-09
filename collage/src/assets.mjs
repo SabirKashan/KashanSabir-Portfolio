@@ -180,11 +180,20 @@ export async function assets(slug, flags = {}) {
   for (const a of chosen) {
     i++;
     const ext = a.mime === 'image/png' ? 'png' : a.mime === 'image/webp' ? 'webp' : 'jpg';
-    const file = path.join(rawDir, `${String(i).padStart(2, '0')}-${a.title.replace(/[^\w.-]+/g, '_').slice(0, 48)}.${ext}`);
-    if (!exists(file)) {
+    const stem = a.title.replace(/[^\w.-]+/g, '_').slice(0, 48);
+    const file = path.join(rawDir, `${String(i).padStart(2, '0')}-${stem}.${ext}`);
+
+    // An earlier run may already hold this image under a different number: reuse it rather
+    // than ask a rate-limiting host for bytes we have.
+    const already = exists(file) ? file
+      : (fs.existsSync(rawDir) ? fs.readdirSync(rawDir).find((f) => f.replace(/^\d+-/, '') === `${stem}.${ext}`) : null);
+    if (already && already !== file) {
+      fs.renameSync(path.join(rawDir, already), file);
+      log.info(`reused ${a.title.slice(0, 44)}`);
+    } else if (!exists(file)) {
       let buf = null;
       for (const url of [a.sourceUrl, a.fullUrl].filter(Boolean)) {
-        try { buf = await fetchBuffer(url, { tries: 5 }); break; }
+        try { buf = await fetchBuffer(url, { tries: 3, budgetMs: 40000 }); break; }
         catch (e) { log.warn(`${a.title.slice(0, 40)}: ${e.message.split(' — ')[0]}`); }
       }
       if (!buf) { rejected.push({ title: a.title, reason: 'download failed' }); continue; }
@@ -203,6 +212,15 @@ export async function assets(slug, flags = {}) {
     chosen: downloaded, rejected: rejected.slice(0, 40),
   };
   writeJson(path.join(dir, '02-assets.json'), out);
+
+  /* An image on disk with no entry here has no recorded licence or author. It must never
+     be reachable by a later step, so the raw directory is kept to exactly what shipped. */
+  const keep = new Set(downloaded.map((a) => path.basename(a.local)));
+  for (const f of fs.readdirSync(rawDir)) {
+    if (keep.has(f)) continue;
+    fs.rmSync(path.join(rawDir, f), { force: true });
+    log.info(`removed unattributed leftover: ${f.slice(0, 50)}`);
+  }
 
   const creditsText = buildCredits(research, downloaded);
   fs.writeFileSync(path.join(dir, 'CREDITS.txt'), creditsText);

@@ -1,0 +1,86 @@
+{
+  "slug": "grand-trunk-road",
+  "source": "kokoro-chunked",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/03-voice.wav",
+  "duration": 48.499,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "**This road** has been in use for **2,500 years**.",
+      "plain": "This road has been in use for 2,500 years.",
+      "start": 0,
+      "end": 3.2823
+    },
+    {
+      "index": 1,
+      "text": "It runs **3,655 kilometres**, from Kabul to the Bay of Bengal.",
+      "plain": "It runs 3,655 kilometres, from Kabul to the Bay of Bengal.",
+      "start": 3.4623,
+      "end": 8.7553
+    },
+    {
+      "index": 2,
+      "text": "Through **four countries**: Afghanistan, Pakistan, India, Bangladesh.",
+      "plain": "Through four countries: Afghanistan, Pakistan, India, Bangladesh.",
+      "start": 8.9352,
+      "end": 13.1932
+    },
+    {
+      "index": 3,
+      "text": "In the **3rd century BCE** it was called the **Uttarapatha**.",
+      "plain": "In the 3rd century BCE it was called the Uttarapatha.",
+      "start": 13.3732,
+      "end": 16.7148
+    },
+    {
+      "index": 4,
+      "text": "**Chandragupta Maurya** had officials whose only job was its upkeep.",
+      "plain": "Chandragupta Maurya had officials whose only job was its upkeep.",
+      "start": 16.8948,
+      "end": 20.6843
+    },
+    {
+      "index": 5,
+      "text": "**Ashoka** had trees planted, wells dug, and rest-houses built along it.",
+      "plain": "Ashoka had trees planted, wells dug, and rest-houses built along it.",
+      "start": 20.8643,
+      "end": 25.0692
+    },
+    {
+      "index": 6,
+      "text": "**Sher Shah Suri** widened it in the 1500s and added **caravanserais**.",
+      "plain": "Sher Shah Suri widened it in the 1500s and added caravanserais.",
+      "start": 25.2492,
+      "end": 30.3687
+    },
+    {
+      "index": 7,
+      "text": "He called it the **Sadak-e-Azam**. The Mughals called it **Badshahi Sadak**.",
+      "plain": "He called it the Sadak-e-Azam. The Mughals called it Badshahi Sadak.",
+      "start": 30.5487,
+      "end": 34.4092
+    },
+    {
+      "index": 8,
+      "text": "In the **1830s** the East India Company rebuilt it, **a thousand pounds** a mile.",
+      "plain": "In the 1830s the East India Company rebuilt it, a thousand pounds a mile.",
+      "start": 34.5892,
+      "end": 40.5643
+    },
+    {
+      "index": 9,
+      "text": "Kipling called it **a river of life as nowhere else exists in the world**.",
+      "plain": "Kipling called it a river of life as nowhere else exists in the world.",
+      "start": 40.7443,
+      "end": 44.5713
+    },
+    {
+      "index": 10,
+      "text": "Today: the **N-5** in Pakistan, **NH 44** in India.",
+      "plain": "Today: the N-5 in Pakistan, NH 44 in India.",
+      "start": 44.7513,
+      "end": 48.4994
+    }
+  ]
+}

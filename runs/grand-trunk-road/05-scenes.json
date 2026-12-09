@@ -1,0 +1,4991 @@
+{
+  "slug": "grand-trunk-road",
+  "seed": "grand-trunk-road",
+  "aspect": "9x16",
+  "subs": "both",
+  "duration": 52.499,
+  "captions": [
+    {
+      "start": 0,
+      "end": 3.2823,
+      "text": "**This road** has been in use for **2,500 years**.",
+      "textUr": "**یہ سڑک** **ڈھائی ہزار سال** سے زیرِ استعمال ہے۔"
+    },
+    {
+      "start": 3.4623,
+      "end": 8.7553,
+      "text": "It runs **3,655 kilometres**, from Kabul to the Bay of Bengal.",
+      "textUr": "یہ **3,655 کلومیٹر** لمبی ہے — کابل سے خلیجِ بنگال تک۔"
+    },
+    {
+      "start": 8.9352,
+      "end": 13.1932,
+      "text": "Through **four countries**: Afghanistan, Pakistan, India, Bangladesh.",
+      "textUr": "**چار ملکوں** سے گزرتی ہے: افغانستان، پاکستان، بھارت، بنگلہ دیش۔"
+    },
+    {
+      "start": 13.3732,
+      "end": 16.7148,
+      "text": "In the **3rd century BCE** it was called the **Uttarapatha**.",
+      "textUr": "**تیسری صدی قبلِ مسیح** میں اسے **اُتراپتھ** کہا جاتا تھا۔"
+    },
+    {
+      "start": 16.8948,
+      "end": 20.6843,
+      "text": "**Chandragupta Maurya** had officials whose only job was its upkeep.",
+      "textUr": "**چندر گپت موریہ** نے اس کی دیکھ بھال کے لیے الگ محکمہ رکھا تھا۔"
+    },
+    {
+      "start": 20.8643,
+      "end": 25.0692,
+      "text": "**Ashoka** had trees planted, wells dug, and rest-houses built along it.",
+      "textUr": "**اشوک** نے اس کے کنارے درخت لگوائے، کنویں کھدوائے اور سرائیں بنوائیں۔"
+    },
+    {
+      "start": 25.2492,
+      "end": 30.3687,
+      "text": "**Sher Shah Suri** widened it in the 1500s and added **caravanserais**.",
+      "textUr": "**شیر شاہ سوری** نے سولہویں صدی میں اسے چوڑا کیا اور **کارواں سرائیں** بنوائیں۔"
+    },
+    {
+      "start": 30.5487,
+      "end": 34.4092,
+      "text": "He called it the **Sadak-e-Azam**. The Mughals called it **Badshahi Sadak**.",
+      "textUr": "اس نے اسے **سڑکِ اعظم** کہا۔ مغلوں نے اسے **بادشاہی سڑک** کہا۔"
+    },
+    {
+      "start": 34.5892,
+      "end": 40.5643,
+      "text": "In the **1830s** the East India Company rebuilt it, **a thousand pounds** a mile.",
+      "textUr": "**1830 کی دہائی** میں ایسٹ انڈیا کمپنی نے اسے دوبارہ بنایا — **ایک ہزار پاؤنڈ** فی میل۔"
+    },
+    {
+      "start": 40.7443,
+      "end": 44.5713,
+      "text": "Kipling called it **a river of life as nowhere else exists in the world**.",
+      "textUr": "کپلنگ نے اسے **زندگی کا ایسا دریا کہا جو دنیا میں کہیں اور نہیں**۔"
+    },
+    {
+      "start": 44.7513,
+      "end": 48.4994,
+      "text": "Today: the **N-5** in Pakistan, **NH 44** in India.",
+      "textUr": "آج یہ پاکستان میں **این-5** ہے، اور بھارت میں **این ایچ 44**۔"
+    }
+  ],
+  "credits": {
+    "start": 48.499,
+    "text": "SOURCES\n\nText: Wikipedia, \"Grand Trunk Road\" (CC BY-SA 4.0)\n\nBusy Grand Trunk Road in India, section Am…\n   Unknown author Unknown author · Public domain\nGrand Trunk Road - Bataitala - Howrah 2014…\n   Biswarup Ganguly · CC BY 3.0\nAerial view of Chandragiri site and Chandr…\n   Ms Sarah Welch · CC BY-SA 4.0\nAshoka's visit to the Ramagrama stupa Sanc…\n   Photo Dharma from Sadao, Thailand · CC BY 2.0\nKos Minar 02.jpg\n   Anupamg · CC BY-SA 3.0\nSher Shah Suri Tomb pathway.jpg\n   Apleeo · CC BY-SA 4.0\nRohtas Fort (Jhelum, Pakistan) - World Her…\n   Hussain Khalid · CC BY-SA 4.0\nAshoka pillar at Vaishali, Bihar, India.jpg\n   Bpilgrim ( talk · contribs ) · CC BY-SA 2.5\nGrand Trunk Road - Howrah 050052.JPG\n   Biswarup Ganguly · CC BY 3.0\nGrand Trunk Road - Sibpur - Howrah 2014-06…\n   Biswarup Ganguly · CC BY 3.0\n\nWikimedia Commons · PD / CC BY / CC BY-SA"
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0,
+      "dur": 1.731,
+      "phraseIndex": 0,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "**This road** has been in use for **2,500 years**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c0",
+          "z": 2,
+          "color": "red",
+          "in": "pop",
+          "delay": 0.02,
+          "at": {
+            "x": 0.34302914291620257,
+            "y": 0.4015899306256324
+          },
+          "size": {
+            "w": 0.7910910750180483,
+            "h": 0.4449887296976522
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g0",
+          "z": 3,
+          "rot": -4.957103626336902,
+          "in": "slideL",
+          "delay": 0.1,
+          "out": "slideL",
+          "at": {
+            "x": 0.7,
+            "y": 0.6408022484835237
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.381
+        },
+        {
+          "type": "photo",
+          "id": "p0",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+          "mask": "torn",
+          "rot": -0.20816084905527532,
+          "in": "slideR",
+          "delay": 0.12,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.4655871120467782,
+            "y": 0.5114583333333333
+          },
+          "size": {
+            "w": 0.206717226558428,
+            "h": 0.24392632733894504
+          },
+          "at16x9": {
+            "x": 0.5306488643866032,
+            "y": 0.4422222222222222
+          },
+          "size16x9": {
+            "w": 0.1889868173258004,
+            "h": 0.22300444444444445
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s0",
+          "z": 6,
+          "color": "blue",
+          "rot": 2.3416226604022086,
+          "in": "slideR",
+          "delay": 0.18,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "ransomTitle",
+          "id": "t0_0",
+          "z": 60,
+          "text": "GRAND",
+          "in": "drop",
+          "delay": 0.06,
+          "at": {
+            "y": 0.07
+          },
+          "fontSize": 0.105,
+          "maxWidth": 0.9,
+          "at16x9": {
+            "y": 0.07
+          },
+          "fontSize16x9": 0.062
+        },
+        {
+          "type": "ransomTitle",
+          "id": "t0_1",
+          "z": 60,
+          "text": "TRUNK ROAD",
+          "in": "drop",
+          "delay": 0.18,
+          "at": {
+            "y": 0.165
+          },
+          "fontSize": 0.105,
+          "maxWidth": 0.9,
+          "at16x9": {
+            "y": 0.21000000000000002
+          },
+          "fontSize16x9": 0.062
+        },
+        {
+          "type": "halftone",
+          "id": "h20",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.674575695451349,
+            "y": 0.6208022484835237
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.381
+        },
+        {
+          "type": "tape",
+          "id": "tp0",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.41111159257987595,
+            "y": 0.40169148603080806
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.41873566854990585,
+            "y": 0.3418702222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.814
+        },
+        {
+          "type": "stampLabel",
+          "id": "sub0",
+          "z": 62,
+          "text": "Kabul to the Bay of Bengal",
+          "color": "red",
+          "rot": -1.3589766966179013,
+          "in": "stamp",
+          "at": {
+            "x": 0.1,
+            "y": 0.305
+          },
+          "size": {
+            "w": 0.04
+          },
+          "at16x9": {
+            "x": 0.1,
+            "y": 0.38
+          },
+          "size16x9": {
+            "w": 0.024
+          },
+          "delay": 1.246
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 1.731,
+      "dur": 1.731,
+      "phraseIndex": 0,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "**This road** has been in use for **2,500 years**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c1",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.6782709873979911,
+            "y": 0.47447651825845244
+          },
+          "size": {
+            "w": 0.8569050683826208,
+            "h": 0.4820091009652242
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g1",
+          "z": 3,
+          "rot": 0.3045763480477035,
+          "in": "none",
+          "delay": 0,
+          "out": "slideR",
+          "at": {
+            "x": 0.3,
+            "y": 0.6011807430256157
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.381
+        },
+        {
+          "type": "photo",
+          "id": "p1",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/02-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+          "mask": "torn",
+          "rot": 2.6016479590907693,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.4893432105332613,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6991031622114682,
+            "h": 0.5592825297691746
+          },
+          "at16x9": {
+            "x": 0.5357234959257766,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s1",
+          "z": 6,
+          "color": "orange",
+          "rot": 1.105304546188563,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h21",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.3294105681590736,
+            "y": 0.5811807430256157
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.381
+        },
+        {
+          "type": "tape",
+          "id": "tp1",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.19938564024906869,
+            "y": 0.6306354717294619
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.297728,
+            "y": 0.5115662222222221
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.814
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn1",
+          "z": 58,
+          "text": "2,500 years",
+          "in": "stamp",
+          "at": {
+            "x": 0.62,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.66,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.246
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 3.462,
+      "dur": 1.825,
+      "phraseIndex": 1,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "It runs **3,655 kilometres**, from Kabul to the Bay of Bengal.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c2",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.3057646083645522,
+            "y": 0.39006437245756387
+          },
+          "size": {
+            "w": 0.799904120899737,
+            "h": 0.44994606800610204
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h2",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.7048984385840595,
+            "y": 0.6370811306778341
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.401
+        },
+        {
+          "type": "photo",
+          "id": "p2",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/03-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+          "mask": "torn",
+          "rot": 3.2162946816533804,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.4954150065034628,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.4587107585495792,
+            "h": 0.5412786950885035
+          },
+          "at16x9": {
+            "x": 0.4767621872713789,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s2",
+          "z": 6,
+          "color": "blue",
+          "rot": 0.14751906786113977,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g22",
+          "z": 3,
+          "rot": 6.112913008779287,
+          "in": "slideR",
+          "at": {
+            "x": 0.6548984385840595,
+            "y": 0.6170811306778341
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.401
+        },
+        {
+          "type": "tape",
+          "id": "tp2",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.697245626176319,
+            "y": 0.13538292054350673
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.857
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn2",
+          "z": 60,
+          "text": "3,655 kilometres",
+          "rot": -3.896020919084549,
+          "in": "drop",
+          "at": {
+            "x": 0.78,
+            "y": 0.19761815542355182
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.84,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 1.313
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 5.287,
+      "dur": 1.824,
+      "phraseIndex": 1,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "It runs **3,655 kilometres**, from Kabul to the Bay of Bengal.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c3",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.7418022006051614,
+            "y": 0.4349752983637154
+          },
+          "size": {
+            "w": 0.8056786693632603,
+            "h": 0.4531942515168339
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h3",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.22048479484394196,
+            "y": 0.5450378647260368
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.401
+        },
+        {
+          "type": "photo",
+          "id": "p3",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/04-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+          "mask": "torn",
+          "rot": -3.0121826943941414,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.48401004867628217,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6790988728030901,
+            "h": 0.5432790982424721
+          },
+          "at16x9": {
+            "x": 0.49924511744175104,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s3",
+          "z": 6,
+          "color": "orange",
+          "rot": -1.4164406787604094,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g23",
+          "z": 3,
+          "rot": 5.637049375567585,
+          "in": "slideL",
+          "at": {
+            "x": 0.27048479484394194,
+            "y": 0.5250378647260368
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.401
+        },
+        {
+          "type": "tape",
+          "id": "tp3",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.20798748469467127,
+            "y": 0.13448273912422082
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.297728,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.857
+        },
+        {
+          "type": "tornStrip",
+          "id": "s23",
+          "z": 7,
+          "color": "blue",
+          "rot": -3.8711122032254934,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.313
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 7.111,
+      "dur": 1.824,
+      "phraseIndex": 1,
+      "shotIndex": 2,
+      "frame": "wide",
+      "phrase": "It runs **3,655 kilometres**, from Kabul to the Bay of Bengal.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c4",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.3349156021373346,
+            "y": 0.43611500578466805
+          },
+          "size": {
+            "w": 0.7275878541171551,
+            "h": 0.4092681679408997
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h4",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.7638632739149034,
+            "y": 0.5547171184234321
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.401
+        },
+        {
+          "type": "photo",
+          "id": "p4",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/07-Kos_Minar_02.jpg.jpg",
+          "mask": "torn",
+          "rot": -0.7672176465857774,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.5129374082386494,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.4738269797219833,
+            "h": 0.5591158360719403
+          },
+          "at16x9": {
+            "x": 0.487219807645306,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s4",
+          "z": 6,
+          "color": "orange",
+          "rot": -2.968471897300333,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g24",
+          "z": 3,
+          "rot": 4.900683907326311,
+          "in": "slideR",
+          "at": {
+            "x": 0.7138632739149033,
+            "y": 0.5347171184234321
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.401
+        },
+        {
+          "type": "tape",
+          "id": "tp4",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.2962543987195472,
+            "y": 0.12735620710096018
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.32872589830508475,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.857
+        },
+        {
+          "type": "tornStrip",
+          "id": "s24",
+          "z": 7,
+          "color": "blue",
+          "rot": 1.0096795782446861,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.313
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 8.935,
+      "dur": 2.219,
+      "phraseIndex": 2,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "Through **four countries**: Afghanistan, Pakistan, India, Bangladesh.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c5",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.6652067907853052,
+            "y": 0.4154917459562421
+          },
+          "size": {
+            "w": 0.7464664731547237,
+            "h": 0.4198873911495321
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h5",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.23902300134301185,
+            "y": 0.6354392062593252
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.488
+        },
+        {
+          "type": "photo",
+          "id": "p5",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/08-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
+          "mask": "torn",
+          "rot": 2.865305796265602,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.49711442951112983,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.4617633546778709,
+            "h": 0.5448807585198876
+          },
+          "at16x9": {
+            "x": 0.5268490582937375,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s5",
+          "z": 6,
+          "color": "blue",
+          "rot": -1.2189108710736036,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g25",
+          "z": 3,
+          "rot": -3.3319688267074525,
+          "in": "slideL",
+          "at": {
+            "x": 0.28902300134301184,
+            "y": 0.6154392062593251
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.488
+        },
+        {
+          "type": "tape",
+          "id": "tp5",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.30144175748851554,
+            "y": 0.13376199199938385
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.32872589830508475,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.858
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn5",
+          "z": 60,
+          "text": "four countries",
+          "rot": -0.6459335945546627,
+          "in": "drop",
+          "at": {
+            "x": 0.22,
+            "y": 0.17370894199237227
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.16,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 1.228
+        },
+        {
+          "type": "tornStrip",
+          "id": "s25",
+          "z": 7,
+          "color": "orange",
+          "rot": 1.189688466489315,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.598
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 11.154,
+      "dur": 2.219,
+      "phraseIndex": 2,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "Through **four countries**: Afghanistan, Pakistan, India, Bangladesh.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c6",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.2684027461335063,
+            "y": 0.4379187594726682
+          },
+          "size": {
+            "w": 0.7546451506763697,
+            "h": 0.42448789725545794
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g6",
+          "z": 3,
+          "rot": -2.461608158890158,
+          "in": "none",
+          "delay": 0,
+          "out": "slideL",
+          "at": {
+            "x": 0.7,
+            "y": 0.5894432719890028
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.488
+        },
+        {
+          "type": "photo",
+          "id": "p6",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/09-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
+          "mask": "torn",
+          "rot": -2.410133592085913,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.4773415745981038,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6929593917897631,
+            "h": 0.5543675134318105
+          },
+          "at16x9": {
+            "x": 0.5099764492595569,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s6",
+          "z": 6,
+          "color": "orange",
+          "rot": 0.6243891175836325,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h26",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.6928001820109784,
+            "y": 0.5694432719890028
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.488
+        },
+        {
+          "type": "tape",
+          "id": "tp6",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.7979725384695981,
+            "y": 0.12949295228901858
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.702272,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 1.043
+        },
+        {
+          "type": "tornStrip",
+          "id": "s26",
+          "z": 7,
+          "color": "blue",
+          "rot": -2.037395028397441,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.598
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 13.373,
+      "dur": 1.761,
+      "phraseIndex": 3,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "In the **3rd century BCE** it was called the **Uttarapatha**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c7",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.6732274912064895,
+            "y": 0.4486033267667517
+          },
+          "size": {
+            "w": 0.8685170716792345,
+            "h": 0.4885408528195694
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g7",
+          "z": 3,
+          "rot": 0.09504893701523542,
+          "in": "none",
+          "delay": 0,
+          "out": "slideR",
+          "at": {
+            "x": 0.3,
+            "y": 0.6224797093681991
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.387
+        },
+        {
+          "type": "photo",
+          "id": "p7",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/11-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
+          "mask": "torn",
+          "rot": 0.24365843064151704,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.5304098365828395,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.471075876165509,
+            "h": 0.5558695338753006
+          },
+          "at16x9": {
+            "x": 0.5025541347451508,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s7",
+          "z": 6,
+          "color": "orange",
+          "rot": 0.3066197745501995,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h27",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.2845527000725269,
+            "y": 0.6024797093681991
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.387
+        },
+        {
+          "type": "tape",
+          "id": "tp7",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.7025626267511689,
+            "y": 0.12881704308944802
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.828
+        },
+        {
+          "type": "stampLabel",
+          "id": "st7",
+          "z": 60,
+          "text": "3RD CENTURY BCE",
+          "color": "red",
+          "rot": 1.232344115152955,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.17219988645985723
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 1.268
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 15.134,
+      "dur": 1.761,
+      "phraseIndex": 3,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "In the **3rd century BCE** it was called the **Uttarapatha**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c8",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.3486251761438325,
+            "y": 0.42348664783407003
+          },
+          "size": {
+            "w": 0.7869610127061606,
+            "h": 0.4426655696472153
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h8",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.7678895552270114,
+            "y": 0.5819561420101672
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.387
+        },
+        {
+          "type": "photo",
+          "id": "p8",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/13-Grand_Trunk_Road_-_Howrah_050052.JPG.jpg",
+          "mask": "torn",
+          "rot": 2.548199998214841,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.5392994071915745,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6766823063124928,
+            "h": 0.5413458450499943
+          },
+          "at16x9": {
+            "x": 0.48693230978678914,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s8",
+          "z": 6,
+          "color": "blue",
+          "rot": -2.8895758646540344,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g28",
+          "z": 3,
+          "rot": -5.52725578378886,
+          "in": "slideR",
+          "at": {
+            "x": 0.7178895552270114,
+            "y": 0.5619561420101672
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.387
+        },
+        {
+          "type": "tape",
+          "id": "tp8",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.790973391714372,
+            "y": 0.13535270306083586
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.702272,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.828
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn8",
+          "z": 58,
+          "text": "Uttarapatha",
+          "in": "stamp",
+          "at": {
+            "x": 0.1,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.14,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.268
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 16.895,
+      "dur": 1.985,
+      "phraseIndex": 4,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "**Chandragupta Maurya** had officials whose only job was its upkeep.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c9",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.7378245720406994,
+            "y": 0.4278288194304332
+          },
+          "size": {
+            "w": 0.8477747597545385,
+            "h": 0.47687330236192793
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g9",
+          "z": 3,
+          "rot": -3.6810761988162994,
+          "in": "none",
+          "delay": 0,
+          "out": "slideR",
+          "at": {
+            "x": 0.3,
+            "y": 0.5732940325140953
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.437
+        },
+        {
+          "type": "photo",
+          "id": "p9",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/14-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
+          "mask": "torn",
+          "rot": -1.7438495918177068,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.5148700937628746,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.47647245762711865,
+            "h": 0.5622375
+          },
+          "at16x9": {
+            "x": 0.450480159278959,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s9",
+          "z": 6,
+          "color": "orange",
+          "rot": 2.943240055348724,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h29",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.2887468014471233,
+            "y": 0.5532940325140953
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.437
+        },
+        {
+          "type": "tape",
+          "id": "tp9",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.295116843220339,
+            "y": 0.12595145833333332
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.32872589830508475,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.767
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn9",
+          "z": 60,
+          "text": "Chandragupta Maurya",
+          "rot": 7.003916960209608,
+          "in": "drop",
+          "at": {
+            "x": 0.22,
+            "y": 0.16673861924558878
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.16,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 1.098
+        },
+        {
+          "type": "tornStrip",
+          "id": "s29",
+          "z": 7,
+          "color": "blue",
+          "rot": -3.156602645292878,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.429
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 18.88,
+      "dur": 1.984,
+      "phraseIndex": 4,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "**Chandragupta Maurya** had officials whose only job was its upkeep.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c10",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.2578182649100199,
+            "y": 0.45559822242707015
+          },
+          "size": {
+            "w": 0.7481454691290856,
+            "h": 0.42083182638511063
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g10",
+          "z": 3,
+          "rot": 0.23820624314248562,
+          "in": "none",
+          "delay": 0,
+          "out": "slideL",
+          "at": {
+            "x": 0.7,
+            "y": 0.5642435580678284
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.437
+        },
+        {
+          "type": "photo",
+          "id": "p10",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+          "mask": "torn",
+          "rot": -0.6673599500209093,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.48286402130499484,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.7027968749999999,
+            "h": 0.5622375
+          },
+          "at16x9": {
+            "x": 0.5331753404578194,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s10",
+          "z": 6,
+          "color": "orange",
+          "rot": -2.643563697114587,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h210",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.6992617079801857,
+            "y": 0.5442435580678284
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.437
+        },
+        {
+          "type": "tape",
+          "id": "tp10",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.80220265625,
+            "y": 0.12595145833333332
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.702272,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.933
+        },
+        {
+          "type": "tornStrip",
+          "id": "s210",
+          "z": 7,
+          "color": "blue",
+          "rot": 0.9566091652959585,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.429
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 20.864,
+      "dur": 2.193,
+      "phraseIndex": 5,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "**Ashoka** had trees planted, wells dug, and rest-houses built along it.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c11",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.7053931508911774,
+            "y": 0.4675085483677685
+          },
+          "size": {
+            "w": 0.8594387802481652,
+            "h": 0.48343431388959296
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h11",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.2955488809943199,
+            "y": 0.636920006442815
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.482
+        },
+        {
+          "type": "photo",
+          "id": "p11",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/02-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+          "mask": "torn",
+          "rot": 2.376319124829024,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.4874760801717639,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.4726479324946177,
+            "h": 0.5577245603436488
+          },
+          "at16x9": {
+            "x": 0.5482182752806694,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s11",
+          "z": 6,
+          "color": "orange",
+          "rot": -1.4200420291163027,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g211",
+          "z": 3,
+          "rot": 2.1470923707820475,
+          "in": "slideL",
+          "at": {
+            "x": 0.3455488809943199,
+            "y": 0.616920006442815
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.482
+        },
+        {
+          "type": "tape",
+          "id": "tp11",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.7032386109726856,
+            "y": 0.6299343854879753
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.5537258222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.848
+        },
+        {
+          "type": "stampLabel",
+          "id": "st11",
+          "z": 60,
+          "text": "ASHOKA",
+          "color": "red",
+          "rot": -0.6851002145558596,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.1587990599870682
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 1.213
+        },
+        {
+          "type": "tornStrip",
+          "id": "s211",
+          "z": 7,
+          "color": "blue",
+          "rot": 1.8159281518310308,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.579
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 23.057,
+      "dur": 2.192,
+      "phraseIndex": 5,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "**Ashoka** had trees planted, wells dug, and rest-houses built along it.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c12",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.3034198074834421,
+            "y": 0.39549804414622486
+          },
+          "size": {
+            "w": 0.7533718212321401,
+            "h": 0.4237716494430788
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h12",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.7397102777473629,
+            "y": 0.655164813073352
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.482
+        },
+        {
+          "type": "photo",
+          "id": "p12",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/03-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+          "mask": "torn",
+          "rot": -2.8083467765245587,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.5243162398971617,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6941344331540996,
+            "h": 0.5553075465232797
+          },
+          "at16x9": {
+            "x": 0.5296615947503597,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s12",
+          "z": 6,
+          "color": "orange",
+          "rot": 2.984953209757805,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g212",
+          "z": 3,
+          "rot": 1.3657747213728726,
+          "in": "slideR",
+          "at": {
+            "x": 0.6897102777473628,
+            "y": 0.6351648130733519
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.482
+        },
+        {
+          "type": "tape",
+          "id": "tp12",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.20152219374373714,
+            "y": 0.1290699373978574
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.297728,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 1.03
+        },
+        {
+          "type": "tornStrip",
+          "id": "s212",
+          "z": 7,
+          "color": "blue",
+          "rot": 2.8908972945064306,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.579
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 25.249,
+      "dur": 1.767,
+      "phraseIndex": 6,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "**Sher Shah Suri** widened it in the 1500s and added **caravanserais**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c13",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.7090077161323279,
+            "y": 0.4060152615280822
+          },
+          "size": {
+            "w": 0.8173783220350743,
+            "h": 0.45977530614472933
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g13",
+          "z": 3,
+          "rot": -3.03171260189265,
+          "in": "none",
+          "delay": 0,
+          "out": "slideR",
+          "at": {
+            "x": 0.3,
+            "y": 0.5588300485163927
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.389
+        },
+        {
+          "type": "photo",
+          "id": "p13",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/04-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+          "mask": "torn",
+          "rot": 2.384682221338153,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.4813798923976719,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.4579991957195595,
+            "h": 0.5404390509490802
+          },
+          "at16x9": {
+            "x": 0.5175596490968019,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s13",
+          "z": 6,
+          "color": "orange",
+          "rot": -2.503574242349714,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h213",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.27312673669308424,
+            "y": 0.5388300485163927
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.389
+        },
+        {
+          "type": "tape",
+          "id": "tp13",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.6969396541594106,
+            "y": 0.1357607604062472
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.83
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn13",
+          "z": 60,
+          "text": "Sher Shah Suri",
+          "rot": 4.449303302913904,
+          "in": "drop",
+          "at": {
+            "x": 0.22,
+            "y": 0.22251414380967618
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.16,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 1.272
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 27.016,
+      "dur": 1.766,
+      "phraseIndex": 6,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "**Sher Shah Suri** widened it in the 1500s and added **caravanserais**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c14",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.3265461609698832,
+            "y": 0.397333687110804
+          },
+          "size": {
+            "w": 0.8397314156964422,
+            "h": 0.4723489213292487
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g14",
+          "z": 3,
+          "rot": 1.3602374950423837,
+          "in": "none",
+          "delay": 0,
+          "out": "slideL",
+          "at": {
+            "x": 0.7,
+            "y": 0.6205825001187623
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.389
+        },
+        {
+          "type": "photo",
+          "id": "p14",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/07-Kos_Minar_02.jpg.jpg",
+          "mask": "torn",
+          "rot": -0.30746831209398806,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.5269428386539221,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.7027968749999999,
+            "h": 0.5622375
+          },
+          "at16x9": {
+            "x": 0.4776766587048769,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s14",
+          "z": 6,
+          "color": "orange",
+          "rot": -2.4035396380349994,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h214",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.6603535044379532,
+            "y": 0.6005825001187622
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.389
+        },
+        {
+          "type": "tape",
+          "id": "tp14",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.80220265625,
+            "y": 0.12595145833333332
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.702272,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.83
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn14",
+          "z": 58,
+          "text": "caravanserais",
+          "in": "stamp",
+          "at": {
+            "x": 0.1,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.14,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.272
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 28.782,
+      "dur": 1.767,
+      "phraseIndex": 6,
+      "shotIndex": 2,
+      "frame": "wide",
+      "phrase": "**Sher Shah Suri** widened it in the 1500s and added **caravanserais**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c15",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.6929058444453403,
+            "y": 0.4051546336710453
+          },
+          "size": {
+            "w": 0.8569803282245994,
+            "h": 0.48205143462633715
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h15",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.29258664868772033,
+            "y": 0.6475682075880468
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.389
+        },
+        {
+          "type": "photo",
+          "id": "p15",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/08-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
+          "mask": "torn",
+          "rot": 1.2645165920257568,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.46568848978728056,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.47647245762711865,
+            "h": 0.5622375
+          },
+          "at16x9": {
+            "x": 0.5173559238435701,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s15",
+          "z": 6,
+          "color": "orange",
+          "rot": 2.330465868115425,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g215",
+          "z": 3,
+          "rot": -3.073496997356415,
+          "in": "slideL",
+          "at": {
+            "x": 0.3425866486877203,
+            "y": 0.6275682075880468
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.389
+        },
+        {
+          "type": "tape",
+          "id": "tp15",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.704883156779661,
+            "y": 0.6319652083333333
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.5537258222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.83
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn15",
+          "z": 58,
+          "text": "caravanserais",
+          "in": "stamp",
+          "at": {
+            "x": 0.62,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.66,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.272
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 30.549,
+      "dur": 2.02,
+      "phraseIndex": 7,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "He called it the **Sadak-e-Azam**. The Mughals called it **Badshahi Sadak**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c16",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.2690355956554413,
+            "y": 0.4551932208333164
+          },
+          "size": {
+            "w": 0.7719337311014534,
+            "h": 0.43421272374456754
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h16",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.7343651445023716,
+            "y": 0.6159091082587838
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.444
+        },
+        {
+          "type": "photo",
+          "id": "p16",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/09-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
+          "mask": "torn",
+          "rot": -0.31326088472269475,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.4834114596992731,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.4760939738150911,
+            "h": 0.5617908891018075
+          },
+          "at16x9": {
+            "x": 0.5248504394432529,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s16",
+          "z": 6,
+          "color": "orange",
+          "rot": -0.16199958650395274,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g216",
+          "z": 3,
+          "rot": -2.0065894033759832,
+          "in": "slideR",
+          "at": {
+            "x": 0.6843651445023715,
+            "y": 0.5959091082587837
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.444
+        },
+        {
+          "type": "tape",
+          "id": "tp16",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.7047204087404891,
+            "y": 0.1261524332375199
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.781
+        },
+        {
+          "type": "stampLabel",
+          "id": "st16",
+          "z": 60,
+          "text": "SADAK-E-AZAM",
+          "color": "red",
+          "rot": -1.2142072636634111,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.13984889833256603
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 1.118
+        },
+        {
+          "type": "tornStrip",
+          "id": "s216",
+          "z": 7,
+          "color": "blue",
+          "rot": 2.2964358031749725,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.455
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 32.569,
+      "dur": 2.02,
+      "phraseIndex": 7,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "He called it the **Sadak-e-Azam**. The Mughals called it **Badshahi Sadak**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c17",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.7284989165375009,
+            "y": 0.4257648036442697
+          },
+          "size": {
+            "w": 0.8279617161676288,
+            "h": 0.46572846534429124
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h17",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.23618839964270594,
+            "y": 0.6064312053937465
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.444
+        },
+        {
+          "type": "photo",
+          "id": "p17",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/11-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
+          "mask": "torn",
+          "rot": -1.8839820763096213,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.5159786626882851,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6906924521909867,
+            "h": 0.5525539617527894
+          },
+          "at16x9": {
+            "x": 0.5085466938791796,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s17",
+          "z": 6,
+          "color": "orange",
+          "rot": -2.3536355649121106,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g217",
+          "z": 3,
+          "rot": -5.6141970423050225,
+          "in": "slideL",
+          "at": {
+            "x": 0.2861883996427059,
+            "y": 0.5864312053937465
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.444
+        },
+        {
+          "type": "tape",
+          "id": "tp17",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.20300224555787572,
+            "y": 0.6276076161220885
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.297728,
+            "y": 0.5115662222222221
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.781
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn17",
+          "z": 58,
+          "text": "Badshahi Sadak",
+          "in": "stamp",
+          "at": {
+            "x": 0.62,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.66,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.118
+        },
+        {
+          "type": "tornStrip",
+          "id": "s217",
+          "z": 7,
+          "color": "blue",
+          "rot": 3.802510278299451,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.455
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 34.589,
+      "dur": 2.052,
+      "phraseIndex": 8,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "In the **1830s** the East India Company rebuilt it, **a thousand pounds** a mile.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c18",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.275213684188202,
+            "y": 0.4709395615477115
+          },
+          "size": {
+            "w": 0.806741845458746,
+            "h": 0.4537922880705446
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h18",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.7208321684971452,
+            "y": 0.6568615489918739
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.451
+        },
+        {
+          "type": "photo",
+          "id": "p18",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/13-Grand_Trunk_Road_-_Howrah_050052.JPG.jpg",
+          "mask": "torn",
+          "rot": -0.08975034160539508,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.49377823634073137,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.474318452840919,
+            "h": 0.5596957743522843
+          },
+          "at16x9": {
+            "x": 0.5198614313500002,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s18",
+          "z": 6,
+          "color": "blue",
+          "rot": 0.10271754954010248,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g218",
+          "z": 3,
+          "rot": -0.12406884366646409,
+          "in": "slideR",
+          "at": {
+            "x": 0.6708321684971451,
+            "y": 0.6368615489918739
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.451
+        },
+        {
+          "type": "tape",
+          "id": "tp18",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.7039569347215952,
+            "y": 0.12709523487480534
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.793
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn18",
+          "z": 60,
+          "text": "1830s",
+          "rot": -6.062146972864866,
+          "in": "drop",
+          "at": {
+            "x": 0.78,
+            "y": 0.20655625371262432
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.84,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 1.135
+        },
+        {
+          "type": "tornStrip",
+          "id": "s218",
+          "z": 7,
+          "color": "orange",
+          "rot": 2.3863420356065035,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.477
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "start": 36.641,
+      "dur": 2.052,
+      "phraseIndex": 8,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "In the **1830s** the East India Company rebuilt it, **a thousand pounds** a mile.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c19",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.6853026737691834,
+            "y": 0.48966059054713695
+          },
+          "size": {
+            "w": 0.7386758963018656,
+            "h": 0.4155051916697994
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g19",
+          "z": 3,
+          "rot": -1.2407391499727964,
+          "in": "none",
+          "delay": 0,
+          "out": "slideR",
+          "at": {
+            "x": 0.3,
+            "y": 0.6081129178963601
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.451
+        },
+        {
+          "type": "photo",
+          "id": "p19",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/14-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
+          "mask": "torn",
+          "rot": 2.4752592586446553,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.5186071814782918,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.7027968749999999,
+            "h": 0.5622375
+          },
+          "at16x9": {
+            "x": 0.49632893546950074,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s19",
+          "z": 6,
+          "color": "blue",
+          "rot": -1.0587954218499362,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h219",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.33726199602708223,
+            "y": 0.5881129178963601
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.451
+        },
+        {
+          "type": "tape",
+          "id": "tp19",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.80220265625,
+            "y": 0.12595145833333332
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.702272,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.793
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn19",
+          "z": 58,
+          "text": "a thousand pounds",
+          "in": "stamp",
+          "at": {
+            "x": 0.62,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.66,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.135
+        },
+        {
+          "type": "tornStrip",
+          "id": "s219",
+          "z": 7,
+          "color": "orange",
+          "rot": 0.9115369487553835,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.477
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "start": 38.693,
+      "dur": 2.051,
+      "phraseIndex": 8,
+      "shotIndex": 2,
+      "frame": "wide",
+      "phrase": "In the **1830s** the East India Company rebuilt it, **a thousand pounds** a mile.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c20",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.34209695486351843,
+            "y": 0.4032088499842212
+          },
+          "size": {
+            "w": 0.8199818222224713,
+            "h": 0.46123977500014013
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g20",
+          "z": 3,
+          "rot": -4.3755439799278975,
+          "in": "none",
+          "delay": 0,
+          "out": "slideL",
+          "at": {
+            "x": 0.7,
+            "y": 0.6049491014052182
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.451
+        },
+        {
+          "type": "photo",
+          "id": "p20",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+          "mask": "torn",
+          "rot": 0.16341696144081652,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.5158128678053617,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.47547315049843086,
+            "h": 0.5610583175881484
+          },
+          "at16x9": {
+            "x": 0.5194551692344248,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s20",
+          "z": 6,
+          "color": "orange",
+          "rot": 0.5783007591962814,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h220",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.6792955457791685,
+            "y": 0.5849491014052182
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.451
+        },
+        {
+          "type": "tape",
+          "id": "tp20",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.2955465452856747,
+            "y": 0.12648209041866648
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.32872589830508475,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.793
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn20",
+          "z": 58,
+          "text": "a thousand pounds",
+          "in": "stamp",
+          "at": {
+            "x": 0.1,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.14,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.135
+        },
+        {
+          "type": "tornStrip",
+          "id": "s220",
+          "z": 7,
+          "color": "blue",
+          "rot": -2.4497063253074884,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.477
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "start": 40.744,
+      "dur": 2.004,
+      "phraseIndex": 9,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "Kipling called it **a river of life as nowhere else exists in the world**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c21",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.6831036894582212,
+            "y": 0.44270204797852786
+          },
+          "size": {
+            "w": 0.7451555464044214,
+            "h": 0.419149994852487
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h21",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.29185290653258567,
+            "y": 0.6243517502211035
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.441
+        },
+        {
+          "type": "photo",
+          "id": "p21",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/02-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+          "mask": "torn",
+          "rot": 3.0469080372713506,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.49617820663377643,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.4683952180418573,
+            "h": 0.5527063572893915
+          },
+          "at16x9": {
+            "x": 0.46626485120505096,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s21",
+          "z": 6,
+          "color": "blue",
+          "rot": -0.09000063920393586,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g221",
+          "z": 3,
+          "rot": 2.759352888446301,
+          "in": "slideL",
+          "at": {
+            "x": 0.34185290653258565,
+            "y": 0.6043517502211034
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.441
+        },
+        {
+          "type": "tape",
+          "id": "tp21",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.29859005624200136,
+            "y": 0.13024047255310708
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.32872589830508475,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.942
+        },
+        {
+          "type": "tornStrip",
+          "id": "s221",
+          "z": 7,
+          "color": "orange",
+          "rot": 1.1434914451092482,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.443
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "start": 42.748,
+      "dur": 2.003,
+      "phraseIndex": 9,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "Kipling called it **a river of life as nowhere else exists in the world**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c22",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.31741879696492104,
+            "y": 0.4323777747200802
+          },
+          "size": {
+            "w": 0.7321193378046156,
+            "h": 0.41181712751509625
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g22",
+          "z": 3,
+          "rot": -4.079072044230998,
+          "in": "none",
+          "delay": 0,
+          "out": "slideL",
+          "at": {
+            "x": 0.7,
+            "y": 0.6081637137383222
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          },
+          "outAt": 0.441
+        },
+        {
+          "type": "photo",
+          "id": "p22",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/03-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+          "mask": "torn",
+          "rot": 1.4223955757915974,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.498914974629879,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6823598419818071,
+            "h": 0.5458878735854457
+          },
+          "at16x9": {
+            "x": 0.5079010938527062,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s22",
+          "z": 6,
+          "color": "blue",
+          "rot": -0.974195062648505,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h222",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "at": {
+            "x": 0.7014124253392219,
+            "y": 0.5881637137383222
+          },
+          "size": {
+            "w": 0.4,
+            "h": 0.225
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.4088888888888889
+          },
+          "delay": 0.441
+        },
+        {
+          "type": "tape",
+          "id": "tp22",
+          "z": 40,
+          "rot": 38,
+          "in": "drop",
+          "at": {
+            "x": 0.793414732052177,
+            "y": 0.6246078764467838
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.702272,
+            "y": 0.5115662222222221
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.942
+        },
+        {
+          "type": "tornStrip",
+          "id": "s222",
+          "z": 7,
+          "color": "orange",
+          "rot": -1.6263578366488218,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.443
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "start": 44.751,
+      "dur": 1.874,
+      "phraseIndex": 10,
+      "shotIndex": 0,
+      "frame": "wide",
+      "phrase": "Today: the **N-5** in Pakistan, **NH 44** in India.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c23",
+          "z": 2,
+          "color": "red",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.6816474072169513,
+            "y": 0.4533650415111333
+          },
+          "size": {
+            "w": 0.7722786996513605,
+            "h": 0.43440676855389027
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h23",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.25630937945097687,
+            "y": 0.6559225453063845
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.412
+        },
+        {
+          "type": "photo",
+          "id": "p23",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/04-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+          "mask": "torn",
+          "rot": 2.774022910743952,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1,
+          "focus": "auto",
+          "at": {
+            "x": 0.5254791527427733,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.47647245762711865,
+            "h": 0.5622375
+          },
+          "at16x9": {
+            "x": 0.4784519898006693,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.3983118644067797,
+            "h": 0.470008
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s23",
+          "z": 6,
+          "color": "blue",
+          "rot": 2.060542366001755,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g223",
+          "z": 3,
+          "rot": 3.849512706976384,
+          "in": "slideL",
+          "at": {
+            "x": 0.30630937945097686,
+            "y": 0.6359225453063845
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.412
+        },
+        {
+          "type": "tape",
+          "id": "tp23",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.704883156779661,
+            "y": 0.12595145833333332
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6712741016949153,
+            "y": 0.13071862222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.881
+        },
+        {
+          "type": "stampLabel",
+          "id": "st23",
+          "z": 60,
+          "text": "N-5",
+          "color": "red",
+          "rot": 0.12064654193818569,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.1687701938673854
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 1.349
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "start": 46.625,
+      "dur": 1.874,
+      "phraseIndex": 10,
+      "shotIndex": 1,
+      "frame": "close",
+      "phrase": "Today: the **N-5** in Pakistan, **NH 44** in India.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c24",
+          "z": 2,
+          "color": "orange",
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.2728056324413046,
+            "y": 0.45999479699879886
+          },
+          "size": {
+            "w": 0.8746593171730638,
+            "h": 0.49199586590984834
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h24",
+          "z": 3,
+          "color": "blue",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "none",
+          "delay": 0,
+          "out": "shrink",
+          "at": {
+            "x": 0.7629702231846749,
+            "y": 0.6102862579934298
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          },
+          "outAt": 0.412
+        },
+        {
+          "type": "photo",
+          "id": "p24",
+          "z": 10,
+          "src": "/runs/grand-trunk-road/assets/raw/07-Kos_Minar_02.jpg.jpg",
+          "mask": "torn",
+          "rot": 2.830864771269262,
+          "in": "none",
+          "delay": 0,
+          "zoom": 1.55,
+          "focus": "auto",
+          "at": {
+            "x": 0.5040870626084506,
+            "y": 0.3789583333333333
+          },
+          "size": {
+            "w": 0.6851260929384158,
+            "h": 0.5481008743507326
+          },
+          "at16x9": {
+            "x": 0.486259851208888,
+            "y": 0.3422222222222222
+          },
+          "size16x9": {
+            "w": 0.4704,
+            "h": 0.37632
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s24",
+          "z": 6,
+          "color": "orange",
+          "rot": 1.6433973368257284,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6079166666666667
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.5779166666666666
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g224",
+          "z": 3,
+          "rot": 4.093295008409768,
+          "in": "slideR",
+          "at": {
+            "x": 0.7129702231846748,
+            "y": 0.5902862579934298
+          },
+          "size": {
+            "w": 0.36,
+            "h": 0.25
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.58
+          },
+          "size16x9": {
+            "w": 0.23,
+            "h": 0.29
+          },
+          "delay": 0.412
+        },
+        {
+          "type": "tape",
+          "id": "tp24",
+          "z": 40,
+          "rot": -38,
+          "in": "drop",
+          "at": {
+            "x": 0.7946042199635188,
+            "y": 0.1323129398755036
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.702272,
+            "y": 0.1728782222222222
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          },
+          "delay": 0.881
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn24",
+          "z": 58,
+          "text": "NH 44",
+          "in": "stamp",
+          "at": {
+            "x": 0.1,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.14,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 1.349
+        }
+      ]
+    }
+  ],
+  "title": "GRAND TRUNK ROAD",
+  "audioDuration": 48.499
+}

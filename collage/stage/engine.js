@@ -537,7 +537,13 @@
     if (cfg.faceCam) buildFaceCam(cfg.faceCam);
     if (cfg.credits) buildCredits(cfg.credits);
 
-    // Nothing may be captured before fonts and images are actually decoded.
+    /* Nothing may be captured before fonts and images are actually decoded.
+       document.fonts.ready is not enough on its own: it only waits for faces the page is
+       *already using*, and every caption element is empty at this point, so Archivo and
+       Nastaliq would never be fetched. Caption fitting would then measure a fallback font
+       and store sizes that overflow the strip once the real font arrives. Load every
+       declared face explicitly first. */
+    await Promise.all([...document.fonts].map((f) => f.load().catch(() => {})));
     await document.fonts.ready;
     fitEverything();
     const imgs = [...document.images].filter((i) => i.src);
@@ -553,7 +559,11 @@
     // captions: largest size at which the phrase fits the strip in <= maxLines
     const C = TOK.caption;
     const U = C.urdu || {};
-    const availW = capText ? capText.clientWidth : W;
+    /* clientWidth includes the padding, so subtract it: the text box is narrower than the
+       strip, and a width test against the padded figure can never fail. */
+    const availW = capText
+      ? capText.clientWidth - parseFloat(getComputedStyle(capText).paddingLeft || 0) * 2
+      : W;
     /* Height each block may use. The padding keeps ink off the torn edge, and in bilingual
        mode Urdu gets the larger share because Nastaliq needs more than twice the leading. */
     const padY = (C.padYPx || 0) * (CFG.aspect === '16x9' ? 0.78 : 1);

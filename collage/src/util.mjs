@@ -65,10 +65,17 @@ function politely(host, fn) {
 }
 
 /** fetch with a descriptive UA, Retry-After support and backoff on 429/5xx. */
-export async function fetchRetry(url, { tries = 6, timeoutMs = 45000, headers = {} } = {}) {
+/**
+ * budgetMs caps the WHOLE attempt, retries included. Without it a host that answers 429
+ * with a long Retry-After can hold one download for minutes — tries x Retry-After, twice
+ * over if there is a fallback URL — and a run that should skip one image stalls instead.
+ */
+export async function fetchRetry(url, { tries = 6, timeoutMs = 45000, budgetMs = 0, headers = {} } = {}) {
   const host = new URL(url).host;
+  const deadline = budgetMs ? Date.now() + budgetMs : 0;
   let lastErr;
   for (let i = 0; i < tries; i++) {
+    if (deadline && Date.now() >= deadline) break;
     let retryAfterMs = 0;
     try {
       return await politely(host, async () => {
@@ -91,7 +98,10 @@ export async function fetchRetry(url, { tries = 6, timeoutMs = 45000, headers = 
     } catch (e) {
       lastErr = e;
       if (e.fatal) throw e;
-      if (i < tries - 1) await sleep(retryAfterMs || 900 * 2 ** i + Math.random() * 500);
+      if (i >= tries - 1) break;
+      const wait = retryAfterMs || 900 * 2 ** i + Math.random() * 500;
+      if (deadline && Date.now() + wait >= deadline) break;   // no point sleeping past the budget
+      await sleep(wait);
     }
   }
   throw new Error(`fetch failed after ${tries} tries: ${url} — ${lastErr?.message}`);
