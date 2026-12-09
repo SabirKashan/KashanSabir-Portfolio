@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { runDir, readJson, writeJson, exists, loadTokens, log } from './util.mjs';
+import { runDir, readJson, writeJson, exists, loadTokens, log, artifact, checkVariant } from './util.mjs';
 import { parseScript } from './script.mjs';
 import { composeScenes, lint } from './scenes.mjs';
 import { creditsCardText } from './assets.mjs';
@@ -7,20 +7,24 @@ import { creditsCardText } from './assets.mjs';
 export async function build(slug, flags = {}) {
   if (!slug) throw new Error('Usage: collage build <slug>');
   const dir = runDir(slug);
-  const need = (f, hint) => {
-    const p = path.join(dir, f);
-    if (!exists(p)) throw new Error(`${f} missing — run "${hint}" first`);
+  const variant = checkVariant(flags.variant);
+  /* Research and photos are shared by every variant of a topic; the voiceover and
+     everything downstream of it are per-variant. */
+  const need = (f, hint, v) => {
+    const p = artifact(slug, f, v);
+    if (!exists(p)) throw new Error(`${path.basename(p)} missing — run "${hint}" first`);
     return readJson(p);
   };
 
   const research = need('00-research.json', `collage research "<topic>"`);
   const assetsData = need('02-assets.json', `collage assets ${slug}`);
-  const timing = need('04-timing.json', `collage voice ${slug}`);
+  const voiceHint = `collage voice ${slug}${variant ? ` --variant ${variant}` : ''}`;
+  const timing = need('04-timing.json', voiceHint, variant);
   const { meta, phrases, hasUrdu } = parseScript(slug);
   const tokens = loadTokens();
 
   if (timing.phrases.length !== phrases.length)
-    throw new Error(`script has ${phrases.length} phrases but 04-timing.json has ${timing.phrases.length}. Re-run "collage voice ${slug}" after editing the script.`);
+    throw new Error(`script has ${phrases.length} phrases but ${path.basename(artifact(slug, '04-timing.json', variant))} has ${timing.phrases.length}. Re-run "${voiceHint}" after editing the script.`);
 
   const timed = phrases.map((p, i) => ({
     text: p.text, plain: p.plain,
@@ -45,6 +49,7 @@ export async function build(slug, flags = {}) {
     assets: assetsData.chosen, credits, tokens, aspect: '9x16', subs,
   });
   built.title = title;
+  built.variant = variant;
   built.audioDuration = timing.duration;
 
   // Both aspects must pass before anything renders.
@@ -57,7 +62,7 @@ export async function build(slug, flags = {}) {
   }
   if (errors) throw new Error(`${errors} blocking problem(s) — scene graph not written`);
 
-  const out = path.join(dir, '05-scenes.json');
+  const out = artifact(slug, '05-scenes.json', variant);
   writeJson(out, built);
   log.ok(`→ ${out}`);
   log.info(`${built.scenes.length} scenes, ${built.duration.toFixed(2)}s total (${timing.duration.toFixed(2)}s audio + ${tokens.credits.holdSeconds}s credits)`);

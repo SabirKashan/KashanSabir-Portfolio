@@ -1,5 +1,6 @@
 import path from 'node:path';
-import { ROOT, runDir, readJson, writeJson, exists, loadTokens, mulberry32, hashStr, log } from './util.mjs';
+import { ROOT, runDir, readJson, writeJson, exists, loadTokens, mulberry32, hashStr, log,
+  artifact, checkVariant } from './util.mjs';
 
 const rngFor = (s) => mulberry32(hashStr(String(s)));
 const pick = (r, a) => a[Math.floor(r() * a.length) % a.length];
@@ -463,9 +464,9 @@ export function lint(built, tokens) {
   return problems;
 }
 
-export function lintCli(slug) {
+export function lintCli(slug, flags = {}) {
   if (!slug) throw new Error('Usage: collage lint <slug>');
-  const file = path.join(runDir(slug), '05-scenes.json');
+  const file = artifact(slug, '05-scenes.json', checkVariant(flags.variant));
   if (!exists(file)) throw new Error(`No scene graph: ${file}`);
   const tokens = loadTokens();
   const built = readJson(file);

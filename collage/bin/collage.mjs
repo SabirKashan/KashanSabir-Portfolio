@@ -42,6 +42,7 @@ collage — paper-collage explainer videos from one topic
   collage scout    "A; B; C"          is a topic filmable? article depth + free imagery
   collage assets   <slug>             free-licensed photos   → 02-assets.json + CREDITS.txt
   collage voice    <slug> [--vo f.wav]  voiceover            → 03-voice.wav + 04-timing.json
+                          [--vo-dir d/]  your voice, one clip per phrase (exact timing)
   collage build    <slug>             compose + validate scenes → 05-scenes.json
   collage lint     <slug>             re-validate the scene graph
   collage stills   <slug> [--at 1,5,9] contact sheet of frames → runs/<slug>/stills/
@@ -52,6 +53,10 @@ Common flags
   --voice <id>              Kokoro voice        --cutout torn|auto
   --browser msedge|chrome|chromium             --fps <n>        default 30
   --subs en|ur|both         subtitle languages  --lang en-us|ur  voiceover language
+  --variant <name>          a second voiceover of the same topic, kept side by side:
+                            03-voice.<name>.wav, 04-timing/05-scenes.<name>.json,
+                            renders/<slug>-<name>.mp4. Pass it to voice, build,
+                            stills and render alike.
   --keep-frames             keep frames for debugging
   --lossless                PNG frames instead of JPEG q97 (~5x slower)
 `;

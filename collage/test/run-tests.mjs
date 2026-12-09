@@ -4,10 +4,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr } from '../src/util.mjs';
+import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr,
+  artifact, checkVariant } from '../src/util.mjs';
 import { lint, captionBand, pacing, planShots, composeScenes, stripHeight } from '../src/scenes.mjs';
 import { classifyLicense } from '../src/assets.mjs';
-import { proportionalTiming } from '../src/voice.mjs';
+import { proportionalTiming, alignFromSilence } from '../src/voice.mjs';
 import { parseScript } from '../src/script.mjs';
 import { serve, openStage } from '../src/render.mjs';
 
@@ -336,6 +337,73 @@ console.log('\nScene graph');
     console.log(`  \x1b[33m—\x1b[0m no MP4 at ${mp4} yet — skipping output checks`);
   }
 }
+
+/* ---------- variants and supplied-voiceover alignment ---------- */
+console.log('Variants');
+await t('a variant suffixes the stem, not the extension', () => {
+  const a = artifact('demo', '03-voice.wav', 'ur');
+  const b = artifact('demo', '05-scenes.json', '');
+  assert(a.endsWith(path.join('demo', '03-voice.ur.wav')), `got ${a}`);
+  assert(b.endsWith(path.join('demo', '05-scenes.json')), `no variant should be untouched, got ${b}`);
+  return '03-voice.ur.wav';
+});
+await t('variant names that would escape the run folder are refused', () => {
+  for (const bad of ['../x', 'a/b', 'UPPER', 'with space', 'x'.repeat(20)]) {
+    let threw = false;
+    try { checkVariant(bad); } catch { threw = true; }
+    assert(threw, `"${bad}" should be refused`);
+  }
+  assert(checkVariant('') === '' && checkVariant(undefined) === '', 'empty means no variant');
+  return '5 rejected';
+});
+
+console.log('Supplied voiceover');
+await t('digits are weighted as spoken, not stripped', () => {
+  const one = proportionalTiming([{ plain: 'It runs 3,655 kilometres' }], 10, 0);
+  const two = proportionalTiming([{ plain: 'It runs kilometres' }], 10, 0);
+  // both fill the same 10s alone, so compare their share against a fixed companion phrase
+  const withNum = proportionalTiming(
+    [{ plain: 'It runs 3,655 kilometres' }, { plain: 'A plain companion phrase here' }], 10, 0);
+  const without = proportionalTiming(
+    [{ plain: 'It runs kilometres' }, { plain: 'A plain companion phrase here' }], 10, 0);
+  assert(withNum[0].end > without[0].end + 0.5,
+    `"3,655" should buy real time: ${withNum[0].end.toFixed(2)}s vs ${without[0].end.toFixed(2)}s`);
+  assert(one.length === 1 && two.length === 1, 'sanity');
+  return `${withNum[0].end.toFixed(2)}s vs ${without[0].end.toFixed(2)}s`;
+});
+await t('alignment picks the pauses that match the script, not the longest ones', () => {
+  /* Three phrases whose spoken lengths are about 1 : 3 : 1. The decoy pause at 2.0s is
+     the longest in the file but splits the middle phrase; the right answer uses the
+     shorter pauses at 1.0s and 5.0s. A length-led scorer takes the decoy. */
+  const phrases = [
+    { text: 'one', plain: 'one' },
+    { text: 'a much longer middle phrase with many more spoken syllables in it', plain: 'a much longer middle phrase with many more spoken syllables in it' },
+    { text: 'three', plain: 'three' },
+  ];
+  const sil = [
+    { start: 0.90, end: 1.10 },
+    { start: 1.80, end: 2.40 },   // decoy: longest pause, wrong place
+    { start: 4.90, end: 5.10 },
+  ];
+  const { rows } = alignFromSilence(sil, phrases, 6.0);
+  assert(Math.abs(rows[0].end - 1.0) < 0.2, `first join should be ~1.0s, got ${rows[0].end}`);
+  assert(Math.abs(rows[1].end - 5.0) < 0.2, `second join should be ~5.0s, got ${rows[1].end}`);
+  return `${rows[0].end}s and ${rows[1].end}s`;
+});
+await t('alignment reports which pauses it cut in', () => {
+  const phrases = [{ text: 'a', plain: 'alpha beta' }, { text: 'b', plain: 'gamma delta' }];
+  const { rows } = alignFromSilence([{ start: 1.0, end: 1.4 }], phrases, 3.0);
+  assert(Array.isArray(rows.pauses) && rows.pauses.length === 1, 'should record one pause');
+  assert(Math.abs(rows.pauses[0] - 0.4) < 0.01, `pause length should be 0.4s, got ${rows.pauses[0]}`);
+  return `${rows.pauses[0]}s`;
+});
+await t('alignment refuses rather than guess when there are too few pauses', () => {
+  const phrases = [{ text: 'a', plain: 'alpha' }, { text: 'b', plain: 'beta' }, { text: 'c', plain: 'gamma' }];
+  let msg = '';
+  try { alignFromSilence([{ start: 1.0, end: 1.3 }], phrases, 4.0); } catch (e) { msg = e.message; }
+  assert(/need 2/.test(msg), `should say how many it needed, got "${msg}"`);
+  return msg;
+});
 
 console.log(`\n\x1b[1m${pass} passed, ${fail} failed\x1b[0m\n`);
 process.exit(fail ? 1 : 0);

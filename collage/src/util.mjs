@@ -30,6 +30,30 @@ export function slugify(s) {
 
 export function runDir(slug) { return path.join(RUNS, slug); }
 
+/**
+ * Path of a run artifact, per variant.
+ *
+ * One topic can have several voiceovers — an English one and an Urdu one, say — and they
+ * must not overwrite each other's audio, timings or scene graph. A variant suffixes the
+ * stem: artifact('gt-road', '03-voice.wav', 'ur') → runs/gt-road/03-voice.ur.wav.
+ * No variant means the plain name, so existing runs keep their files.
+ */
+export function artifact(slug, name, variant) {
+  if (!variant) return path.join(runDir(slug), name);
+  const ext = path.extname(name);
+  return path.join(runDir(slug), `${name.slice(0, name.length - ext.length)}.${variant}${ext}`);
+}
+
+/** Variant names become file names and MP4 names, so keep them to something harmless. */
+export function checkVariant(v) {
+  if (v == null || v === '') return '';
+  const s = String(v);
+  if (!/^[a-z0-9][a-z0-9-]{0,15}$/.test(s)) {
+    throw new Error(`--variant must be 1-16 lowercase letters, digits or hyphens (got "${s}")`);
+  }
+  return s;
+}
+
 export function ensureDir(p) { fs.mkdirSync(p, { recursive: true }); return p; }
 
 export function writeJson(file, obj) {

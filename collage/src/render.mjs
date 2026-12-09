@@ -2,7 +2,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { ROOT, COLLAGE_DIR, RENDERS, loadTokens, ensureDir, runDir, readJson, exists, log } from './util.mjs';
+import { ROOT, COLLAGE_DIR, RENDERS, loadTokens, ensureDir, runDir, readJson, exists, log,
+  artifact, checkVariant } from './util.mjs';
 
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
@@ -150,7 +151,8 @@ export async function renderVideo(cfg, { outFile, audioFile, fps = 30, keepFrame
 export async function stillsCli(slug, flags = {}) {
   if (!slug) throw new Error('Usage: collage stills <slug>');
   const dir = runDir(slug);
-  const built = readJson(path.join(dir, '05-scenes.json'));
+  const variant = checkVariant(flags.variant);
+  const built = readJson(artifact(slug, '05-scenes.json', variant));
   const tokens = loadTokens();
   const aspects = flags.aspect === '16x9' ? ['16x9'] : flags.aspect === '9x16' ? ['9x16'] : ['9x16', '16x9'];
   const made = [];
@@ -160,7 +162,7 @@ export async function stillsCli(slug, flags = {}) {
     const times = flags.at
       ? String(flags.at).split(',').map(Number)
       : [...built.scenes.map((s) => s.start + s.dur * 0.55), built.credits.start + 1.0];
-    const out = path.join(dir, 'stills', aspect);
+    const out = path.join(dir, 'stills', variant ? `${aspect}.${variant}` : aspect);
     log.step(`Stills ${aspect}: ${times.map((t) => t.toFixed(1) + 's').join(', ')}`);
     made.push(...await renderStills(cfg, times, out, { browser: flags.browser }));
   }
@@ -172,19 +174,22 @@ export async function stillsCli(slug, flags = {}) {
 export async function renderCli(slug, flags = {}) {
   if (!slug) throw new Error('Usage: collage render <slug>');
   const dir = runDir(slug);
-  const scenesFile = path.join(dir, '05-scenes.json');
+  const variant = checkVariant(flags.variant);
+  const scenesFile = artifact(slug, '05-scenes.json', variant);
   if (!exists(scenesFile)) throw new Error(`No scene graph yet: ${scenesFile}`);
   const built = readJson(scenesFile);
   const tokens = loadTokens();
   const fps = Number(flags.fps || tokens.canvas.fps);
-  const audio = exists(path.join(dir, '03-voice.wav')) ? path.join(dir, '03-voice.wav') : null;
+  const voiceFile = artifact(slug, '03-voice.wav', variant);
+  const audio = exists(voiceFile) ? voiceFile : null;
 
   const aspects = flags.aspect === '9x16' ? ['9x16'] : flags.aspect === '16x9' ? ['16x9'] : ['9x16', '16x9'];
   const made = [];
   for (const aspect of aspects) {
     const cfg = { ...built, aspect, tokens, seed: built.seed || slug };
     if (flags.seconds) cfg.duration = Math.min(cfg.duration, Number(flags.seconds));
-    const outFile = path.join(RENDERS, aspect === '9x16' ? `${slug}.mp4` : `${slug}-16x9.mp4`);
+    const stem = variant ? `${slug}-${variant}` : slug;
+    const outFile = path.join(RENDERS, aspect === '9x16' ? `${stem}.mp4` : `${stem}-16x9.mp4`);
     log.step(`Render ${aspect} — ${cfg.duration.toFixed(2)}s @ ${fps}fps (${Math.round(cfg.duration * fps)} frames)`);
     await renderVideo(cfg, {
       outFile, audioFile: audio, fps, browser: flags.browser, lossless: !!flags.lossless,
