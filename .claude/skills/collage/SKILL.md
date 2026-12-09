@@ -32,7 +32,9 @@ After `research`, write `runs/<slug>/01-script.md` yourself. This is the one cre
 that is not code. Follow the template in an existing run.
 
 - Front matter: `topic`, `slug`, `title`, `subtitle`, `target_seconds`, `voice`.
-- One `- ` bullet per **phrase** — one caption, one beat of narration, one scene.
+- One `- ` bullet per **phrase** — one caption and one beat of narration. A phrase becomes
+  *several* shots, not one: `build` cuts anything over 2.4s into shorter shots automatically,
+  so write for the ear and let the composer handle the cutting.
 - Wrap 1–2 words per phrase in `**bold**`. Those become the red caption words *and* the
   on-screen stamp and sticky-note labels, so choose words worth enlarging.
 - Keep phrases under ~14 words so captions fit the strip.
@@ -53,6 +55,9 @@ fix here. Re-running `voice` after an edit is required if the number of phrases 
   If the linter complains, move the element — do not shrink the caption strip.
 - **Determinism.** The renderer has no CSS animations and no `requestAnimationFrame`;
   everything is computed from `t` in `seek(t)`. Keep it that way or frames stop reproducing.
+- **Pacing.** Shots run 1.1–2.4s and the frame may hold still for at most 38% of the runtime,
+  never more than 1.7s at a stretch. `lint` prints the measurement and warns when it is over.
+  A graph that passes every other check can still be a slideshow — read the pacing line.
 
 ## Flags worth knowing
 

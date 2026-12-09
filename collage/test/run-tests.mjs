@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr } from '../src/util.mjs';
-import { lint, captionBand } from '../src/scenes.mjs';
+import { lint, captionBand, pacing, planShots } from '../src/scenes.mjs';
 import { classifyLicense } from '../src/assets.mjs';
 import { proportionalTiming } from '../src/voice.mjs';
 import { serve, openStage } from '../src/render.mjs';
@@ -80,7 +80,33 @@ if (!hasRun) {
   const assetsData = readJson(path.join(dir, '02-assets.json'));
   const credits = fs.readFileSync(path.join(dir, 'CREDITS.txt'), 'utf8');
 
-  console.log('\nScene graph');
+  console.log('\nShot planning');
+await t('a long phrase is cut into several shots', () => {
+  const P = tokens.pacing;
+  const shots = planShots([{ start: 0, end: 4.4, text: 'a' }, { start: 4.6, end: 9.0, text: 'b' }], P);
+  assert(shots.length > 2, `expected more shots than phrases, got ${shots.length}`);
+  for (const sh of shots) {
+    assert(sh.dur <= P.maxShotSeconds + 1e-6, `shot runs ${sh.dur}s`);
+    assert(sh.dur >= P.minShotSeconds - 1e-6, `shot runs only ${sh.dur}s`);
+  }
+  return `2 phrases → ${shots.length} shots`;
+});
+await t('a short phrase is left as one shot', () => {
+  const shots = planShots([{ start: 0, end: 1.4, text: 'a' }], tokens.pacing);
+  assert(shots.length === 1, `expected 1 shot, got ${shots.length}`);
+});
+await t('shots tile each phrase with no gap', () => {
+  const phrases = [{ start: 0, end: 4.4, text: 'a' }, { start: 4.6, end: 9.0, text: 'b' }];
+  const shots = planShots(phrases, tokens.pacing);
+  let prev = 0;
+  for (const sh of shots) {
+    assert(Math.abs(sh.start - prev) < 1e-9, `shot starts at ${sh.start}, previous ended ${prev}`);
+    prev = sh.start + sh.dur;
+  }
+  assert(Math.abs(prev - 9.0) < 1e-9, `shots end at ${prev}, phrases end at 9.0`);
+});
+
+console.log('\nScene graph');
   for (const aspect of ['9x16', '16x9']) {
     await t(`${aspect} lints clean`, () => {
       const errs = lint({ ...built, aspect }, tokens).filter((p) => p.level === 'error');
@@ -118,10 +144,56 @@ if (!hasRun) {
     });
     return `${built.captions.length} phrases within ${(frame * 1000).toFixed(0)}ms`;
   });
-  await t('scene cuts land on phrase starts', () => {
-    built.scenes.forEach((s, i) => {
-      assert(Math.abs(s.start - timing.phrases[i].start) < 0.002, `scene ${i} cut is off the phrase start`);
+  await t('every phrase start is a scene cut', () => {
+    const cuts = built.scenes.map((s) => s.start);
+    timing.phrases.forEach((p, i) => {
+      assert(cuts.some((c) => Math.abs(c - p.start) < 0.002), `phrase ${i} at ${p.start}s has no cut on it`);
     });
+    return `${timing.phrases.length} phrases, ${cuts.length} cuts`;
+  });
+  await t('each shot stays inside its own phrase', () => {
+    built.scenes.forEach((s, i) => {
+      const ph = timing.phrases[s.phraseIndex];
+      assert(ph, `scene ${i} has no phrase index`);
+      assert(s.start >= ph.start - 0.002, `shot ${i} starts before its phrase`);
+      assert(s.phrase === ph.text, `shot ${i} caption text does not match its phrase`);
+    });
+  });
+
+  console.log('\nPacing');
+  await t('shots are short enough to read as cuts', () => {
+    const pc = pacing(built, tokens);
+    const max = tokens.pacing.maxShotSeconds;
+    for (const s of built.scenes)
+      assert(s.dur <= max + 0.05, `shot ${s.index} runs ${s.dur}s, over the ${max}s budget`);
+    return `${pc.shots} shots, ${pc.secondsPerShot}s each`;
+  });
+  await t('the frame does not hold still for too long', () => {
+    const pc = pacing(built, tokens);
+    assert(pc.staticFraction <= tokens.pacing.maxStaticFraction,
+      `holds still ${(pc.staticFraction * 100).toFixed(0)}%, budget ${(tokens.pacing.maxStaticFraction * 100).toFixed(0)}%`);
+    assert(pc.longestQuietSeconds <= tokens.pacing.maxQuietGapSeconds,
+      `${pc.longestQuietSeconds}s with nothing happening at ${pc.longestQuietAt}s`);
+    return `${(pc.staticFraction * 100).toFixed(0)}% static, ${pc.eventsPerSecond} events/s, longest quiet ${pc.longestQuietSeconds}s`;
+  });
+  await t('every shot has a beat after its opening', () => {
+    const settle = tokens.pacing.settleSeconds;
+    for (const s of built.scenes) {
+      if (s.dur < settle * 2) continue;
+      const late = s.layers.filter((l) => (l.delay || 0) > settle || l.outAt != null);
+      assert(late.length > 0, `shot ${s.index} lands everything in its first ${settle}s`);
+    }
+  });
+  await t('exits fire inside their shot, after the layer arrives', () => {
+    let exits = 0;
+    for (const s of built.scenes) for (const l of s.layers) {
+      if (l.outAt == null) continue;
+      exits++;
+      assert(l.outAt > (l.delay || 0), `${l.id} leaves at ${l.outAt}s before it arrives at ${l.delay}s`);
+      assert(l.outAt < s.dur, `${l.id} leaves at ${l.outAt}s, after its ${s.dur}s shot ends`);
+    }
+    assert(exits > 0, 'nothing ever leaves the frame');
+    return `${exits} exits`;
   });
 
   console.log('\nLicensing');

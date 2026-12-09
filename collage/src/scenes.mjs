@@ -31,39 +31,99 @@ function squareH(tokens, aspect, w) {
  * Fit a photo into the free band between the top safe area and the caption strip.
  * Sizing from the available height (rather than a fixed width) is what keeps photos
  * off the caption strip and inside frame in both aspects.
+ *
+ * `frame` is the cut: 'wide' sits the subject in the page, 'close' fills it. Cutting
+ * between the two on the same subject is what makes a hard cut read as a new shot.
  */
-function fitPhoto(tokens, aspect, isTitle, titleLines, r) {
+function fitPhoto(tokens, aspect, isTitle, titleLines, r, frame) {
   const band = captionBand(tokens, aspect);
   const bottom = band.top - 0.035;
   const top = aspect === '16x9'
     ? (isTitle ? 0.30 : 0.10)
     : (isTitle ? 0.10 + titleLines * 0.095 + 0.07 : 0.095);
   const availH = Math.max(0.18, bottom - top);
-  const ratio = 1.18;                                   // photo is taller than wide
-  const maxW = aspect === '16x9' ? 0.42 : 0.66;
-  let h = Math.min(availH, isTitle ? availH * 0.80 : availH * 0.84);
+  const close = frame === 'close' && !isTitle;
+
+  /* The two framings are different shapes, not just different sizes. A tall scrap crops a
+     landscape source hard on the sides — which is how a close shot ends up showing empty
+     sky instead of its subject — so the close shot is a wide scrap that barely crops. */
+  const ratio = close ? 0.80 : 1.18;                    // height / width
+  const maxW = close ? (aspect === '16x9' ? 0.48 : 0.72)
+                     : (aspect === '16x9' ? 0.42 : 0.66);
+  let h = availH * (isTitle ? 0.80 : 0.99);
   let w = h / ratio;
   if (w > maxW) { w = maxW; h = w * ratio; }
   w *= 0.96 + (r ? r() * 0.06 : 0.02);
   h = w * ratio;
+  if (h > availH * 0.99) { h = availH * 0.99; w = h / ratio; }
   return { at: { x: 0.5, y: top + availH / 2 }, size: { w, h } };
 }
 
 /**
- * Compose the scene graph: one scene per narration phrase, so every cut lands on a word.
- * Deterministic — the same slug always produces the same layout.
+ * Cut each narration phrase into shots.
+ *
+ * A phrase is a unit of speech, not a unit of looking: a 4.4s phrase held on one
+ * composition is a slideshow. The reference work runs 1-2s per shot, so a long phrase
+ * becomes several shots and the caption carries straight across the cut — captions are
+ * driven by audio boundaries and never by scene timing, so this costs nothing in sync.
+ */
+export function planShots(phrases, P) {
+  const maxShot = P.maxShotSeconds || 2.4;
+  const minShot = P.minShotSeconds || 1.1;
+  const cap = P.maxShotsPerPhrase || 4;
+  const shots = [];
+  phrases.forEach((ph, pi) => {
+    // the shot still on screen owns the pause after the phrase, so shots tile the timeline
+    const next = phrases[pi + 1];
+    const span = Math.max(0.5, (next ? next.start : ph.end) - ph.start);
+    let n = Math.min(cap, Math.max(1, Math.ceil(span / maxShot)));
+    while (n > 1 && span / n < minShot) n--;
+    for (let k = 0; k < n; k++) {
+      shots.push({
+        phraseIndex: pi, shotIndex: k, shotsInPhrase: n,
+        start: ph.start + (span * k) / n, dur: span / n,
+        text: ph.text, phrase: ph,
+      });
+    }
+  });
+  return shots;
+}
+
+/** Beat times inside a shot, spread across the window so nothing sits still for long. */
+function beatTimes(dur, n, window) {
+  if (n <= 0) return [];
+  const a = dur * (window ? window[0] : 0.34);
+  const b = dur * (window ? window[1] : 0.88);
+  if (n === 1) return [a + (b - a) * 0.45];
+  return Array.from({ length: n }, (_, k) => a + ((b - a) * k) / (n - 1));
+}
+
+/**
+ * Compose the scene graph: one scene per *shot*, so cuts land inside phrases as well as
+ * between them. Deterministic — the same slug always produces the same layout.
  */
 export function composeScenes({ slug, title, subtitle, phrases, assets, credits, tokens, aspect = '9x16' }) {
   const band = captionBand(tokens, aspect);
   const topSafe = 0.07;
+  const P = tokens.pacing || {};
 
   const usable = (assets || []).filter((a) => a.localCutout || a.local);
+  const shots = planShots(phrases, P);
   const scenes = [];
 
-  phrases.forEach((ph, i) => {
-    const r = rngFor(`${slug}:scene${i}`);
+  shots.forEach((shot, i) => {
+    const r = rngFor(`${slug}:shot${i}`);
     const layers = [];
+    const beats = [];                       // scheduled across the shot, not at its head
     const isTitle = i === 0;
+
+    /* A cut IS the change: the new composition is simply there on the first frame of the
+       shot. Animating it in instead leaves the frame near-blank for the first quantised
+       step (~83ms at 12fps), which reads as a flicker on every cut. Only the opening shot
+       builds itself up, because it has nothing to cut from. */
+    const opening = i === 0;
+    const arrive = (anim, delay) => (opening ? { in: anim, delay } : { in: 'none', delay: 0 });
+    const frame = shot.shotIndex % 2 === 1 ? 'close' : 'wide';
     const asset = usable.length ? usable[i % usable.length] : null;
     const accent = pick(r, ['red', 'orange']);
     const side = i % 2 === 0 ? -1 : 1;
@@ -71,67 +131,86 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
     // --- background decoration (behind everything) ---
     const cw = 0.80 + jit(r, 0.08);
     layers.push({
-      type: 'circle', id: `c${i}`, z: 2, color: accent, in: 'pop', delay: 0.02,
+      type: 'circle', id: `c${i}`, z: 2, color: accent, ...arrive('pop', 0.02),
       at: { x: 0.5 + side * (0.20 + jit(r, 0.05)), y: 0.44 + jit(r, 0.05) },
       size: { w: cw, h: squareH(tokens, '9x16', cw) },
       at16x9: { x: 0.5 + side * 0.22, y: 0.46 },
       size16x9: { w: 0.46, h: squareH(tokens, '16x9', 0.46) },
     });
 
-    if (r() < 0.6) {
-      layers.push({
+    // Two decorations that trade places mid-shot: the first leaves as the second lands,
+    // which is a beat in both directions rather than one more thing piling up.
+    const decoAt = { x: 0.5 - side * (0.24 + jit(r, 0.04)), y: 0.60 + jit(r, 0.06) };
+    const halftoneFirst = r() < 0.6;
+    layers.push(halftoneFirst
+      ? {
         type: 'halftone', id: `h${i}`, z: 3, color: r() < 0.5 ? 'blue' : 'red', opacity: 0.42,
-        shape: 'circle', in: 'pop', delay: 0.10,
-        at: { x: 0.5 - side * (0.26 + jit(r, 0.04)), y: 0.60 + jit(r, 0.06) },
-        size: { w: 0.42, h: squareH(tokens, '9x16', 0.42) },
+        shape: 'circle', ...arrive('pop', 0.10), out: 'shrink',
+        at: decoAt, size: { w: 0.42, h: squareH(tokens, '9x16', 0.42) },
         at16x9: { x: 0.5 - side * 0.28, y: 0.60 },
         size16x9: { w: 0.24, h: squareH(tokens, '16x9', 0.24) },
-      });
-    } else {
-      layers.push({
-        type: 'gridPatch', id: `g${i}`, z: 3, rot: jit(r, 7), in: side < 0 ? 'slideL' : 'slideR', delay: 0.10,
-        at: { x: 0.5 - side * 0.20, y: 0.60 + jit(r, 0.06) }, size: { w: 0.38, h: 0.26 },
+      }
+      : {
+        type: 'gridPatch', id: `g${i}`, z: 3, rot: jit(r, 7),
+        ...arrive(side < 0 ? 'slideL' : 'slideR', 0.10), out: side < 0 ? 'slideL' : 'slideR',
+        at: { x: 0.5 - side * 0.20, y: decoAt.y }, size: { w: 0.38, h: 0.26 },
         at16x9: { x: 0.5 - side * 0.27, y: 0.60 }, size16x9: { w: 0.24, h: 0.30 },
       });
-    }
+    const deco = layers[layers.length - 1];
+    beats.push(halftoneFirst
+      ? {
+        type: 'gridPatch', id: `g2${i}`, z: 3, rot: jit(r, 7), in: side < 0 ? 'slideR' : 'slideL',
+        at: { x: decoAt.x + side * 0.05, y: decoAt.y - 0.02 }, size: { w: 0.36, h: 0.25 },
+        at16x9: { x: 0.5 - side * 0.27, y: 0.58 }, size16x9: { w: 0.23, h: 0.29 },
+        _swapsWith: deco,
+      }
+      : {
+        type: 'halftone', id: `h2${i}`, z: 3, color: r() < 0.5 ? 'blue' : 'red', opacity: 0.42,
+        shape: 'circle', in: 'pop',
+        at: { x: decoAt.x + side * 0.05, y: decoAt.y - 0.02 },
+        size: { w: 0.40, h: squareH(tokens, '9x16', 0.40) },
+        at16x9: { x: 0.5 - side * 0.28, y: 0.58 },
+        size16x9: { w: 0.23, h: squareH(tokens, '16x9', 0.23) },
+        _swapsWith: deco,
+      });
 
     // --- the photo ---
     if (asset) {
       const titleLines = isTitle ? splitTitle(title).length : 0;
-      const f9 = fitPhoto(tokens, '9x16', isTitle, titleLines, r);
-      const f16 = fitPhoto(tokens, '16x9', isTitle, titleLines, null);
+      const f9 = fitPhoto(tokens, '9x16', isTitle, titleLines, r, frame);
+      const f16 = fitPhoto(tokens, '16x9', isTitle, titleLines, null, frame);
       layers.push({
         type: 'photo', id: `p${i}`, z: 10, src: webPath(asset.localCutout || asset.local),
         mask: asset.cutout === 'auto' ? 'none' : 'torn',
-        rot: jit(r, 3.5), in: pick(r, ['drop', 'slideL', 'slideR']), delay: 0.12,
+        rot: jit(r, 3.5), ...arrive(pick(r, ['drop', 'slideL', 'slideR']), 0.12),
+        // the close shot crops in; both framings sit the crop on the subject, not the centre
+        zoom: frame === 'close' && !isTitle ? 1.55 : 1, focus: 'auto',
         at: { x: 0.5 + jit(r, 0.04), y: f9.at.y }, size: f9.size,
         at16x9: { x: 0.5 + jit(r, 0.05), y: f16.at.y }, size16x9: f16.size,
       });
-      if (r() < 0.6) {
-        // stick it over a corner of the photo, where real masking tape would go
-        const corner = r() < 0.5 ? -1 : 1;
-        const top = r() < 0.7;
-        layers.push({
-          type: 'tape', id: `tp${i}`, z: 40, rot: corner * (top ? -38 : 38), in: 'none', delay: 0.30,
-          at: { x: 0.5 + corner * (f9.size.w / 2) * 0.86,
-                y: f9.at.y + (top ? -1 : 1) * (f9.size.h / 2) * 0.90 },
-          size: { w: 0.17, h: squareH(tokens, '9x16', 0.055) },
-          at16x9: { x: 0.5 + corner * (f16.size.w / 2) * 0.86,
-                    y: f16.at.y + (top ? -1 : 1) * (f16.size.h / 2) * 0.90 },
-          size16x9: { w: 0.10, h: squareH(tokens, '16x9', 0.030) },
-        });
-      }
+      // stick it over a corner of the photo, where real masking tape would go
+      const corner = r() < 0.5 ? -1 : 1;
+      const tTop = r() < 0.7;
+      beats.push({
+        type: 'tape', id: `tp${i}`, z: 40, rot: corner * (tTop ? -38 : 38), in: 'drop',
+        at: { x: 0.5 + corner * (f9.size.w / 2) * 0.86,
+              y: f9.at.y + (tTop ? -1 : 1) * (f9.size.h / 2) * 0.90 },
+        size: { w: 0.17, h: squareH(tokens, '9x16', 0.055) },
+        at16x9: { x: 0.5 + corner * (f16.size.w / 2) * 0.86,
+                  y: f16.at.y + (tTop ? -1 : 1) * (f16.size.h / 2) * 0.90 },
+        size16x9: { w: 0.10, h: squareH(tokens, '16x9', 0.030) },
+      });
     }
 
     // --- torn rule ---
     layers.push({
       type: 'tornStrip', id: `s${i}`, z: 6, color: accent === 'red' ? 'blue' : 'orange',
-      rot: jit(r, 3), in: side < 0 ? 'slideR' : 'slideL', delay: 0.22,
+      rot: jit(r, 3), ...arrive(side < 0 ? 'slideR' : 'slideL', 0.18),
       at: { x: 0.5, y: band.top - 0.09 }, size: { w: 0.84, h: 0.028 },
       at16x9: { x: 0.5, y: band.top - 0.12 }, size16x9: { w: 0.70, h: 0.030 },
     });
 
-    // --- title block, first scene only ---
+    // --- title block, first shot only ---
     if (isTitle) {
       const lines = splitTitle(title);
       lines.forEach((ln, k) => layers.push({
@@ -139,39 +218,75 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
         at: { y: topSafe + k * 0.095 }, fontSize: lines.length > 1 ? 0.105 : 0.125, maxWidth: 0.90,
         at16x9: { y: 0.07 + k * 0.14 }, fontSize16x9: lines.length > 1 ? 0.062 : 0.075,
       }));
-      if (subtitle) layers.push({
+      if (subtitle) beats.push({
         type: 'stampLabel', id: `sub${i}`, z: 62, text: subtitle, color: 'red', rot: jit(r, 3) - 2,
-        in: 'stamp', delay: 0.42, at: { x: 0.10, y: topSafe + lines.length * 0.095 + 0.045 },
+        in: 'stamp', at: { x: 0.10, y: topSafe + lines.length * 0.095 + 0.045 },
         size: { w: 0.040 }, at16x9: { x: 0.10, y: 0.07 + lines.length * 0.14 + 0.03 }, size16x9: { w: 0.024 },
       });
     } else {
-      // --- one label per scene, drawn from the phrase's own keywords ---
-      const kw = keywords(ph.text)[0];
+      /* Labels come from the phrase's own keywords, so they belong to the phrase, not the
+         shot: showing the same sticky again after a cut reads as a mistake. The keyword
+         lands on the phrase's first shot; later shots of the same phrase get the aside. */
+      const kws = keywords(shot.text);
       const noteY = 0.17 + jit(r, 0.04);
-      if (kw && kw.length <= 22) {
-        if (r() < 0.5) layers.push({
-          type: 'stampLabel', id: `st${i}`, z: 60, text: kw.toUpperCase(), color: 'red',
-          rot: jit(r, 4), in: 'stamp', delay: 0.34,
-          at: { x: 0.08, y: noteY }, size: { w: 0.044 },
-          at16x9: { x: 0.07, y: 0.16 }, size16x9: { w: 0.028 },
-        });
-        else layers.push({
-          type: 'stickyNote', id: `sn${i}`, z: 60, text: kw, rot: jit(r, 8), in: 'drop', delay: 0.34,
-          at: { x: side < 0 ? 0.78 : 0.22, y: noteY + 0.03 }, size: { w: 0.26, h: 0.24 }, fontSize: 0.044,
-          at16x9: { x: side < 0 ? 0.84 : 0.16, y: 0.24 }, size16x9: { w: 0.16, h: 0.26 }, fontSize16x9: 0.028,
-        });
+      const firstOfPhrase = shot.shotIndex === 0;
+      const kw = kws[0];
+      if (firstOfPhrase && kw && kw.length <= 22) {
+        beats.push(r() < 0.5
+          ? {
+            type: 'stampLabel', id: `st${i}`, z: 60, text: kw.toUpperCase(), color: 'red',
+            rot: jit(r, 4), in: 'stamp',
+            at: { x: 0.08, y: noteY }, size: { w: 0.044 },
+            at16x9: { x: 0.07, y: 0.16 }, size16x9: { w: 0.028 },
+          }
+          : {
+            type: 'stickyNote', id: `sn${i}`, z: 60, text: kw, rot: jit(r, 8), in: 'drop',
+            at: { x: side < 0 ? 0.78 : 0.22, y: noteY + 0.03 }, size: { w: 0.26, h: 0.24 }, fontSize: 0.044,
+            at16x9: { x: side < 0 ? 0.84 : 0.16, y: 0.24 }, size16x9: { w: 0.16, h: 0.26 }, fontSize16x9: 0.028,
+          });
       }
+      // a date or a second keyword, typed small
+      const aside = (shot.text.match(/\b(1[0-9]{3}|20[0-9]{2})\b/) || [])[1] || kws[1];
+      if ((!firstOfPhrase || shot.shotsInPhrase === 1) && aside && String(aside).length <= 28) beats.push({
+        type: 'typewriterNote', id: `tn${i}`, z: 58, text: String(aside), in: 'stamp',
+        at: { x: side < 0 ? 0.10 : 0.62, y: band.top - 0.145 }, fontSize: 0.028,
+        at16x9: { x: side < 0 ? 0.14 : 0.66, y: band.top - 0.185 }, fontSize16x9: 0.020,
+      });
     }
 
-    // A scene runs until the next phrase begins, so the pause between phrases belongs to
-    // the scene that is still on screen. Scenes then tile the timeline with no gaps.
-    const next = phrases[i + 1];
-    const end = next ? next.start : ph.end;
+    /* A fallback beat every shot can offer: the spec's torn strips in blue and orange,
+       the second one arriving from the opposite side. Pushed last, so it only ever fills a
+       slot that the photo, labels and decoration swap left empty. */
+    beats.push({
+      type: 'tornStrip', id: `s2${i}`, z: 7, color: accent === 'red' ? 'orange' : 'blue',
+      rot: jit(r, 4), in: side < 0 ? 'slideL' : 'slideR',
+      at: { x: 0.5 - side * 0.06, y: band.top - 0.055 }, size: { w: 0.52, h: 0.020 },
+      at16x9: { x: 0.5 - side * 0.08, y: band.top - 0.075 }, size16x9: { w: 0.40, h: 0.022 },
+    });
+
+    // --- schedule the beats across the shot ---
+    const want = Math.max(1, Math.min(P.maxBeatsPerShot || 4,
+      Math.round(shot.dur / (P.beatEverySeconds || 0.55))));
+    const chosen = beats.slice(0, Math.min(want, beats.length));
+    const times = beatTimes(shot.dur, chosen.length, P.beatWindow);
+    chosen.forEach((l, k) => {
+      const at = Number(times[k].toFixed(3));
+      if (l._swapsWith) { l._swapsWith.outAt = at; delete l._swapsWith; }
+      l.delay = at;
+      layers.push(l);
+    });
+
     scenes.push({
-      index: i, start: ph.start, dur: Math.max(0.5, end - ph.start),
-      phrase: ph.text, layers,
+      index: i, start: Number(shot.start.toFixed(3)), dur: Number(shot.dur.toFixed(3)),
+      phraseIndex: shot.phraseIndex, shotIndex: shot.shotIndex, frame,
+      phrase: shot.text, layers,
     });
   });
+
+  // rounding per shot must not open a gap between them
+  for (let i = 1; i < scenes.length; i++) {
+    scenes[i - 1].dur = Number((scenes[i].start - scenes[i - 1].start).toFixed(3));
+  }
 
   const lastEnd = scenes.length ? scenes[scenes.length - 1].start + scenes[scenes.length - 1].dur : 0;
   const creditsHold = tokens.credits.holdSeconds;
@@ -182,6 +297,51 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
     captions: phrases.map((p) => ({ start: p.start, end: p.end, text: p.text })),
     credits: { start: Number(lastEnd.toFixed(3)), text: credits },
     scenes,
+  };
+}
+
+/**
+ * Measure the pacing of a built graph.
+ *
+ * An "event" is a moment something arrives, leaves, or the frame cuts. Quiet time is the
+ * part of each gap between events beyond the time an entry takes to settle — i.e. time in
+ * which the picture is genuinely holding still. That is the number to keep down.
+ */
+export function pacing(built, tokens) {
+  const P = (tokens && tokens.pacing) || {};
+  const settle = P.settleSeconds || 0.35;
+  const scenes = built.scenes || [];
+  const times = [];
+  for (const s of scenes) {
+    times.push(s.start);
+    for (const l of s.layers || []) {
+      times.push(s.start + (l.delay || 0));
+      if (l.outAt != null) times.push(s.start + l.outAt);
+    }
+  }
+  const span = scenes.length ? scenes[scenes.length - 1].start + scenes[scenes.length - 1].dur : 0;
+  if (span > 0) times.push(span);                       // the credits card is itself a cut
+
+  const ts = [...new Set(times.filter((t) => t >= 0 && t <= span).map((t) => Math.round(t * 1000) / 1000))]
+    .sort((a, b) => a - b);
+
+  let quietSec = 0, longest = 0, longestAt = 0;
+  for (let i = 1; i < ts.length; i++) {
+    const quiet = Math.max(0, ts[i] - ts[i - 1] - settle);
+    quietSec += quiet;
+    if (quiet > longest) { longest = quiet; longestAt = ts[i - 1]; }
+  }
+  const n = (x) => Number(x.toFixed(3));
+  return {
+    shots: scenes.length,
+    span: n(span),
+    events: ts.length,
+    secondsPerShot: scenes.length ? n(span / scenes.length) : 0,
+    eventsPerSecond: span ? n(ts.length / span) : 0,
+    staticSeconds: n(quietSec),
+    staticFraction: span ? n(quietSec / span) : 0,
+    longestQuietSeconds: n(longest),
+    longestQuietAt: n(longestAt),
   };
 }
 
@@ -282,6 +442,14 @@ export function lint(built, tokens) {
   if (!built.credits || !built.credits.text || built.credits.text.trim().length < 10)
     problems.push({ level: 'error', msg: 'credits card is empty — every image source must be named on screen' });
 
+  // pacing: a graph that passes every other check can still be a slideshow
+  const P = tokens.pacing || {};
+  const pc = pacing(built, tokens);
+  if (P.maxStaticFraction != null && pc.staticFraction > P.maxStaticFraction)
+    problems.push({ level: 'warn', msg: `holds still ${(pc.staticFraction * 100).toFixed(0)}% of the time (budget ${(P.maxStaticFraction * 100).toFixed(0)}%) — ${pc.secondsPerShot}s per shot` });
+  if (P.maxQuietGapSeconds != null && pc.longestQuietSeconds > P.maxQuietGapSeconds)
+    problems.push({ level: 'warn', msg: `nothing happens for ${pc.longestQuietSeconds}s from ${pc.longestQuietAt}s (budget ${P.maxQuietGapSeconds}s)` });
+
   return problems;
 }
 
@@ -292,6 +460,12 @@ export function lintCli(slug) {
   const tokens = loadTokens();
   const built = readJson(file);
   let bad = 0;
+  const pc = pacing(built, tokens);
+  log.step('pacing');
+  log.info(`${pc.shots} shots over ${pc.span}s = ${pc.secondsPerShot}s/shot · ` +
+    `${pc.events} events (${pc.eventsPerSecond}/s) · holds still ${(pc.staticFraction * 100).toFixed(0)}% ` +
+    `· longest quiet ${pc.longestQuietSeconds}s at ${pc.longestQuietAt}s`);
+
   for (const aspect of ['9x16', '16x9']) {
     const problems = lint({ ...built, aspect }, tokens);
     log.step(`lint ${aspect}`);

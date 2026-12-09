@@ -167,6 +167,49 @@
     el.style.filter = `drop-shadow(${s.shadowDx}px ${s.shadowDy}px ${s.shadowBlur}px rgba(28,26,23,${s.shadowAlpha}))`;
   }
 
+  /* ---------- where is the subject? ----------
+     A tall scrap crops a landscape photo on the sides and a wide one crops it top and
+     bottom; cropping to the geometric centre is how a shot ends up being all sky. There
+     is no segmentation here and none is needed: detail is where the gradient is, so the
+     energy centroid of a 48px thumbnail puts the crop on the building rather than the
+     haze above it. Measured once from pixels we already decoded, so it stays deterministic. */
+  function focusOf(img) {
+    const N = 48, mid = { x: 0.5, y: 0.5 };
+    try {
+      const c = document.createElement('canvas');
+      c.width = N; c.height = N;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0, N, N);
+      const d = g.getImageData(0, 0, N, N).data;
+      const lum = new Float32Array(N * N);
+      for (let i = 0; i < N * N; i++)
+        lum[i] = (d[i * 4] * 0.2126 + d[i * 4 + 1] * 0.7152 + d[i * 4 + 2] * 0.0722) / 255;
+      let sx = 0, sy = 0, sw = 0;
+      for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) {
+        const i = y * N + x;
+        const gx = lum[i + 1] - lum[i - 1], gy = lum[i + N] - lum[i - N];
+        const e = Math.sqrt(gx * gx + gy * gy);
+        sx += x * e; sy += y * e; sw += e;
+      }
+      if (sw < 1e-6) return mid;
+      const cl = (v) => Math.min(0.78, Math.max(0.22, v));
+      return { x: cl(sx / sw / (N - 1)), y: cl(sy / sw / (N - 1)) };
+    } catch (e) { return mid; }           // tainted canvas, or an image that never decoded
+  }
+
+  /** Place the image inside its scrap: zoom > 1 crops in, focus decides on what. */
+  function frameImage(el, spec) {
+    const img = el._img;
+    if (!img) return;
+    const z = Math.max(1, spec.zoom || 1);
+    const f = spec.focus && spec.focus !== 'auto' ? spec.focus : focusOf(img);
+    img.style.width = (z * 100).toFixed(3) + '%';
+    img.style.height = (z * 100).toFixed(3) + '%';
+    img.style.left = (f.x * 100 * (1 - z)).toFixed(3) + '%';
+    img.style.top = (f.y * 100 * (1 - z)).toFixed(3) + '%';
+    img.style.objectPosition = (f.x * 100).toFixed(1) + '% ' + (f.y * 100).toFixed(1) + '%';
+  }
+
   const BUILDERS = {
     circle(spec, el) {
       const d = document.createElement('div');
@@ -217,7 +260,7 @@
       const img = document.createElement('img');
       img.src = spec.src;
       img.decoding = 'sync';
-      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';
+      img.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block';
 
       if (spec.mask === 'none') {
         // A real cutout already carries its own alpha, so the border has to be derived from
@@ -240,9 +283,13 @@
         sticker.style.clipPath = tornPath(el._w + b * 2, el._h + b * 2, seedPath, (spec.amp || 9) + b * 0.4, 3);
         sticker.style.filter =
           `drop-shadow(${S.shadowDx}px ${S.shadowDy}px ${S.shadowBlur}px rgba(28,26,23,${S.shadowAlpha}))`;
-        img.style.clipPath = tornPath(el._w, el._h, rnd, spec.amp || 9, 3);
+        // the clip goes on a wrapper, so the image inside is free to be bigger than the scrap
+        const win = document.createElement('div');
+        win.style.cssText = 'position:absolute;inset:0;overflow:hidden';
+        win.style.clipPath = tornPath(el._w, el._h, rnd, spec.amp || 9, 3);
+        win.appendChild(img);
         el.appendChild(sticker);
-        el.appendChild(img);
+        el.appendChild(win);
       }
       el._img = img;
     },
@@ -472,6 +519,7 @@
     fitEverything();
     const imgs = [...document.images].filter((i) => i.src);
     await Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+    for (const { el, spec } of layerIndex) if (spec.type === 'photo') frameImage(el, spec);
     seek(0);
     window.__COLLAGE_READY__ = true;
     return { w: W, h: H, layers: layerIndex.length };
@@ -531,9 +579,30 @@
     for (const { el, spec, scene } of layerIndex) {
       const local = t - scene.start - (spec.delay || 0);
       if (local < 0 || t >= scene.start + scene.dur) { el.style.visibility = 'hidden'; continue; }
+
+      const slq = Math.floor((tq - scene.start) * 1000) / 1000;   // scene-local, quantised
+      const lq = Math.floor((tq - scene.start - (spec.delay || 0)) * 1000) / 1000;
+
+      /* Exit. A layer that only ever arrives leaves the frame static for the rest of the
+         shot; outAt is what lets one piece make room for the next. */
+      let exTx = 0, exTy = 0, exSc = 1, exOp = 1;
+      if (spec.outAt != null) {
+        const q = clamp01(((slq - spec.outAt) * 1000) / (MOT.exitMs || 150));
+        if (q >= 1) { el.style.visibility = 'hidden'; continue; }
+        if (q > 0) {
+          const e = easeOutCubic(q);
+          exOp = 1 - e;
+          switch (spec.out) {
+            case 'slideL': exTx = -e * W * 0.22; break;
+            case 'slideR': exTx = e * W * 0.22; break;
+            case 'lift':   exTy = -e * H * 0.10; break;
+            case 'drop':   exTy = e * H * 0.10; break;
+            default:       exSc = 1 - e * 0.14;
+          }
+        }
+      }
       el.style.visibility = 'visible';
 
-      const lq = Math.floor((tq - scene.start - (spec.delay || 0)) * 1000) / 1000;
       const durMs = spec.in === 'drop' ? MOT.dropMs : spec.in === 'stamp' ? MOT.stampMs : MOT.slideMs;
       const p = clamp01((Math.max(0, lq) * 1000) / durMs);
 
@@ -552,9 +621,10 @@
       const wob = spec.wobble === false ? 0
         : MOT.wobbleAmpDeg * Math.sin(2 * Math.PI * MOT.wobbleHz * tq + (hashStr(spec.id) % 628) / 100);
 
-      el.style.opacity = op.toFixed(3);
+      el.style.opacity = (op * exOp).toFixed(3);
       el.style.transform =
-        `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) rotate(${(base + wob).toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+        `translate(${(tx + exTx).toFixed(2)}px,${(ty + exTy).toFixed(2)}px) ` +
+        `rotate(${(base + wob).toFixed(3)}deg) scale(${(sc * exSc).toFixed(4)})`;
     }
 
     // captions — driven by audio phrase boundaries, never by scene timing

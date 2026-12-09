@@ -102,7 +102,23 @@
     "overshoot": 1.7,
     "pushInScale": 1.06,
     "pushInEase": "linear",
-    "captionFadeMs": 90
+    "captionFadeMs": 90,
+    "exitMs": 150
+  },
+  "pacing": {
+    "$comment": "Shot length is the one number that separates this from a slideshow. A narration phrase is cut into shots of at most maxShotSeconds, and every shot schedules beats across beatWindow. The window stops well short of 1.0 so the last beat is on screen long enough to read before the cut.",
+    "maxShotSeconds": 2.4,
+    "minShotSeconds": 1.1,
+    "maxShotsPerPhrase": 4,
+    "beatEverySeconds": 0.55,
+    "maxBeatsPerShot": 4,
+    "beatWindow": [
+      0.22,
+      0.72
+    ],
+    "settleSeconds": 0.35,
+    "maxStaticFraction": 0.38,
+    "maxQuietGapSeconds": 1.7
   },
   "paper": {
     "crumpleScale": 0.0075,

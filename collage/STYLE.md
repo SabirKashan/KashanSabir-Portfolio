@@ -39,6 +39,9 @@ Every letter is its own cut-out scrap. This is the signature of the style, so it
   source from the upper left across the whole video.
 - Some photos are held down with **masking tape** at one or two corners: a translucent
   `tape #E8E0C8` strip, rotated 10–40°, with frayed ends.
+- Two framings, and they are different shapes: a **wide** shot is a tall scrap (h/w 1.18) showing
+  the subject in its setting; a **close** shot is a wide scrap (h/w 0.80) cropped ~1.55× into the
+  detail. Cutting between them on one subject is what makes a hard cut read as a new shot.
 
 ## 4. Decorations
 
@@ -79,18 +82,42 @@ separates this look from a corporate template.
 - Banned: fades between scenes, blur transitions, bounce easing on the camera, anything that reads
   as PowerPoint.
 
-## 8. Optional face cam
+## 8. Pacing and cutting
+
+Shot length is the one number that separates this from a slideshow, and it is the easiest thing
+to get wrong. The reference work runs **1–2 seconds per shot** in explanatory passages and under a
+second in a hook. A phrase of narration is a unit of speech, not a unit of looking.
+
+- A narration phrase is cut into **shots of at most 2.4s** (`pacing.maxShotSeconds`), never below
+  1.1s. The caption carries straight across the cut: captions follow audio boundaries and never
+  scene timing, so cutting inside a phrase costs nothing in sync.
+- Consecutive shots of the same phrase **alternate wide and close** on the same subject. A close
+  shot is a different shape — a wide scrap, cropped in ~1.55× — not just a bigger one.
+- Every photo's crop sits on **where the detail actually is**, measured from the image's own
+  gradient energy, not on its geometric centre. Centre-cropping is how a shot ends up being sky.
+- A shot opens with its composition arriving in the first ~0.2s, then schedules **beats** across
+  `pacing.beatWindow` (30–72% of the shot): a decoration swapping out for another, tape landing,
+  a label stamping on, a second torn strip sliding in. The window stops well short of the cut so
+  the last beat is readable before the frame changes.
+- Things **leave** as well as arrive. A shot where nothing ever exits goes static by its midpoint.
+- A keyword label belongs to its phrase, not its shot — show it once, on the phrase's first shot.
+  Repeating the same sticky note after a cut reads as a mistake.
+- Budget, enforced by `collage lint`: the frame holds still for no more than **38% of the runtime**
+  and never for more than **1.7s** at a stretch. "Holds still" means time beyond the 0.35s an entry
+  takes to settle, with nothing arriving, leaving or cutting.
+
+## 9. Optional face cam
 
 Round bubble, 360px, `red` 14px border, hard-edged shadow. Bottom-left or bottom-right, never
 centred, never overlapping the caption strip.
 
-## 9. Credits card
+## 10. Credits card
 
 Final 4 seconds. Every photo source, its author and its licence, in `CourierPrime` on paper.
 This is how the project satisfies CC-BY attribution **inside the video**, not just in a text file.
 A render **fails** rather than ship an image whose attribution is missing.
 
-## 10. Colour discipline
+## 11. Colour discipline
 
 Red and orange are **accents**, not fills — they should cover well under a quarter of the frame.
 Blue appears only in grid patches, torn strips and halftone. If a frame looks busy, remove a
