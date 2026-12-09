@@ -8,7 +8,7 @@ subtitle_ur: کابل سے خلیجِ بنگال تک
 target_seconds: 46
 voice: af_heart
 voice_ur: hf_beta
-terms: Kos Minar; Sher Shah Suri Tomb; Rohtas Fort; Grand Trunk Road Pakistan; Ashoka pillar; Mughal caravanserai India; Kabul Jalalabad highway; Khyber Pass; Peshawar old city; Lahore Shahi Guzargah; Dhaka street Bangladesh; Chittagong port Bangladesh; GT Road Pakistan; Attock bridge Indus; Grand Trunk Road Delhi; bullock cart India road; caravanserai Mughal
+terms: Kos Minar; Sher Shah Suri Tomb; Rohtas Fort; Grand Trunk Road Pakistan; Ashoka pillar; Mughal caravanserai India; Kabul Jalalabad highway; Khyber Pass; Peshawar old city; Lahore Shahi Guzargah; Dhaka street Bangladesh; Chittagong port Bangladesh; GT Road Pakistan; Attock bridge Indus; Grand Trunk Road Delhi; bullock cart India road; caravanserai Mughal; Sonargaon Bangladesh; Panam City Sonargaon; Kabul bazaar historic; Kabul street 1970s; Jalalabad Afghanistan road; Dhaka old city street; Narayanganj Bangladesh; Grand Trunk Road Bangladesh; Lahore Delhi Gate; Wazirabad Punjab
 exclude: Grand Trunk Western; Michigan; Railroad; Railway Bridge; Trowbridge; Figure Skating; Lake District; HMMWV; T55; wrecked; soldier; military; troops; army; NATO; ISAF; patrol; convoy; South Sudan; University; BRTA; stadium; Cow; cows; meat; Naval Academy; Warrior Games; Marines; metro station; accident
 ---
 
