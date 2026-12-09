@@ -3,8 +3,11 @@ topic: Grand Trunk Road
 slug: grand-trunk-road
 title: GRAND TRUNK ROAD
 subtitle: Kabul to the Bay of Bengal
-target_seconds: 45
+title_ur: شاہراہِ اعظم
+subtitle_ur: کابل سے خلیجِ بنگال تک
+target_seconds: 46
 voice: af_heart
+voice_ur: hf_beta
 ---
 
 # Script
@@ -15,15 +18,33 @@ pipeline re-reads it. Keep phrases under ~14 words so captions fit two lines.
 
 - **This road** has been in use for **2,500 years**.
 - It runs **3,655 kilometres**, from Kabul to the Bay of Bengal.
-- Through **four countries** — Afghanistan, Pakistan, India and Bangladesh.
-- In the **3rd century BCE** it was the **Uttarapatha**, the Northern Road.
-- The emperor **Chandragupta Maurya** had officials whose only job was maintaining it.
-- **Ashoka** recorded planting trees, digging wells, and building rest-houses along it.
-- In the sixteenth century **Sher Shah Suri** widened it and lined it with **caravanserais**.
-- He called it the **Sadak-e-Azam**. The Mughals called it the **Badshahi Sadak**.
-- In the **1830s** the East India Company metalled it, at **a thousand pounds** a mile.
+- Through **four countries**: Afghanistan, Pakistan, India, Bangladesh.
+- In the **3rd century BCE** it was called the **Uttarapatha**.
+- **Chandragupta Maurya** had officials whose only job was its upkeep.
+- **Ashoka** had trees planted, wells dug, and rest-houses built along it.
+- **Sher Shah Suri** widened it in the 1500s and added **caravanserais**.
+- He called it the **Sadak-e-Azam**. The Mughals called it **Badshahi Sadak**.
+- In the **1830s** the East India Company rebuilt it, **a thousand pounds** a mile.
 - Kipling called it **a river of life as nowhere else exists in the world**.
-- Today it is the **N-5** in Pakistan and **NH 44** in India — the same line.
+- Today: the **N-5** in Pakistan, **NH 44** in India.
+
+# Script (Urdu)
+
+One line per English phrase, in the same order. Latin digits on purpose: espeak-ng
+silently drops Urdu numerals (۴۴, ۱۸۳۰) from its phonemes, so they would be read as
+nothing at all. `3,655` and `N-5` are spoken correctly in Urdu.
+
+- **یہ سڑک** **ڈھائی ہزار سال** سے زیرِ استعمال ہے۔
+- یہ **3,655 کلومیٹر** لمبی ہے — کابل سے خلیجِ بنگال تک۔
+- **چار ملکوں** سے گزرتی ہے: افغانستان، پاکستان، بھارت، بنگلہ دیش۔
+- **تیسری صدی قبلِ مسیح** میں اسے **اُتراپتھ** کہا جاتا تھا۔
+- **چندر گپت موریہ** نے اس کی دیکھ بھال کے لیے الگ محکمہ رکھا تھا۔
+- **اشوک** نے اس کے کنارے درخت لگوائے، کنویں کھدوائے اور سرائیں بنوائیں۔
+- **شیر شاہ سوری** نے سولہویں صدی میں اسے چوڑا کیا اور **کارواں سرائیں** بنوائیں۔
+- اس نے اسے **سڑکِ اعظم** کہا۔ مغلوں نے اسے **بادشاہی سڑک** کہا۔
+- **1830 کی دہائی** میں ایسٹ انڈیا کمپنی نے اسے دوبارہ بنایا — **ایک ہزار پاؤنڈ** فی میل۔
+- کپلنگ نے اسے **زندگی کا ایسا دریا کہا جو دنیا میں کہیں اور نہیں**۔
+- آج یہ پاکستان میں **این-5** ہے، اور بھارت میں **این ایچ 44**۔
 
 # Fact check
 
@@ -35,15 +56,13 @@ Every claim above, against `00-research.json`:
 | 3,655 kilometres | "It runs roughly 3,655 km (2,271 mi) from Teknaf, Bangladesh … west to Kabul, Afghanistan" |
 | Kabul to the Bay of Bengal | "from Teknaf, Bangladesh on the border with Myanmar west to Kabul, Afghanistan" — Teknaf is on the Bay of Bengal coast |
 | four countries | "passing through Chittagong and Dhaka in Bangladesh, … in India, and Lahore, Rawalpindi, and Peshawar in Pakistan" + Kabul, Afghanistan |
-| 3rd century BCE, Uttarapatha | "built along an ancient route called Uttarapatha … in the 3rd century BCE" |
-| the Northern Road | "as Uttarapatha or the 'Northern Road'" |
-| Chandragupta Maurya | "built on the orders of the emperor Chandragupta Maurya" |
-| officials whose only job was maintaining it | "Chandragupta Maurya had a department of officials overseeing the maintenance of this road as mentioned by the Greek diplomat Megasthenes" |
+| 3rd century BCE, Uttarapatha | "built along an ancient route called Uttarapatha … in the 3rd century BCE"; "as Uttarapatha or the 'Northern Road'" |
+| Chandragupta Maurya's officials | "Chandragupta Maurya had a department of officials overseeing the maintenance of this road as mentioned by the Greek diplomat Megasthenes" |
 | Ashoka: trees, wells, rest-houses | "The emperor Ashoka had it recorded in his edict about having trees planted, wells built at every half kos and many 'nimisdhayas', which is often translated as rest-houses along the route" |
-| 16th century, Sher Shah Suri widened it | "Sher Shah Suri … repaired the Chandragupta's Royal Road in the 16th century … Its breadth was increased" |
+| Sher Shah Suri widened it, 1500s | "Sher Shah Suri … repaired the Chandragupta's Royal Road in the 16th century … Its breadth was increased" |
 | caravanserais | "caravanserais, kos minars and baolis were built" |
 | Sadak-e-Azam / Badshahi Sadak | "The route was referred to as 'Sadak-e-Azam' by Suri and 'Badshahi Sadak' by the Mughals." |
-| 1830s, East India Company metalled it | "In the 1830s the East India Company started a program of metalled road construction" |
+| 1830s, East India Company | "In the 1830s the East India Company started a program of metalled road construction" |
 | a thousand pounds a mile | "was rebuilt at a cost of £1000/mile" |
 | Kipling quote | Kim, quoted in the article: "such a river of life as nowhere else exists in the world" |
 | N-5 in Pakistan | "The road coincides with the current N-5 (Lahore, Gujranwala, … Peshawar and Khyber Pass…) in Pakistan" |

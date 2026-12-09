@@ -108,13 +108,23 @@ export async function voice(slug, flags = {}) {
     const { model, voices } = await ensureKokoroModel();
     const py = pythonBin();
     const phraseFile = path.join(dir, '.phrases.json');
-    fs.writeFileSync(phraseFile, JSON.stringify(phrases.map((p) => p.plain)));
+    /* Which language is spoken. Urdu needs both halves switched together: the Urdu text
+       AND a voice that can say it, which means one of Kokoro's Hindi voices. */
+    const lang = String(flags.lang || meta.lang || 'en-us');
+    const urdu = lang === 'ur';
+    if (urdu && !phrases.every((p) => p.plainUr))
+      throw new Error('--lang ur needs a "# Script (Urdu)" section in 01-script.md');
+    const voice = String(flags.voice || (urdu ? meta.voice_ur || 'hf_beta' : meta.voice) || 'af_heart');
+    if (urdu && !/^h[fm]_/.test(voice))
+      log.warn(`voice "${voice}" is not one of Kokoro's Hindi voices (hf_*/hm_*) — Urdu may not come out right`);
+
+    fs.writeFileSync(phraseFile, JSON.stringify(phrases.map((p) => (urdu ? p.plainUr : p.plain))));
     const partsDir = ensureDir(path.join(dir, 'voice-parts'));
 
-    log.step(`Kokoro TTS — ${phrases.length} phrases, voice ${flags.voice || meta.voice || 'af_heart'}`);
+    log.step(`Kokoro TTS — ${phrases.length} phrases, voice ${voice}, language ${lang}`);
     const args = [path.join(COLLAGE_DIR, 'py', 'tts_kokoro.py'),
       '--phrases', phraseFile, '--outdir', partsDir, '--out', outWav,
-      '--voice', String(flags.voice || meta.voice || 'af_heart'),
+      '--voice', voice, '--lang', lang,
       '--speed', String(flags.speed || 1.0), '--gap', String(gap),
       '--model', model, '--voices', voices];
     const res = await new Promise((resolve, reject) => {

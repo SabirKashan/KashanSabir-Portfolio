@@ -134,7 +134,11 @@
     "shadowAlpha": 0.34
   },
   "caption": {
-    "stripHeightPx": 250,
+    "stripHeightPx": {
+      "en": 250,
+      "ur": 330,
+      "both": 450
+    },
     "fontSizePx": 64,
     "lineHeight": 1.12,
     "maxCharsPerLine": 26,
@@ -143,7 +147,18 @@
     "bottomPx": {
       "9x16": 130,
       "16x9": 60
-    }
+    },
+    "$comment": "stripHeightPx is per subtitle mode. Nastaliq is a steeply sloping script: it needs roughly double the line height of Latin text, and fewer lines, or descenders collide.",
+    "urdu": {
+      "$comment": "Nastaliq ink overshoots its line box in both directions, so it needs far more leading than Latin text and a hard two-line cap.",
+      "fontFamily": "NotoNastaliqUrdu",
+      "fontSizePx": 54,
+      "lineHeight": 2.3,
+      "maxLines": 2,
+      "gapPx": 16
+    },
+    "padYPx": 18,
+    "maxLinesBilingual": 2
   },
   "faceCam": {
     "diameterPx": 360,

@@ -21,5 +21,12 @@ Source: https://github.com/google/fonts
 | Archivo-var.ttf | Archivo (variable) | OFL-1.1 |
 | Ultra-Regular.ttf | Ultra | Apache-2.0 |
 | SpecialElite-Regular.ttf | Special Elite | Apache-2.0 |
+| NotoNastaliqUrdu-var.ttf | Noto Nastaliq Urdu (variable) | OFL-1.1 |
 
 Full licence texts: OFL-1.1 https://openfontlicense.org/ · Apache-2.0 https://www.apache.org/licenses/LICENSE-2.0
+
+## Urdu
+
+Noto Nastaliq Urdu is the Nastaliq style Urdu readers expect; Naskh Arabic fonts are
+legible but read as foreign. It needs roughly twice the line height of Latin text because
+its ink overshoots the line box in both directions — see `caption.urdu` in `style.tokens.json`.

@@ -51,6 +51,7 @@ Common flags
   --aspect 9x16|16x9|both   default both        --seconds <n>   cap duration (test renders)
   --voice <id>              Kokoro voice        --cutout torn|auto
   --browser msedge|chrome|chromium             --fps <n>        default 30
+  --subs en|ur|both         subtitle languages  --lang en-us|ur  voiceover language
   --keep-frames             keep frames for debugging
   --lossless                PNG frames instead of JPEG q97 (~5x slower)
 `;

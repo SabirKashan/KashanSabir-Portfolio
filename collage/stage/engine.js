@@ -133,8 +133,11 @@
   let CFG = null, TOK = null, PAL = null, MOT = null, W = 0, H = 0;
   const layerIndex = [];   // {el, spec, scene}
   const sceneEls = [];
-  let capStrip = null, capText = null, capInner = null, faceCamEl = null, faceFrames = null, creditsEl = null;
+  let capStrip = null, capText = null, capInner = null, capInnerUr = null,
+      faceCamEl = null, faceFrames = null, creditsEl = null;
+  let SUBS = 'en';   // 'en' | 'ur' | 'both'
   const capFit = new Map();   // phrase text -> font size px, measured once at init
+  const capFitUr = new Map();
 
   const px = (v) => v.toFixed(2) + 'px';
   const asX = (v) => v * W;
@@ -412,10 +415,17 @@
   };
 
   /* ---------- captions ---------- */
+  /** Strip height in px — mirrors stripHeight() in src/scenes.mjs. */
+  function stripHeightPx() {
+    const v = TOK.caption.stripHeightPx;
+    const base = typeof v === 'number' ? v : (v[SUBS] != null ? v[SUBS] : v.en);
+    return base * (CFG.aspect === '16x9' ? 0.78 : 1);
+  }
+
   function buildCaptions() {
     const C = TOK.caption;
     const rnd = rngFor('captions');
-    const h = C.stripHeightPx * (CFG.aspect === '16x9' ? 0.78 : 1);
+    const h = stripHeightPx();
     capStrip = document.createElement('div');
     capStrip.className = 'cap-strip';
     const bottom = (C.bottomPx && C.bottomPx[CFG.aspect]) || 130;
@@ -424,11 +434,23 @@
     capStrip.style.filter = `drop-shadow(0 8px 14px rgba(28,26,23,.30))`;
     capText = document.createElement('div');
     capText.className = 'cap-text';
-    capText.style.padding = `0 ${px(W * 0.055)}`;
-    capInner = document.createElement('span');
-    capInner.className = 'cap-inner';
-    capInner.style.cssText = `line-height:${C.lineHeight};color:${PAL.ink};`;
-    capText.appendChild(capInner);
+    capText.style.padding = `${px(C.padYPx || 0)} ${px(W * 0.055)}`;
+
+    if (SUBS !== 'ur') {
+      capInner = document.createElement('span');
+      capInner.className = 'cap-inner';
+      capInner.style.cssText = `line-height:${C.lineHeight};color:${PAL.ink};`;
+      capText.appendChild(capInner);
+    }
+    if (SUBS !== 'en') {
+      const U = C.urdu || {};
+      capInnerUr = document.createElement('span');
+      capInnerUr.className = 'cap-inner-ur';
+      capInnerUr.style.cssText = `line-height:${U.lineHeight || 2.0};color:${PAL.ink};` +
+        `font-family:${U.fontFamily || 'NotoNastaliqUrdu'};` +
+        (SUBS === 'both' ? `margin-top:${px(U.gapPx || 14)};` : '');
+      capText.appendChild(capInnerUr);
+    }
     capStrip.appendChild(capText);
     document.getElementById('overlay').appendChild(capStrip);
   }
@@ -473,6 +495,7 @@
   /* ---------- init ---------- */
   async function init(cfg) {
     CFG = cfg; TOK = cfg.tokens; PAL = TOK.palette; MOT = TOK.motion;
+    SUBS = cfg.subs || 'en';
     const dim = TOK.canvas.aspects[cfg.aspect];
     W = dim.w; H = dim.h;
 
@@ -528,23 +551,40 @@
   /** Measured once, after fonts load: nothing may overflow its container at render time. */
   function fitEverything() {
     // captions: largest size at which the phrase fits the strip in <= maxLines
-    if (capInner) {
-      const C = TOK.caption;
-      const base = C.fontSizePx * (CFG.aspect === '16x9' ? 0.8 : 1);
-      const availW = capText.clientWidth, availH = capStrip.clientHeight * 0.80;
-      for (const ph of CFG.captions || []) {
-        capInner.innerHTML = capHtml(ph.text);
-        let size = base;
-        for (let i = 0; i < 26; i++) {
-          capInner.style.fontSize = px(size);
-          const lines = Math.round(capInner.scrollHeight / (size * C.lineHeight));
-          if (capInner.scrollWidth <= availW && capInner.scrollHeight <= availH && lines <= C.maxLines) break;
+    const C = TOK.caption;
+    const U = C.urdu || {};
+    const availW = capText ? capText.clientWidth : W;
+    /* Height each block may use. The padding keeps ink off the torn edge, and in bilingual
+       mode Urdu gets the larger share because Nastaliq needs more than twice the leading. */
+    const padY = (C.padYPx || 0) * (CFG.aspect === '16x9' ? 0.78 : 1);
+    const gapY = SUBS === 'both' ? (U.gapPx || 16) : 0;
+    const inner = Math.max(40, (capStrip ? capStrip.clientHeight : 0) - padY * 2 - gapY);
+    const share = SUBS === 'both' ? { en: 0.34, ur: 0.66 } : { en: 1, ur: 1 };
+    const enLines = SUBS === 'both' ? (C.maxLinesBilingual || 2) : C.maxLines;
+
+    const fitInto = (el, texts, store, size0, lineH, maxLines, availH) => {
+      if (!el) return;
+      for (const t of texts) {
+        el.innerHTML = capHtml(t);
+        let size = size0;
+        for (let i = 0; i < 30; i++) {
+          el.style.fontSize = px(size);
+          const lines = Math.round(el.scrollHeight / (size * lineH));
+          if (el.scrollWidth <= availW && el.scrollHeight <= availH && lines <= maxLines) break;
           size *= 0.94;
         }
-        capFit.set(ph.text, size);
+        store.set(t, size);
       }
-      capInner.innerHTML = ''; capInner._html = null;
-    }
+      el.innerHTML = ''; el._html = null;
+    };
+
+    const caps = CFG.captions || [];
+    fitInto(capInner, caps.map((c) => c.text),
+      capFit, C.fontSizePx * (CFG.aspect === '16x9' ? 0.8 : 1),
+      C.lineHeight, enLines, inner * share.en);
+    fitInto(capInnerUr, caps.filter((c) => c.textUr).map((c) => c.textUr),
+      capFitUr, (U.fontSizePx || 54) * (CFG.aspect === '16x9' ? 0.8 : 1),
+      U.lineHeight || 2.3, U.maxLines || 2, inner * share.ur);
     // ransom titles: scale the whole row down rather than let a long word run off-frame
     for (const { el, spec } of layerIndex) {
       if (spec.type !== 'ransomTitle') continue;
@@ -634,11 +674,22 @@
         capStrip.style.visibility = 'visible';
         const fade = clamp01(((t - ph.start) * 1000) / MOT.captionFadeMs);
         capStrip.style.opacity = fade.toFixed(3);
-        const html = capHtml(ph.text);
-        if (capInner._html !== html) {
-          capInner.innerHTML = html;
-          capInner._html = html;
-          capInner.style.fontSize = px(capFit.get(ph.text) || TOK.caption.fontSizePx);
+        if (capInner) {
+          const html = capHtml(ph.text);
+          if (capInner._html !== html) {
+            capInner.innerHTML = html;
+            capInner._html = html;
+            capInner.style.fontSize = px(capFit.get(ph.text) || TOK.caption.fontSizePx);
+          }
+        }
+        if (capInnerUr) {
+          const htmlUr = ph.textUr ? capHtml(ph.textUr) : '';
+          if (capInnerUr._html !== htmlUr) {
+            capInnerUr.innerHTML = htmlUr;
+            capInnerUr._html = htmlUr;
+            capInnerUr.style.fontSize =
+              px(capFitUr.get(ph.textUr) || (TOK.caption.urdu && TOK.caption.urdu.fontSizePx) || 58);
+          }
         }
       } else {
         capStrip.style.visibility = 'hidden';

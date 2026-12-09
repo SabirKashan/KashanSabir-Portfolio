@@ -16,7 +16,7 @@ export async function build(slug, flags = {}) {
   const research = need('00-research.json', `collage research "<topic>"`);
   const assetsData = need('02-assets.json', `collage assets ${slug}`);
   const timing = need('04-timing.json', `collage voice ${slug}`);
-  const { meta, phrases } = parseScript(slug);
+  const { meta, phrases, hasUrdu } = parseScript(slug);
   const tokens = loadTokens();
 
   if (timing.phrases.length !== phrases.length)
@@ -24,8 +24,17 @@ export async function build(slug, flags = {}) {
 
   const timed = phrases.map((p, i) => ({
     text: p.text, plain: p.plain,
+    ...(p.textUr ? { textUr: p.textUr } : {}),
     start: timing.phrases[i].start, end: timing.phrases[i].end,
   }));
+
+  /* Which subtitle languages go on screen. Asking for Urdu without an Urdu script is a
+     typo, not a request for blank captions, so it stops here. */
+  const subs = flags.subs || meta.subs || (hasUrdu ? 'both' : 'en');
+  if (!['en', 'ur', 'both'].includes(subs))
+    throw new Error(`--subs must be en, ur or both (got "${subs}")`);
+  if (subs !== 'en' && !hasUrdu)
+    throw new Error(`--subs ${subs} needs a "# Script (Urdu)" section in 01-script.md`);
 
   const title = meta.title || research.source.title;
   const subtitle = meta.subtitle || research.description || '';
@@ -33,7 +42,7 @@ export async function build(slug, flags = {}) {
 
   const built = composeScenes({
     slug, title: title.toUpperCase(), subtitle, phrases: timed,
-    assets: assetsData.chosen, credits, tokens, aspect: '9x16',
+    assets: assetsData.chosen, credits, tokens, aspect: '9x16', subs,
   });
   built.title = title;
   built.audioDuration = timing.duration;
@@ -52,5 +61,6 @@ export async function build(slug, flags = {}) {
   writeJson(out, built);
   log.ok(`→ ${out}`);
   log.info(`${built.scenes.length} scenes, ${built.duration.toFixed(2)}s total (${timing.duration.toFixed(2)}s audio + ${tokens.credits.holdSeconds}s credits)`);
+  log.info(`subtitles: ${subs === 'both' ? 'English + Urdu' : subs === 'ur' ? 'Urdu only' : 'English only'}`);
   return built;
 }

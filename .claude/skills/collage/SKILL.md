@@ -41,6 +41,9 @@ that is not code. Follow the template in an existing run.
 - 30–60s of speech is ~90–170 words. Check with `target_seconds`.
 - **Add a `# Fact check` table** mapping every claim to the source sentence in
   `00-research.json`. If a claim is not in the research, cut it — do not fill gaps from memory.
+- **Urdu is optional.** Add a `# Script (Urdu)` block with one line per English phrase, in the
+  same order, and `build` turns subtitles on by itself. Use **Latin digits** in the Urdu —
+  espeak-ng silently drops Urdu-Indic numerals, so they get spoken as nothing.
 
 **Then stop and show the user the script before running `assets`.** This is a hard gate:
 the voiceover, the scene count and the render all follow from it, so it is much cheaper to
@@ -58,11 +61,15 @@ fix here. Re-running `voice` after an edit is required if the number of phrases 
 - **Pacing.** Shots run 1.1–2.4s and the frame may hold still for at most 38% of the runtime,
   never more than 1.7s at a stretch. `lint` prints the measurement and warns when it is over.
   A graph that passes every other check can still be a slideshow — read the pacing line.
+- **Urdu and English captions pair one to one.** The parser refuses a mismatched file rather
+  than let a caption drift a line out of step with the voice. Never "fix" it by padding a line.
 
 ## Flags worth knowing
 
 | Flag | Use |
 |---|---|
+| `--subs en\|ur\|both` | Which subtitle languages go on screen. Defaults to `both` when the script has an Urdu block. |
+| `--lang ur` | Urdu voiceover. Kokoro ships no Urdu voice: the text is phonemised by espeak-ng as Urdu and spoken by a Hindi voice (`hf_beta` by default), whose IPA is all but identical. |
 | `--vo path.wav` | Use the user's own recording instead of TTS; aligned by pause detection. |
 | `--voice af_heart` | Kokoro voice id. |
 | `--aspect 9x16\|16x9` | Default renders both. |

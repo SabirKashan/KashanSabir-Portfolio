@@ -22,6 +22,8 @@ def main():
     ap.add_argument("--out", required=True, help="concatenated wav to write")
     ap.add_argument("--model", default=os.environ.get("KOKORO_MODEL", ""))
     ap.add_argument("--voices", default=os.environ.get("KOKORO_VOICES", ""))
+    ap.add_argument("--lang", default="en-us",
+                    help="espeak-ng language for phonemisation, e.g. en-us, ur, hi")
     args = ap.parse_args()
 
     try:
@@ -43,10 +45,26 @@ def main():
     os.makedirs(args.outdir, exist_ok=True)
     kokoro = Kokoro(args.model, args.voices)
 
+    # Kokoro ships no Urdu voice, but espeak-ng phonemises Urdu and the result is all but
+    # identical to Hindi IPA, which a Hindi voice speaks natively. So for anything Kokoro
+    # does not take directly we phonemise ourselves and hand it the phonemes.
+    tokenizer = None
+    if args.lang not in ("en-us", "en-gb"):
+        from kokoro_onnx.tokenizer import Tokenizer
+        tokenizer = Tokenizer()
+
     out, cursor, sr = [], 0.0, None
     chunks = []
     for i, text in enumerate(phrases):
-        samples, sr = kokoro.create(text, voice=args.voice, speed=args.speed, lang="en-us")
+        if tokenizer is None:
+            samples, sr = kokoro.create(text, voice=args.voice, speed=args.speed, lang=args.lang)
+        else:
+            ph = tokenizer.phonemize(text, lang=args.lang)
+            if not ph.strip():
+                raise SystemExit(json.dumps({"ok": False, "error":
+                    f"espeak-ng produced no phonemes for phrase {i} in {args.lang!r}: {text!r}. "
+                    f"Urdu numerals are dropped silently — use Latin digits."}))
+            samples, sr = kokoro.create(ph, voice=args.voice, speed=args.speed, is_phonemes=True)
         samples = np.asarray(samples, dtype="float32")
         # trim near-silence at both ends so timings reflect speech, not encoder padding
         amp = np.abs(samples)

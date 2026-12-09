@@ -106,18 +106,34 @@ second in a hook. A phrase of narration is a unit of speech, not a unit of looki
   and never for more than **1.7s** at a stretch. "Holds still" means time beyond the 0.35s an entry
   takes to settle, with nothing arriving, leaving or cutting.
 
-## 9. Optional face cam
+## 9. Urdu subtitles
+
+Urdu is optional and off unless the script has a `# Script (Urdu)` block. `--subs en|ur|both`
+chooses what goes on screen; `--lang ur` makes the *voiceover* Urdu too.
+
+- **Nastaliq, not Naskh.** Noto Nastaliq Urdu. A Naskh face is legible but reads as foreign.
+- Nastaliq ink overshoots its line box in both directions, so it takes **2.3× line height** and a
+  hard **two-line cap** — against 1.12× and three lines for English.
+- The caption strip grows to suit: 250px English only, 330px Urdu only, 450px for both. The safe
+  band moves with it automatically, so photos shrink rather than collide.
+- Bold keywords go red in both scripts, and should mark the *same fact* in each language.
+- **Latin digits in Urdu lines.** espeak-ng silently drops Urdu-Indic numerals (۴۴, ۱۸۳۰) from its
+  phonemes, so they would be spoken as nothing. `3,655` and `N-5` are read correctly in Urdu.
+- Urdu and English lines must pair one to one. The parser refuses the file otherwise: a caption one
+  line out of step with the voice is worse than no Urdu at all.
+
+## 10. Optional face cam
 
 Round bubble, 360px, `red` 14px border, hard-edged shadow. Bottom-left or bottom-right, never
 centred, never overlapping the caption strip.
 
-## 10. Credits card
+## 11. Credits card
 
 Final 4 seconds. Every photo source, its author and its licence, in `CourierPrime` on paper.
 This is how the project satisfies CC-BY attribution **inside the video**, not just in a text file.
 A render **fails** rather than ship an image whose attribution is missing.
 
-## 11. Colour discipline
+## 12. Colour discipline
 
 Red and orange are **accents**, not fills — they should cover well under a quarter of the frame.
 Blue appears only in grid patches, torn strips and halftone. If a frame looks busy, remove a

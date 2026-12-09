@@ -5,9 +5,10 @@ import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr } from '../src/util.mjs';
-import { lint, captionBand, pacing, planShots } from '../src/scenes.mjs';
+import { lint, captionBand, pacing, planShots, composeScenes, stripHeight } from '../src/scenes.mjs';
 import { classifyLicense } from '../src/assets.mjs';
 import { proportionalTiming } from '../src/voice.mjs';
+import { parseScript } from '../src/script.mjs';
 import { serve, openStage } from '../src/render.mjs';
 
 const run = promisify(execFile);
@@ -80,7 +81,75 @@ if (!hasRun) {
   const assetsData = readJson(path.join(dir, '02-assets.json'));
   const credits = fs.readFileSync(path.join(dir, 'CREDITS.txt'), 'utf8');
 
-  console.log('\nShot planning');
+  console.log('\nSubtitles');
+const UR_PH = [
+  { text: '**This road** has been in use for **2,500 years**.',
+    textUr: '**یہ سڑک** **ڈھائی ہزار سال** سے زیرِ استعمال ہے۔', start: 0, end: 2.4 },
+  { text: 'Kipling called it **a river of life as nowhere else exists in the world**.',
+    textUr: 'کپلنگ نے اسے **زندگی کا ایسا دریا کہا جو دنیا میں کہیں اور نہیں**۔', start: 2.4, end: 6.8 },
+];
+const urGraph = (aspect, subs) => composeScenes({
+  slug: 'subs-test', title: 'GRAND TRUNK ROAD', subtitle: 'test',
+  phrases: UR_PH, assets: [], credits: 'credits for the subtitle test', tokens, aspect, subs,
+});
+
+await t('the caption strip grows for a second language', () => {
+  const en = stripHeight(tokens, '9x16', 'en');
+  const ur = stripHeight(tokens, '9x16', 'ur');
+  const both = stripHeight(tokens, '9x16', 'both');
+  assert(both > ur && ur > en, `expected en < ur < both, got ${en} ${ur} ${both}`);
+  return `${en} / ${ur} / ${both} px`;
+});
+await t('a taller strip pushes the safe band up', () => {
+  const en = captionBand(tokens, '9x16', 'en').top;
+  const both = captionBand(tokens, '9x16', 'both').top;
+  assert(both < en, `bilingual band top ${both} should sit above English-only ${en}`);
+  return `${en.toFixed(3)} → ${both.toFixed(3)}`;
+});
+for (const subs of ['en', 'ur', 'both']) {
+  await t(`--subs ${subs} lints clean in both aspects`, () => {
+    for (const aspect of ['9x16', '16x9']) {
+      const errs = lint({ ...urGraph(aspect, subs), aspect }, tokens).filter((p) => p.level === 'error');
+      assert(!errs.length, `${aspect}: ` + errs.map((e) => e.msg).join('; '));
+    }
+  });
+}
+await t('nothing reaches into the taller bilingual band', () => {
+  for (const aspect of ['9x16', '16x9']) {
+    const band = captionBand(tokens, aspect, 'both');
+    for (const sc of urGraph(aspect, 'both').scenes) for (const l of sc.layers) {
+      if (!['photo', 'stampLabel', 'stickyNote', 'ransomTitle'].includes(l.type)) continue;
+      const at = (aspect === '16x9' && l.at16x9) || l.at;
+      const size = (aspect === '16x9' && l.size16x9) || l.size;
+      if (!at || !size) continue;
+      const bottom = at.y + (size.h != null ? size.h : size.w) / 2;
+      assert(bottom <= band.top + 1e-6, `${aspect} ${l.id} reaches ${bottom.toFixed(3)} > ${band.top.toFixed(3)}`);
+    }
+  }
+});
+await t('Urdu captions ride along with their English phrase', () => {
+  const g = urGraph('9x16', 'both');
+  assert(g.subs === 'both', 'graph should record the subtitle mode');
+  g.captions.forEach((c, i) => {
+    assert(c.textUr === UR_PH[i].textUr, `caption ${i} lost its Urdu`);
+    assert(c.start === UR_PH[i].start, `caption ${i} start drifted`);
+  });
+  return `${g.captions.length} paired captions`;
+});
+await t('a mismatched Urdu block is rejected, not silently misaligned', () => {
+  const dir = fs.mkdtempSync(path.join(ROOT, 'runs', '.subtest-'));
+  try {
+    fs.writeFileSync(path.join(dir, '01-script.md'),
+      '---\nslug: x\n---\n\n# Script\n\n- one\n- two\n\n# Script (Urdu)\n\n- ایک\n');
+    let threw = null;
+    try { parseScript(path.basename(dir)); } catch (e) { threw = e; }
+    assert(threw, 'expected an error when the Urdu block has fewer lines');
+    assert(/pair one to one/.test(threw.message), `unhelpful message: ${threw.message}`);
+    return threw.message.split('.')[0].slice(0, 60) + '…';
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+console.log('\nShot planning');
 await t('a long phrase is cut into several shots', () => {
   const P = tokens.pacing;
   const shots = planShots([{ start: 0, end: 4.4, text: 'a' }, { start: 4.6, end: 9.0, text: 'b' }], P);
@@ -122,7 +191,7 @@ console.log('\nScene graph');
   });
   await t('nothing meaningful enters the caption band', () => {
     for (const aspect of ['9x16', '16x9']) {
-      const band = captionBand(tokens, aspect);
+      const band = captionBand(tokens, aspect, built.subs);
       for (const s of built.scenes) for (const l of s.layers) {
         if (!['photo', 'stampLabel', 'stickyNote', 'ransomTitle'].includes(l.type)) continue;
         const at = (aspect === '16x9' && l.at16x9) || l.at;

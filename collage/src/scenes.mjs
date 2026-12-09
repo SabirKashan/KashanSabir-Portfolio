@@ -12,11 +12,18 @@ export const LAYER_TYPES = new Set([
 
 /* ---------------- scene composition ---------------- */
 
+/** Height of the caption strip in px. Depends on which subtitle languages are on. */
+export function stripHeight(tokens, aspect, subs) {
+  const v = tokens.caption.stripHeightPx;
+  const px = typeof v === 'number' ? v : (v[subs || 'en'] != null ? v[subs || 'en'] : v.en);
+  return px * (aspect === '16x9' ? 0.78 : 1);
+}
+
 /** The band the caption strip owns. Nothing else may enter it. */
-export function captionBand(tokens, aspect) {
+export function captionBand(tokens, aspect, subs) {
   const { h } = tokens.canvas.aspects[aspect];
   const C = tokens.caption;
-  const height = C.stripHeightPx * (aspect === '16x9' ? 0.78 : 1);
+  const height = stripHeight(tokens, aspect, subs);
   const bottom = (C.bottomPx && C.bottomPx[aspect]) || 130;
   return { top: (h - bottom - height) / h, bottom: (h - bottom) / h };
 }
@@ -35,8 +42,8 @@ function squareH(tokens, aspect, w) {
  * `frame` is the cut: 'wide' sits the subject in the page, 'close' fills it. Cutting
  * between the two on the same subject is what makes a hard cut read as a new shot.
  */
-function fitPhoto(tokens, aspect, isTitle, titleLines, r, frame) {
-  const band = captionBand(tokens, aspect);
+function fitPhoto(tokens, aspect, isTitle, titleLines, r, frame, subs) {
+  const band = captionBand(tokens, aspect, subs);
   const bottom = band.top - 0.035;
   const top = aspect === '16x9'
     ? (isTitle ? 0.30 : 0.10)
@@ -102,8 +109,8 @@ function beatTimes(dur, n, window) {
  * Compose the scene graph: one scene per *shot*, so cuts land inside phrases as well as
  * between them. Deterministic — the same slug always produces the same layout.
  */
-export function composeScenes({ slug, title, subtitle, phrases, assets, credits, tokens, aspect = '9x16' }) {
-  const band = captionBand(tokens, aspect);
+export function composeScenes({ slug, title, subtitle, phrases, assets, credits, tokens, aspect = '9x16', subs = 'en' }) {
+  const band = captionBand(tokens, aspect, subs);
   const topSafe = 0.07;
   const P = tokens.pacing || {};
 
@@ -177,8 +184,8 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
     // --- the photo ---
     if (asset) {
       const titleLines = isTitle ? splitTitle(title).length : 0;
-      const f9 = fitPhoto(tokens, '9x16', isTitle, titleLines, r, frame);
-      const f16 = fitPhoto(tokens, '16x9', isTitle, titleLines, null, frame);
+      const f9 = fitPhoto(tokens, '9x16', isTitle, titleLines, r, frame, subs);
+      const f16 = fitPhoto(tokens, '16x9', isTitle, titleLines, null, frame, subs);
       layers.push({
         type: 'photo', id: `p${i}`, z: 10, src: webPath(asset.localCutout || asset.local),
         mask: asset.cutout === 'auto' ? 'none' : 'torn',
@@ -292,9 +299,12 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
   const creditsHold = tokens.credits.holdSeconds;
 
   return {
-    slug, seed: slug, aspect,
+    slug, seed: slug, aspect, subs,
     duration: Number((lastEnd + creditsHold).toFixed(3)),
-    captions: phrases.map((p) => ({ start: p.start, end: p.end, text: p.text })),
+    captions: phrases.map((p) => ({
+      start: p.start, end: p.end, text: p.text,
+      ...(p.textUr ? { textUr: p.textUr } : {}),
+    })),
     credits: { start: Number(lastEnd.toFixed(3)), text: credits },
     scenes,
   };
@@ -384,7 +394,7 @@ export function lint(built, tokens) {
   const problems = [];
   const aspect = built.aspect || '9x16';
   const dim = tokens.canvas.aspects[aspect];
-  const band = captionBand(tokens, aspect);
+  const band = captionBand(tokens, aspect, built.subs);
   const safe = dim.safe;
   const safeX = safe.x / dim.w;
   const topSafe = safe.top / dim.h;

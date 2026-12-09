@@ -23,22 +23,39 @@ export function parseScript(slug) {
     body = raw.slice(fm[0].length);
   }
 
-  // keep only the section between "# Script" and the next top-level heading
-  const start = body.search(/^#\s+Script\s*$/m);
-  const section = start >= 0 ? body.slice(start + 1) : body;
-  const nextH1 = section.search(/^#\s+/m);
-  const scriptBlock = nextH1 >= 0 ? section.slice(0, nextH1) : section;
+  /** Bullets of the "# <heading>" section, up to the next top-level heading. */
+  const bulletsOf = (heading) => {
+    const re = new RegExp(`^#\\s+${heading}\\s*$`, 'm');
+    const start = body.search(re);
+    if (start < 0) return null;
+    const section = body.slice(start + 1);
+    const nextH1 = section.search(/^#\s+/m);
+    return (nextH1 >= 0 ? section.slice(0, nextH1) : section)
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.startsWith('- '))
+      .map((l) => l.slice(2).trim())
+      .filter(Boolean);
+  };
 
-  const phrases = scriptBlock
-    .split('\n')
-    .map((l) => l.trim())
-    .filter((l) => l.startsWith('- '))
-    .map((l) => l.slice(2).trim())
-    .filter(Boolean)
-    .map((text) => ({ text, plain: text.replace(/\*\*(.+?)\*\*/g, '$1').trim() }));
+  const en = bulletsOf('Script');
+  if (!en || !en.length) throw new Error(`No "- " narration lines found under "# Script" in ${file}`);
 
-  if (!phrases.length) throw new Error(`No "- " narration lines found in ${file}`);
-  return { meta, phrases, file };
+  // Urdu is optional, but if it is there it must pair 1:1 — a caption drifting one line
+  // out of step with the voice is worse than no Urdu at all, so this fails loudly.
+  const ur = bulletsOf('Script \\(Urdu\\)');
+  if (ur && ur.length !== en.length)
+    throw new Error(
+      `${file}: "# Script" has ${en.length} lines but "# Script (Urdu)" has ${ur.length}. ` +
+      `They must pair one to one.`);
+
+  const strip = (t) => t.replace(/\*\*(.+?)\*\*/g, '$1').trim();
+  const phrases = en.map((text, i) => ({
+    text, plain: strip(text),
+    ...(ur ? { textUr: ur[i], plainUr: strip(ur[i]) } : {}),
+  }));
+
+  return { meta, phrases, hasUrdu: !!ur, file };
 }
 
 export const spokenWords = (phrases) => phrases.reduce((n, p) => n + p.plain.split(/\s+/).length, 0);
