@@ -1,0 +1,20 @@
+# dependencies
+collage/node_modules/
+collage/.venv/
+
+# large downloads — re-fetched on demand
+collage/models/
+collage/tools/
+
+# render outputs and intermediates
+renders/*.mp4
+runs/*/frames/
+runs/*/stills/
+runs/*/voice-parts/
+runs/*/assets/
+runs/*/*.wav
+runs/*/.phrases.json
+
+# os
+.DS_Store
+Thumbs.db

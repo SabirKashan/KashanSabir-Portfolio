@@ -1,0 +1,14 @@
+{
+  "name": "collage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vox-style paper-collage explainer videos from a single topic.",
+  "engines": { "node": ">=20" },
+  "bin": { "collage": "./bin/collage.mjs" },
+  "scripts": {
+    "doctor": "node bin/collage.mjs doctor",
+    "test": "node test/run-tests.mjs"
+  },
+  "dependencies": { "playwright": "^1.49.0" }
+}

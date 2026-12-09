@@ -1,0 +1,142 @@
+{
+  "$comment": "Machine-readable twin of STYLE.md. The renderer reads ONLY this file. Edit both together.",
+  "canvas": {
+    "fps": 30,
+    "aspects": {
+      "9x16": {
+        "w": 1080,
+        "h": 1920,
+        "safe": {
+          "top": 130,
+          "bottom": 410,
+          "x": 70
+        }
+      },
+      "16x9": {
+        "w": 1920,
+        "h": 1080,
+        "safe": {
+          "top": 90,
+          "bottom": 290,
+          "x": 130
+        }
+      }
+    }
+  },
+  "palette": {
+    "paperWarm": "#E8E2D4",
+    "paperGrey": "#D9D3C5",
+    "paperDeep": "#CFC7B6",
+    "red": "#D3321F",
+    "redDeep": "#B2241A",
+    "orange": "#E8762C",
+    "orangeDeep": "#C85A18",
+    "blue": "#2B5F8C",
+    "blueLight": "#4E86B4",
+    "ink": "#1C1A17",
+    "inkSoft": "#3A3630",
+    "sticker": "#FAF7F0",
+    "sticky": "#F2D04B",
+    "stickyDeep": "#E3B81F",
+    "tape": "#E8E0C8"
+  },
+  "fonts": {
+    "ransom": [
+      "Anton",
+      "ArchivoBlack",
+      "AlfaSlabOne",
+      "AbrilFatface",
+      "Bungee",
+      "Staatliches",
+      "Ultra",
+      "RubikMonoOne"
+    ],
+    "stamp": [
+      "Oswald",
+      "BebasNeue"
+    ],
+    "typewriter": [
+      "SpecialElite",
+      "CourierPrime"
+    ],
+    "hand": [
+      "Caveat"
+    ],
+    "caption": [
+      "Archivo"
+    ]
+  },
+  "ransom": {
+    "scrapFills": [
+      "#FAF7F0",
+      "#F2D04B",
+      "#E8E2D4",
+      "#D9D3C5",
+      "#E8762C",
+      "#2B5F8C",
+      "#D3321F",
+      "#CFC7B6"
+    ],
+    "letterInks": [
+      "#1C1A17",
+      "#D3321F",
+      "#2B5F8C",
+      "#E8762C",
+      "#FAF7F0"
+    ],
+    "rotJitterDeg": 7,
+    "yJitterPx": 10,
+    "scrapPadPx": {
+      "x": 14,
+      "y": 8
+    },
+    "minContrast": 4.5
+  },
+  "motion": {
+    "quantizeFps": 12,
+    "wobbleAmpDeg": 0.6,
+    "wobbleHz": 0.45,
+    "dropMs": 180,
+    "slideMs": 260,
+    "stampMs": 130,
+    "overshoot": 1.7,
+    "pushInScale": 1.06,
+    "pushInEase": "linear",
+    "captionFadeMs": 90
+  },
+  "paper": {
+    "crumpleScale": 0.0075,
+    "crumpleOctaves": 4,
+    "grainOpacity": 0.22,
+    "vignette": 0.3
+  },
+  "sticker": {
+    "borderPx": 16,
+    "shadowDx": 6,
+    "shadowDy": 10,
+    "shadowBlur": 12,
+    "shadowAlpha": 0.34
+  },
+  "caption": {
+    "stripHeightPx": 250,
+    "fontSizePx": 64,
+    "lineHeight": 1.12,
+    "maxCharsPerLine": 26,
+    "maxLines": 3,
+    "keywordColor": "#D3321F",
+    "bottomPx": {
+      "9x16": 130,
+      "16x9": 60
+    }
+  },
+  "faceCam": {
+    "diameterPx": 360,
+    "borderPx": 14,
+    "borderColor": "#D3321F"
+  },
+  "credits": {
+    "fontSizePx": 30,
+    "lineHeight": 1.45,
+    "holdSeconds": 4.0
+  }
+}

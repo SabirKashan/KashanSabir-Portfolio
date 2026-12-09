@@ -1,0 +1,8 @@
+# All of these resolve to native Windows ARM64 wheels — verified against PyPI metadata.
+# kokoro-onnx pulls onnxruntime, numpy, espeakng-loader and phonemizer.
+kokoro-onnx>=0.6.1
+soundfile>=0.14.0
+numpy>=2.0
+# Only needed when you supply your own recording and want word-level timings.
+# sherpa-onnx ships win_arm64 wheels; faster-whisper does NOT (CTranslate2 is x64-only).
+sherpa-onnx>=2.0.0

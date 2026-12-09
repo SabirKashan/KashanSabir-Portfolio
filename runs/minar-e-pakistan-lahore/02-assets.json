@@ -1,0 +1,106 @@
+{
+  "slug": "minar-e-pakistan-lahore",
+  "fetchedAt": "2026-12-09T15:55:18.730Z",
+  "allowlist": [
+    "CC0-1.0",
+    "Public domain",
+    "CC BY-SA",
+    "CC BY"
+  ],
+  "chosen": [
+    {
+      "title": "Minar-e-Pakistan.jpg",
+      "pageid": 8782335,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Minar-e-Pakistan.jpg/1280px-Minar-e-Pakistan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Minar-e-Pakistan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 1280,
+      "height": 775,
+      "mime": "image/jpeg",
+      "author": "Guilhem Vellut",
+      "credit": "Minar-e-Pakistan",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Minar-e-Pakistan",
+      "local": "/home/user/KashanSabir-Portfolio/runs/minar-e-pakistan-lahore/assets/raw/01-Minar-e-Pakistan.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Minar-e-Pakistan 2011.JPG",
+      "pageid": 19786213,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_2011.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Minar-e-Pakistan_2011.JPG/1280px-Minar-e-Pakistan_2011.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Minar-e-Pakistan_2011.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 1280,
+      "height": 850,
+      "mime": "image/jpeg",
+      "author": "Irfan0552007",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Minar-e-Pakistan",
+      "local": "/home/user/KashanSabir-Portfolio/runs/minar-e-pakistan-lahore/assets/raw/03-Minar-e-Pakistan_2011.JPG.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Minar-e-Pakistan view from Mosque.jpg",
+      "pageid": 21523374,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_view_from_Mosque.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Minar-e-Pakistan_view_from_Mosque.jpg/1280px-Minar-e-Pakistan_view_from_Mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Minar-e-Pakistan_view_from_Mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 1280,
+      "height": 1707,
+      "mime": "image/jpeg",
+      "author": "Wajiha",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Minar-e-Pakistan",
+      "local": "/home/user/KashanSabir-Portfolio/runs/minar-e-pakistan-lahore/assets/raw/04-Minar-e-Pakistan_view_from_Mosque.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Minar-e-Pakistan 001.jpg",
+      "pageid": 35130236,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_001.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Minar-e-Pakistan_001.jpg/1280px-Minar-e-Pakistan_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Minar-e-Pakistan_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Aliuzair99",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Minar-e-Pakistan",
+      "local": "/home/user/KashanSabir-Portfolio/runs/minar-e-pakistan-lahore/assets/raw/05-Minar-e-Pakistan_001.jpg.jpg",
+      "cutout": "torn"
+    }
+  ],
+  "rejected": [
+    {
+      "title": "Minar-e-Pakistan-Lahore-Picture-wallpaper-2013.jpg",
+      "reason": "too small (327px)"
+    },
+    {
+      "title": "FoundationStone-Minar-e-Pakistan.png",
+      "reason": "too small (468px)"
+    },
+    {
+      "title": "Minar-e-Pakistan 2.jpg",
+      "reason": "download failed"
+    },
+    {
+      "title": "Minar-e-Pakistan - 000.jpg",
+      "reason": "download failed"
+    }
+  ]
+}

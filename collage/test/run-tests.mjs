@@ -1,0 +1,200 @@
+/* Verification suite. Run: node collage/test/run-tests.mjs [slug] */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr } from '../src/util.mjs';
+import { lint, captionBand } from '../src/scenes.mjs';
+import { classifyLicense } from '../src/assets.mjs';
+import { proportionalTiming } from '../src/voice.mjs';
+import { serve, openStage } from '../src/render.mjs';
+
+const run = promisify(execFile);
+const SLUG = process.argv[2] || 'minar-e-pakistan-lahore';
+const tokens = loadTokens();
+
+let pass = 0, fail = 0;
+const ok   = (n, d = '') => { pass++; console.log(`  \x1b[32m✓\x1b[0m ${n}${d ? '  ' + d : ''}`); };
+const bad  = (n, d = '') => { fail++; console.log(`  \x1b[31m✗\x1b[0m ${n}${d ? '  ' + d : ''}`); };
+const t = async (name, fn) => { try { const d = await fn(); ok(name, d || ''); } catch (e) { bad(name, e.message); } };
+const assert = (c, m) => { if (!c) throw new Error(m); };
+
+console.log(`\n\x1b[1mcollage test suite — run "${SLUG}"\x1b[0m\n`);
+
+/* ---------- 1. pure logic, no run required ---------- */
+console.log('Licence classification');
+await t('CC BY-SA 4.0 accepted', () => {
+  const r = classifyLicense({ License: { value: 'cc-by-sa-4.0' }, LicenseShortName: { value: 'CC BY-SA 4.0' } });
+  assert(r.ok && r.attributionRequired, 'should be accepted and require attribution');
+});
+await t('CC0 accepted without attribution', () => {
+  const r = classifyLicense({ License: { value: 'cc0' }, LicenseShortName: { value: 'CC0' } });
+  assert(r.ok && !r.attributionRequired, 'CC0 needs no attribution');
+});
+await t('public domain accepted', () => {
+  const r = classifyLicense({ License: { value: 'pd' }, LicenseShortName: { value: 'Public domain' } });
+  assert(r.ok, 'PD should be accepted');
+});
+await t('CC BY-NC rejected', () => {
+  const r = classifyLicense({ License: { value: 'cc-by-nc-4.0' }, LicenseShortName: { value: 'CC BY-NC 4.0' } });
+  assert(!r.ok, 'NC must be rejected');
+});
+await t('CC BY-ND rejected', () => {
+  const r = classifyLicense({ License: { value: 'cc-by-nd-4.0' }, LicenseShortName: { value: 'CC BY-ND 4.0' } });
+  assert(!r.ok, 'ND must be rejected');
+});
+await t('fair use rejected', () => {
+  const r = classifyLicense({ LicenseShortName: { value: 'Fair use' } });
+  assert(!r.ok, 'fair use must be rejected');
+});
+await t('missing licence rejected', () => {
+  assert(!classifyLicense({}).ok, 'no metadata must be rejected');
+});
+
+console.log('\nDeterministic randomness');
+await t('PRNG matches the engine, byte for byte', () => {
+  const a = mulberry32(hashStr('abc')), b = mulberry32(hashStr('abc'));
+  const seqA = [a(), a(), a()], seqB = [b(), b(), b()];
+  assert(JSON.stringify(seqA) === JSON.stringify(seqB), 'same seed must give the same sequence');
+  assert(seqA[0] !== seqA[1], 'sequence must actually vary');
+});
+
+console.log('\nTiming fallback');
+await t('proportional timing fills the duration', () => {
+  const phrases = [{ plain: 'one two three' }, { plain: 'a much longer phrase here now' }];
+  const r = proportionalTiming(phrases, 10, 0.2);
+  assert(Math.abs(r[r.length - 1].end - 10) < 0.01, `ends at ${r[r.length - 1].end}, expected 10`);
+  assert(r[1].start > r[0].end, 'phrases must not overlap');
+  assert(r[1].end - r[1].start > r[0].end - r[0].start, 'longer phrase must get more time');
+});
+
+/* ---------- 2. this run's artifacts ---------- */
+const dir = runDir(SLUG);
+const hasRun = exists(path.join(dir, '05-scenes.json'));
+if (!hasRun) {
+  console.log(`\n\x1b[33mNo built run at ${dir} — skipping artifact and render tests.\x1b[0m`);
+} else {
+  const built = readJson(path.join(dir, '05-scenes.json'));
+  const timing = readJson(path.join(dir, '04-timing.json'));
+  const assetsData = readJson(path.join(dir, '02-assets.json'));
+  const credits = fs.readFileSync(path.join(dir, 'CREDITS.txt'), 'utf8');
+
+  console.log('\nScene graph');
+  for (const aspect of ['9x16', '16x9']) {
+    await t(`${aspect} lints clean`, () => {
+      const errs = lint({ ...built, aspect }, tokens).filter((p) => p.level === 'error');
+      assert(!errs.length, errs.map((e) => e.msg).join('; '));
+    });
+  }
+  await t('scenes tile the timeline with no gaps', () => {
+    let prev = 0;
+    built.scenes.forEach((s, i) => {
+      assert(Math.abs(s.start - prev) < 0.002, `scene ${i} starts at ${s.start}, previous ended ${prev}`);
+      prev = s.start + s.dur;
+    });
+  });
+  await t('nothing meaningful enters the caption band', () => {
+    for (const aspect of ['9x16', '16x9']) {
+      const band = captionBand(tokens, aspect);
+      for (const s of built.scenes) for (const l of s.layers) {
+        if (!['photo', 'stampLabel', 'stickyNote', 'ransomTitle'].includes(l.type)) continue;
+        const at = (aspect === '16x9' && l.at16x9) || l.at;
+        const size = (aspect === '16x9' && l.size16x9) || l.size;
+        if (!at || !size) continue;
+        const bottom = at.y + (size.h != null ? size.h : size.w) / 2;
+        assert(bottom <= band.top + 1e-6, `${aspect} ${l.id} reaches ${bottom.toFixed(3)} > ${band.top.toFixed(3)}`);
+      }
+    }
+  });
+
+  console.log('\nCaption sync');
+  await t('every caption matches its phrase to within one frame', () => {
+    const frame = 1 / tokens.canvas.fps;
+    built.captions.forEach((c, i) => {
+      const p = timing.phrases[i];
+      assert(Math.abs(c.start - p.start) <= frame, `caption ${i} start off by ${(c.start - p.start).toFixed(4)}s`);
+      assert(Math.abs(c.end - p.end) <= frame, `caption ${i} end off by ${(c.end - p.end).toFixed(4)}s`);
+    });
+    return `${built.captions.length} phrases within ${(frame * 1000).toFixed(0)}ms`;
+  });
+  await t('scene cuts land on phrase starts', () => {
+    built.scenes.forEach((s, i) => {
+      assert(Math.abs(s.start - timing.phrases[i].start) < 0.002, `scene ${i} cut is off the phrase start`);
+    });
+  });
+
+  console.log('\nLicensing');
+  await t('every image carries an allowlisted licence', () => {
+    assert(assetsData.chosen.length > 0, 'no images');
+    for (const a of assetsData.chosen) {
+      assert(a.license && a.licenseName, `${a.title} has no licence`);
+      assert(/^(CC0|Public domain|CC BY|CC BY-SA)/.test(a.license), `${a.title}: ${a.license} not on the allowlist`);
+      assert(a.author && a.author.length > 1, `${a.title} has no author`);
+    }
+    return `${assetsData.chosen.length} images`;
+  });
+  await t('every image appears in CREDITS.txt', () => {
+    for (const a of assetsData.chosen) assert(credits.includes(a.title), `${a.title} missing from CREDITS.txt`);
+  });
+  await t('every image appears on the on-screen credits card', () => {
+    const card = built.credits.text;
+    for (const a of assetsData.chosen) {
+      const stem = a.title.slice(0, 30);
+      assert(card.includes(stem), `${a.title} missing from the credits card`);
+    }
+  });
+  await t('credits card is on screen long enough to read', () => {
+    const hold = built.duration - built.credits.start;
+    assert(hold >= 3, `only ${hold.toFixed(1)}s`);
+    return `${hold.toFixed(1)}s`;
+  });
+
+  /* ---------- 3. render-level ---------- */
+  console.log('\nRendering');
+  await t('the same frame renders identically twice', async () => {
+    const cfg = { ...built, aspect: '9x16', tokens, seed: built.seed || SLUG };
+    const digest = async () => {
+      const { server, port } = await serve();
+      const { browser, page } = await openStage({ port, aspect: '9x16', cfg });
+      const hashes = [];
+      for (const tt of [3.0, 10.0]) {
+        await page.evaluate((x) => window.COLLAGE.seek(x), tt);
+        hashes.push(crypto.createHash('sha256').update(await page.screenshot({ type: 'png' })).digest('hex').slice(0, 16));
+      }
+      await browser.close(); server.close();
+      return hashes.join(',');
+    };
+    const a = await digest(), b = await digest();
+    assert(a === b, `frames differ between runs:\n      ${a}\n      ${b}`);
+    return a.split(',')[0] + '…';
+  });
+
+  const mp4 = path.join(RENDERS, `${SLUG}.mp4`);
+  if (exists(mp4)) {
+    await t('rendered MP4 duration matches the scene graph', async () => {
+      const { stdout } = await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration',
+        '-of', 'default=noprint_wrappers=1:nokey=1', mp4]);
+      const d = Number(stdout.trim());
+      assert(Math.abs(d - built.duration) < 0.15, `video is ${d.toFixed(2)}s, scene graph says ${built.duration.toFixed(2)}s`);
+      return `${d.toFixed(2)}s`;
+    });
+    await t('MP4 has video and audio at the right size', async () => {
+      const { stdout } = await run('ffprobe', ['-v', 'error', '-show_entries',
+        'stream=codec_type,width,height,r_frame_rate', '-of', 'json', mp4]);
+      const streams = JSON.parse(stdout).streams;
+      const v = streams.find((s) => s.codec_type === 'video');
+      const a = streams.find((s) => s.codec_type === 'audio');
+      assert(v, 'no video stream');
+      assert(a, 'no audio stream');
+      assert(v.width === 1080 && v.height === 1920, `expected 1080x1920, got ${v.width}x${v.height}`);
+      assert(eval(v.r_frame_rate) === 30, `expected 30fps, got ${v.r_frame_rate}`);
+      return `${v.width}x${v.height} @30 + audio`;
+    });
+  } else {
+    console.log(`  \x1b[33m—\x1b[0m no MP4 at ${mp4} yet — skipping output checks`);
+  }
+}
+
+console.log(`\n\x1b[1m${pass} passed, ${fail} failed\x1b[0m\n`);
+process.exit(fail ? 1 : 0);

@@ -1,0 +1,44 @@
+{
+  "slug": "minar-e-pakistan-lahore",
+  "source": "kokoro-chunked",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/minar-e-pakistan-lahore/03-voice.wav",
+  "duration": 21.748,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "In Lahore, a **seventy-metre** tower marks where **Pakistan** began.",
+      "plain": "In Lahore, a seventy-metre tower marks where Pakistan began.",
+      "start": 0,
+      "end": 3.4823
+    },
+    {
+      "index": 1,
+      "text": "On **23 March 1940**, the Muslim League met on this ground",
+      "plain": "On 23 March 1940, the Muslim League met on this ground",
+      "start": 3.6623,
+      "end": 8.0097
+    },
+    {
+      "index": 2,
+      "text": "and passed the **Lahore Resolution** — the first call for a separate Muslim homeland.",
+      "plain": "and passed the Lahore Resolution — the first call for a separate Muslim homeland.",
+      "start": 8.1897,
+      "end": 12.6427
+    },
+    {
+      "index": 3,
+      "text": "**Eight years** of building, paid for by a tax on **cinema and racing tickets**.",
+      "plain": "Eight years of building, paid for by a tax on cinema and racing tickets.",
+      "start": 12.8227,
+      "end": 16.8476
+    },
+    {
+      "index": 4,
+      "text": "Ten concrete petals at its base; its rostrum faces the **Badshahi Mosque**.",
+      "plain": "Ten concrete petals at its base; its rostrum faces the Badshahi Mosque.",
+      "start": 17.0276,
+      "end": 21.7481
+    }
+  ]
+}

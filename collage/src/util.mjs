@@ -1,0 +1,130 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const COLLAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const ROOT = path.resolve(COLLAGE_DIR, '..');
+export const RUNS = path.join(ROOT, 'runs');
+export const RENDERS = path.join(ROOT, 'renders');
+
+/* Wikimedia asks automated clients to identify themselves. Generic tool identity only —
+   never the user's name or email. */
+export const UA =
+  'CollageVideoBot/0.1 (open-source educational video tool; +https://github.com/SabirKashan/KashanSabir-Portfolio)';
+
+export const FPS = 30;
+
+export function loadTokens() {
+  return JSON.parse(fs.readFileSync(path.join(COLLAGE_DIR, 'style.tokens.json'), 'utf8'));
+}
+
+export function slugify(s) {
+  return String(s)
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'untitled';
+}
+
+export function runDir(slug) { return path.join(RUNS, slug); }
+
+export function ensureDir(p) { fs.mkdirSync(p, { recursive: true }); return p; }
+
+export function writeJson(file, obj) {
+  ensureDir(path.dirname(file));
+  fs.writeFileSync(file, JSON.stringify(obj, null, 2) + '\n');
+  return file;
+}
+
+export function readJson(file) { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+
+export function exists(p) { try { fs.accessSync(p); return true; } catch { return false; } }
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* Wikimedia rate-limits by IP and we may share one. Serialise requests per host behind a
+   minimum gap so a run stays polite instead of racing into 429s. */
+const MIN_GAP_MS = { 'en.wikipedia.org': 1100, 'commons.wikimedia.org': 1100, 'upload.wikimedia.org': 250, 'thumb.wikimedia.org': 250 };
+const lastHit = new Map();
+const chains = new Map();
+
+function politely(host, fn) {
+  const gap = MIN_GAP_MS[host] ?? 0;
+  if (!gap) return fn();
+  const prev = chains.get(host) ?? Promise.resolve();
+  const next = prev.then(async () => {
+    const wait = gap - (Date.now() - (lastHit.get(host) ?? 0));
+    if (wait > 0) await sleep(wait);
+    try { return await fn(); } finally { lastHit.set(host, Date.now()); }
+  });
+  // keep the chain alive even if this link rejects
+  chains.set(host, next.then(() => {}, () => {}));
+  return next;
+}
+
+/** fetch with a descriptive UA, Retry-After support and backoff on 429/5xx. */
+export async function fetchRetry(url, { tries = 6, timeoutMs = 45000, headers = {} } = {}) {
+  const host = new URL(url).host;
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    let retryAfterMs = 0;
+    try {
+      return await politely(host, async () => {
+        const ac = new AbortController();
+        const timer = setTimeout(() => ac.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, {
+            signal: ac.signal,
+            headers: { 'User-Agent': UA, 'Accept-Encoding': 'gzip', ...headers },
+          });
+          if (res.status === 429 || res.status >= 500) {
+            const ra = Number(res.headers.get('retry-after'));
+            retryAfterMs = Number.isFinite(ra) && ra > 0 ? Math.min(ra * 1000 + 500, 60000) : 0;
+            throw new Error(`HTTP ${res.status}`);
+          }
+          if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} for ${url}`), { fatal: true });
+          return res;
+        } finally { clearTimeout(timer); }
+      });
+    } catch (e) {
+      lastErr = e;
+      if (e.fatal) throw e;
+      if (i < tries - 1) await sleep(retryAfterMs || 900 * 2 ** i + Math.random() * 500);
+    }
+  }
+  throw new Error(`fetch failed after ${tries} tries: ${url} — ${lastErr?.message}`);
+}
+
+export async function fetchJson(url, opts) { return (await fetchRetry(url, opts)).json(); }
+
+export async function fetchBuffer(url, opts) {
+  return Buffer.from(await (await fetchRetry(url, opts)).arrayBuffer());
+}
+
+export const log = {
+  step: (m) => console.log(`\x1b[1m\x1b[36m▸ ${m}\x1b[0m`),
+  ok:   (m) => console.log(`  \x1b[32m✓\x1b[0m ${m}`),
+  warn: (m) => console.log(`  \x1b[33m!\x1b[0m ${m}`),
+  err:  (m) => console.error(`  \x1b[31m✗\x1b[0m ${m}`),
+  info: (m) => console.log(`    ${m}`),
+};
+
+/** Deterministic PRNG, mirrored byte-for-byte in stage/engine.js so Node and the page agree. */
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function hashStr(s) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}

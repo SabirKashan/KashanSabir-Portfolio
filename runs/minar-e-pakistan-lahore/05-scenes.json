@@ -1,0 +1,841 @@
+{
+  "slug": "minar-e-pakistan-lahore",
+  "seed": "minar-e-pakistan-lahore",
+  "aspect": "9x16",
+  "duration": 25.748,
+  "captions": [
+    {
+      "start": 0,
+      "end": 3.4823,
+      "text": "In Lahore, a **seventy-metre** tower marks where **Pakistan** began."
+    },
+    {
+      "start": 3.6623,
+      "end": 8.0097,
+      "text": "On **23 March 1940**, the Muslim League met on this ground"
+    },
+    {
+      "start": 8.1897,
+      "end": 12.6427,
+      "text": "and passed the **Lahore Resolution** — the first call for a separate Muslim homeland."
+    },
+    {
+      "start": 12.8227,
+      "end": 16.8476,
+      "text": "**Eight years** of building, paid for by a tax on **cinema and racing tickets**."
+    },
+    {
+      "start": 17.0276,
+      "end": 21.7481,
+      "text": "Ten concrete petals at its base; its rostrum faces the **Badshahi Mosque**."
+    }
+  ],
+  "credits": {
+    "start": 21.748,
+    "text": "SOURCES\n\nText: Wikipedia, \"Minar-e-Pakistan\" (CC BY-SA 4.0)\n\nMinar-e-Pakistan.jpg\n   Guilhem Vellut · CC BY-SA 2.0\nMinar-e-Pakistan 2011.JPG\n   Irfan0552007 · CC BY-SA 3.0\nMinar-e-Pakistan view from Mosque.jpg\n   Wajiha · CC BY-SA 3.0\nMinar-e-Pakistan 001.jpg\n   Aliuzair99 · CC BY-SA 3.0\n\nWikimedia Commons · PD / CC BY / CC BY-SA"
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0,
+      "dur": 3.6623,
+      "phrase": "In Lahore, a **seventy-metre** tower marks where **Pakistan** began.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c0",
+          "z": 2,
+          "color": "orange",
+          "in": "pop",
+          "delay": 0.02,
+          "at": {
+            "x": 0.2707713428651914,
+            "y": 0.40764425828587264
+          },
+          "size": {
+            "w": 0.7979821019619704,
+            "h": 0.4488649323536083
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g0",
+          "z": 3,
+          "rot": -0.18730786629021168,
+          "in": "slideL",
+          "delay": 0.1,
+          "at": {
+            "x": 0.7,
+            "y": 0.5856019351445139
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.77,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          }
+        },
+        {
+          "type": "photo",
+          "id": "p0",
+          "z": 10,
+          "src": "/runs/minar-e-pakistan-lahore/assets/raw/01-Minar-e-Pakistan.jpg.jpg",
+          "mask": "torn",
+          "rot": -2.383918563602492,
+          "in": "drop",
+          "delay": 0.12,
+          "at": {
+            "x": 0.48837050441652535,
+            "y": 0.5635416666666667
+          },
+          "size": {
+            "w": 0.26649723820492893,
+            "h": 0.3144667410818161
+          },
+          "at16x9": {
+            "x": 0.46163090099580584,
+            "y": 0.5144444444444444
+          },
+          "size16x9": {
+            "w": 0.2849566854990584,
+            "h": 0.3362488888888889
+          }
+        },
+        {
+          "type": "tape",
+          "id": "tp0",
+          "z": 40,
+          "rot": 38,
+          "in": "none",
+          "delay": 0.3,
+          "at": {
+            "x": 0.38540618757188055,
+            "y": 0.4220316331798495
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.3774686252354049,
+            "y": 0.36313244444444437
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s0",
+          "z": 6,
+          "color": "orange",
+          "rot": 1.8172561931423843,
+          "in": "slideR",
+          "delay": 0.22,
+          "at": {
+            "x": 0.5,
+            "y": 0.7120833333333334
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.6820833333333334
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "ransomTitle",
+          "id": "t0_0",
+          "z": 60,
+          "text": "MINAR-E",
+          "in": "drop",
+          "delay": 0.06,
+          "at": {
+            "y": 0.07
+          },
+          "fontSize": 0.105,
+          "maxWidth": 0.9,
+          "at16x9": {
+            "y": 0.07
+          },
+          "fontSize16x9": 0.062
+        },
+        {
+          "type": "ransomTitle",
+          "id": "t0_1",
+          "z": 60,
+          "text": "PAKISTAN",
+          "in": "drop",
+          "delay": 0.18,
+          "at": {
+            "y": 0.165
+          },
+          "fontSize": 0.105,
+          "maxWidth": 0.9,
+          "at16x9": {
+            "y": 0.21000000000000002
+          },
+          "fontSize16x9": 0.062
+        },
+        {
+          "type": "stampLabel",
+          "id": "sub0",
+          "z": 62,
+          "text": "Lahore, Pakistan",
+          "color": "red",
+          "rot": 0.9157860828563571,
+          "in": "stamp",
+          "delay": 0.42,
+          "at": {
+            "x": 0.1,
+            "y": 0.305
+          },
+          "size": {
+            "w": 0.04
+          },
+          "at16x9": {
+            "x": 0.1,
+            "y": 0.38
+          },
+          "size16x9": {
+            "w": 0.024
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 3.6623,
+      "dur": 4.5274,
+      "phrase": "On **23 March 1940**, the Muslim League met on this ground",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c1",
+          "z": 2,
+          "color": "orange",
+          "in": "pop",
+          "delay": 0.02,
+          "at": {
+            "x": 0.6751598671777174,
+            "y": 0.45088390913791954
+          },
+          "size": {
+            "w": 0.7583283834531904,
+            "h": 0.42655971569241957
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "gridPatch",
+          "id": "g1",
+          "z": 3,
+          "rot": -6.9034106764011085,
+          "in": "slideR",
+          "delay": 0.1,
+          "at": {
+            "x": 0.3,
+            "y": 0.6442412601504475
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.26
+          },
+          "at16x9": {
+            "x": 0.22999999999999998,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.3
+          }
+        },
+        {
+          "type": "photo",
+          "id": "p1",
+          "z": 10,
+          "src": "/runs/minar-e-pakistan-lahore/assets/raw/03-Minar-e-Pakistan_2011.JPG.jpg",
+          "mask": "torn",
+          "rot": 2.68627713015303,
+          "in": "drop",
+          "delay": 0.12,
+          "at": {
+            "x": 0.4742509556747973,
+            "y": 0.43104166666666666
+          },
+          "size": {
+            "w": 0.46061875448406703,
+            "h": 0.543530130291199
+          },
+          "at16x9": {
+            "x": 0.5236047465819865,
+            "y": 0.4144444444444444
+          },
+          "size16x9": {
+            "w": 0.41159999999999997,
+            "h": 0.48568799999999995
+          }
+        },
+        {
+          "type": "tape",
+          "id": "tp1",
+          "z": 40,
+          "rot": 38,
+          "in": "none",
+          "delay": 0.3,
+          "at": {
+            "x": 0.6980660644281488,
+            "y": 0.6756302252977062
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6769879999999999,
+            "y": 0.6330040444444444
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s1",
+          "z": 6,
+          "color": "orange",
+          "rot": 0.5404453701339662,
+          "in": "slideL",
+          "delay": 0.22,
+          "at": {
+            "x": 0.5,
+            "y": 0.7120833333333334
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.6820833333333334
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "stampLabel",
+          "id": "st1",
+          "z": 60,
+          "text": "23 MARCH 1940",
+          "color": "red",
+          "rot": -2.434533655643463,
+          "in": "stamp",
+          "delay": 0.34,
+          "at": {
+            "x": 0.08,
+            "y": 0.20879993356764318
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 8.1897,
+      "dur": 4.632999999999999,
+      "phrase": "and passed the **Lahore Resolution** — the first call for a separate Muslim homeland.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c2",
+          "z": 2,
+          "color": "red",
+          "in": "pop",
+          "delay": 0.02,
+          "at": {
+            "x": 0.32516683998983353,
+            "y": 0.40758995903655887
+          },
+          "size": {
+            "w": 0.7896701547876,
+            "h": 0.44418946206802506
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h2",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "delay": 0.1,
+          "at": {
+            "x": 0.7810005540959537,
+            "y": 0.596805778266862
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          }
+        },
+        {
+          "type": "photo",
+          "id": "p2",
+          "z": 10,
+          "src": "/runs/minar-e-pakistan-lahore/assets/raw/04-Minar-e-Pakistan_view_from_Mosque.jpg.jpg",
+          "mask": "torn",
+          "rot": 0.36400418472476304,
+          "in": "drop",
+          "delay": 0.12,
+          "at": {
+            "x": 0.4885281191021204,
+            "y": 0.43104166666666666
+          },
+          "size": {
+            "w": 0.4743873727599759,
+            "h": 0.5597770998567715
+          },
+          "at16x9": {
+            "x": 0.5425487314118073,
+            "y": 0.4144444444444444
+          },
+          "size16x9": {
+            "w": 0.41159999999999997,
+            "h": 0.48568799999999995
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s2",
+          "z": 6,
+          "color": "blue",
+          "rot": -2.2316624326631427,
+          "in": "slideR",
+          "delay": 0.22,
+          "at": {
+            "x": 0.5,
+            "y": 0.7120833333333334
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.6820833333333334
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn2",
+          "z": 60,
+          "text": "Lahore Resolution",
+          "rot": -6.860649224370718,
+          "in": "drop",
+          "delay": 0.34,
+          "at": {
+            "x": 0.78,
+            "y": 0.1998204857297242
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.84,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 12.8227,
+      "dur": 4.2049,
+      "phrase": "**Eight years** of building, paid for by a tax on **cinema and racing tickets**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c3",
+          "z": 2,
+          "color": "red",
+          "in": "pop",
+          "delay": 0.02,
+          "at": {
+            "x": 0.6745606306008994,
+            "y": 0.47592570940963924
+          },
+          "size": {
+            "w": 0.8548645976930858,
+            "h": 0.48086133620236077
+          },
+          "at16x9": {
+            "x": 0.72,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h3",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "delay": 0.1,
+          "at": {
+            "x": 0.23251822056248783,
+            "y": 0.6480852325726301
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.21999999999999997,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          }
+        },
+        {
+          "type": "photo",
+          "id": "p3",
+          "z": 10,
+          "src": "/runs/minar-e-pakistan-lahore/assets/raw/05-Minar-e-Pakistan_001.jpg.jpg",
+          "mask": "torn",
+          "rot": 3.258635997772217,
+          "in": "drop",
+          "delay": 0.12,
+          "at": {
+            "x": 0.5001487869024277,
+            "y": 0.43104166666666666
+          },
+          "size": {
+            "w": 0.48429542490497607,
+            "h": 0.5714686013878717
+          },
+          "at16x9": {
+            "x": 0.5479265959467738,
+            "y": 0.4144444444444444
+          },
+          "size16x9": {
+            "w": 0.41159999999999997,
+            "h": 0.48568799999999995
+          }
+        },
+        {
+          "type": "tape",
+          "id": "tp3",
+          "z": 40,
+          "rot": -38,
+          "in": "none",
+          "delay": 0.3,
+          "at": {
+            "x": 0.2917529672908603,
+            "y": 0.688202537291209
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.323012,
+            "y": 0.6330040444444444
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s3",
+          "z": 6,
+          "color": "blue",
+          "rot": 2.6059529702179134,
+          "in": "slideL",
+          "delay": 0.22,
+          "at": {
+            "x": 0.5,
+            "y": 0.7120833333333334
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.6820833333333334
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn3",
+          "z": 60,
+          "text": "Eight years",
+          "rot": 3.6631353609263897,
+          "in": "drop",
+          "delay": 0.34,
+          "at": {
+            "x": 0.22,
+            "y": 0.1920593790151179
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.16,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 17.0276,
+      "dur": 4.720500000000001,
+      "phrase": "Ten concrete petals at its base; its rostrum faces the **Badshahi Mosque**.",
+      "layers": [
+        {
+          "type": "circle",
+          "id": "c4",
+          "z": 2,
+          "color": "red",
+          "in": "pop",
+          "delay": 0.02,
+          "at": {
+            "x": 0.3037823463091627,
+            "y": 0.46414032819215206
+          },
+          "size": {
+            "w": 0.8707016643881799,
+            "h": 0.4897696862183512
+          },
+          "at16x9": {
+            "x": 0.28,
+            "y": 0.46
+          },
+          "size16x9": {
+            "w": 0.46,
+            "h": 0.8177777777777778
+          }
+        },
+        {
+          "type": "halftone",
+          "id": "h4",
+          "z": 3,
+          "color": "red",
+          "opacity": 0.42,
+          "shape": "circle",
+          "in": "pop",
+          "delay": 0.1,
+          "at": {
+            "x": 0.7435762920975685,
+            "y": 0.6066193564329296
+          },
+          "size": {
+            "w": 0.42,
+            "h": 0.23625
+          },
+          "at16x9": {
+            "x": 0.78,
+            "y": 0.6
+          },
+          "size16x9": {
+            "w": 0.24,
+            "h": 0.42666666666666664
+          }
+        },
+        {
+          "type": "photo",
+          "id": "p4",
+          "z": 10,
+          "src": "/runs/minar-e-pakistan-lahore/assets/raw/01-Minar-e-Pakistan.jpg.jpg",
+          "mask": "torn",
+          "rot": 3.201303150737658,
+          "in": "slideL",
+          "delay": 0.12,
+          "at": {
+            "x": 0.492136569339782,
+            "y": 0.43104166666666666
+          },
+          "size": {
+            "w": 0.4807587566094414,
+            "h": 0.5672953327991408
+          },
+          "at16x9": {
+            "x": 0.5309020502958447,
+            "y": 0.4144444444444444
+          },
+          "size16x9": {
+            "w": 0.41159999999999997,
+            "h": 0.48568799999999995
+          }
+        },
+        {
+          "type": "tape",
+          "id": "tp4",
+          "z": 40,
+          "rot": -38,
+          "in": "none",
+          "delay": 0.3,
+          "at": {
+            "x": 0.7067262653420598,
+            "y": 0.17575876690705328
+          },
+          "size": {
+            "w": 0.17,
+            "h": 0.0309375
+          },
+          "at16x9": {
+            "x": 0.6769879999999999,
+            "y": 0.1958848444444444
+          },
+          "size16x9": {
+            "w": 0.1,
+            "h": 0.05333333333333333
+          }
+        },
+        {
+          "type": "tornStrip",
+          "id": "s4",
+          "z": 6,
+          "color": "blue",
+          "rot": -2.9774170755408704,
+          "in": "slideR",
+          "delay": 0.22,
+          "at": {
+            "x": 0.5,
+            "y": 0.7120833333333334
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.028
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.6820833333333334
+          },
+          "size16x9": {
+            "w": 0.7,
+            "h": 0.03
+          }
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn4",
+          "z": 60,
+          "text": "Badshahi Mosque",
+          "rot": -6.990665189921856,
+          "in": "drop",
+          "delay": 0.34,
+          "at": {
+            "x": 0.78,
+            "y": 0.18551389329135418
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.84,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028
+        }
+      ]
+    }
+  ],
+  "title": "MINAR-E-PAKISTAN",
+  "audioDuration": 21.748
+}

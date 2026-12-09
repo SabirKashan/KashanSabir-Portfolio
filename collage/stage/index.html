@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>collage stage</title>
+<style>
+  @font-face{font-family:Anton;src:url(/collage/assets/fonts/Anton-Regular.ttf)format('truetype')}
+  @font-face{font-family:ArchivoBlack;src:url(/collage/assets/fonts/ArchivoBlack-Regular.ttf)format('truetype')}
+  @font-face{font-family:AlfaSlabOne;src:url(/collage/assets/fonts/AlfaSlabOne-Regular.ttf)format('truetype')}
+  @font-face{font-family:AbrilFatface;src:url(/collage/assets/fonts/AbrilFatface-Regular.ttf)format('truetype')}
+  @font-face{font-family:Bungee;src:url(/collage/assets/fonts/Bungee-Regular.ttf)format('truetype')}
+  @font-face{font-family:Staatliches;src:url(/collage/assets/fonts/Staatliches-Regular.ttf)format('truetype')}
+  @font-face{font-family:Ultra;src:url(/collage/assets/fonts/Ultra-Regular.ttf)format('truetype')}
+  @font-face{font-family:RubikMonoOne;src:url(/collage/assets/fonts/RubikMonoOne-Regular.ttf)format('truetype')}
+  @font-face{font-family:BebasNeue;src:url(/collage/assets/fonts/BebasNeue-Regular.ttf)format('truetype')}
+  @font-face{font-family:SpecialElite;src:url(/collage/assets/fonts/SpecialElite-Regular.ttf)format('truetype')}
+  @font-face{font-family:CourierPrime;src:url(/collage/assets/fonts/CourierPrime-Regular.ttf)format('truetype')}
+  @font-face{font-family:CourierPrime;font-weight:700;src:url(/collage/assets/fonts/CourierPrime-Bold.ttf)format('truetype')}
+  @font-face{font-family:Oswald;src:url(/collage/assets/fonts/Oswald-var.ttf)format('truetype');font-weight:200 700}
+  @font-face{font-family:Caveat;src:url(/collage/assets/fonts/Caveat-var.ttf)format('truetype');font-weight:400 700}
+  @font-face{font-family:Archivo;src:url(/collage/assets/fonts/Archivo-var.ttf)format('truetype');font-weight:100 900}
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000;overflow:hidden}
+  /* No transitions or animations anywhere — every value is written by seek(t). */
+  *,*::before,*::after{transition:none!important;animation:none!important}
+
+  #stage{position:relative;overflow:hidden;transform-origin:0 0}
+  #camera{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+  .scene{position:absolute;inset:0}
+  .layer{position:absolute;transform-origin:50% 50%;will-change:transform}
+  #overlay{position:absolute;inset:0;pointer-events:none}
+
+  .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+  .vign{position:absolute;inset:0;pointer-events:none}
+
+  .ransom-letter{display:inline-block;position:relative}
+  .ransom-scrap{position:absolute;inset:0}
+  .ransom-glyph{position:relative;display:block;text-align:center;line-height:1}
+
+  .cap-strip{position:absolute;left:0;right:0}
+  .cap-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .cap-inner{display:block;text-align:center;font-family:Archivo;font-weight:800;
+             letter-spacing:-.015em;text-wrap:balance}
+  .cap-inner b{font-weight:800}
+
+  .stamp{display:inline-block;font-family:Oswald;font-weight:700;text-transform:uppercase;
+         letter-spacing:.09em;white-space:nowrap}
+  .sticky{font-family:Caveat;font-weight:700;display:flex;align-items:center;justify-content:center;
+          text-align:center;padding:8%}
+  .typenote{font-family:CourierPrime;white-space:pre-line}
+  .credits{font-family:CourierPrime;white-space:pre-line}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="camera"></div>
+  <div id="overlay"></div>
+</div>
+
+<!-- Shared SVG filters & patterns. Paper, tears and sticker borders are all generated here:
+     no texture images, nothing to licence, resolution-independent. -->
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+  <filter id="f-crumple" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0075" numOctaves="4" seed="7" result="n"/>
+    <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="2.4" diffuseConstant="1" result="lit">
+      <feDistantLight azimuth="235" elevation="62"/>
+    </feDiffuseLighting>
+    <feComposite in="lit" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/>
+  </filter>
+
+  <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="g"/>
+    <feColorMatrix in="g" type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5" intercept="0"/></feComponentTransfer>
+  </filter>
+
+  <!-- fibrous fuzz along a torn edge -->
+  <filter id="f-fiber" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+
+  <!-- white sticker border that follows the subject's own alpha, then a soft shadow -->
+  <filter id="f-sticker" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="16" result="dil"/>
+    <feFlood flood-color="#FAF7F0" result="white"/>
+    <feComposite in="white" in2="dil" operator="in" result="border"/>
+    <feMerge result="stuck">
+      <feMergeNode in="border"/><feMergeNode in="SourceGraphic"/>
+    </feMerge>
+    <feDropShadow in="stuck" dx="6" dy="10" stdDeviation="6" flood-color="#1C1A17" flood-opacity="0.34"/>
+  </filter>
+
+  <pattern id="p-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect width="40" height="40" fill="#F4F1E6"/>
+    <path d="M0 0H40M0 0V40" stroke="#6E93B8" stroke-width="1.4" opacity="0.55"/>
+  </pattern>
+
+  <pattern id="p-halftone-red" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="7" r="3.6" fill="#D3321F"/>
+  </pattern>
+  <pattern id="p-halftone-blue" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="3.2" fill="#2B5F8C"/>
+  </pattern>
+</defs></svg>
+
+<script src="/collage/stage/engine.js"></script>
+</body>
+</html>
