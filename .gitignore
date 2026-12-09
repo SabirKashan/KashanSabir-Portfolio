@@ -10,10 +10,12 @@ collage/tools/
 renders/*.mp4
 runs/*/frames/
 runs/*/stills/
-runs/*/voice-parts/
 runs/*/assets/
 runs/*/*.wav
-runs/*/.phrases.json
+# per-variant working dirs and scratch files: voice-parts.ur/, .phrases.ur.json, ...
+runs/*/voice-parts*/
+runs/*/.vo-parts*/
+runs/*/.phrases*.json
 
 # os
 .DS_Store

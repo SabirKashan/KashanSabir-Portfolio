@@ -217,7 +217,9 @@ async function voiceFromClips(dirPath, phrases, outWav, gap) {
   /* Normalise each clip to the same mono 24 kHz the rest of the pipeline uses, then
      concatenate with a fixed gap. Measuring after conversion, not before, keeps the
      timings honest: a resample can shift a duration by a sample or two. */
-  const partsDir = ensureDir(path.join(path.dirname(outWav), '.vo-parts'));
+  // one working dir per voiceover, emptied first so a re-run cannot pick up stale clips
+  const stem = path.basename(outWav).replace(/\.wav$/, '').replace(/^03-voice/, '');
+  const partsDir = path.join(path.dirname(outWav), `.vo-parts${stem}`);
   fs.rmSync(partsDir, { recursive: true, force: true });
   ensureDir(partsDir);
   const rows = [];
