@@ -39,6 +39,7 @@ collage — paper-collage explainer videos from one topic
 
   collage doctor                      check this machine can run the pipeline
   collage research "<topic>"          Wikipedia facts        → runs/<slug>/00-research.json
+  collage scout    "A; B; C"          is a topic filmable? article depth + free imagery
   collage assets   <slug>             free-licensed photos   → 02-assets.json + CREDITS.txt
   collage voice    <slug> [--vo f.wav]  voiceover            → 03-voice.wav + 04-timing.json
   collage build    <slug>             compose + validate scenes → 05-scenes.json
@@ -62,6 +63,7 @@ const commands = {
     return (await import('../src/research.mjs')).research(topic, { slug: f.slug || slugify(topic) });
   },
   assets:   async (p, f) => (await import('../src/assets.mjs')).assets(p[0], f),
+  scout:    async (p, f) => (await import('../src/scout.mjs')).scout(p.join(' '), f),
   voice:    async (p, f) => (await import('../src/voice.mjs')).voice(p[0], f),
   build:    async (p, f) => (await import('../src/build.mjs')).build(p[0], f),
   lint:     async (p, f) => (await import('../src/scenes.mjs')).lintCli(p[0], f),
