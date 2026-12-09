@@ -46,7 +46,8 @@ export async function build(slug, flags = {}) {
 
   const built = composeScenes({
     slug, title: title.toUpperCase(), subtitle, phrases: timed,
-    assets: assetsData.chosen, credits, tokens, aspect: '9x16', subs,
+    assets: assetsData.chosen, flagImages: assetsData.flags || [],
+    credits, tokens, aspect: '9x16', subs,
   });
   built.title = title;
   built.variant = variant;

@@ -8,7 +8,7 @@ const jit = (r, m) => (r() - 0.5) * 2 * m;
 
 export const LAYER_TYPES = new Set([
   'circle', 'tornStrip', 'gridPatch', 'halftone', 'photo', 'tape',
-  'stampLabel', 'stickyNote', 'typewriterNote', 'ransomTitle',
+  'stampLabel', 'stickyNote', 'typewriterNote', 'ransomTitle', 'flagRow',
 ]);
 
 /* ---------------- scene composition ---------------- */
@@ -110,7 +110,8 @@ function beatTimes(dur, n, window) {
  * Compose the scene graph: one scene per *shot*, so cuts land inside phrases as well as
  * between them. Deterministic — the same slug always produces the same layout.
  */
-export function composeScenes({ slug, title, subtitle, phrases, assets, credits, tokens, aspect = '9x16', subs = 'en' }) {
+export function composeScenes({ slug, title, subtitle, phrases, assets, flagImages = [],
+  credits, tokens, aspect = '9x16', subs = 'en' }) {
   const band = captionBand(tokens, aspect, subs);
   const topSafe = 0.07;
   const P = tokens.pacing || {};
@@ -118,6 +119,33 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
   const usable = (assets || []).filter((a) => a.localCutout || a.local);
   const shots = planShots(phrases, P);
   const scenes = [];
+
+  /* A photograph is spent once it has been seen. Showing it again inside a minute reads as
+     having run out of material, so every shot takes a picture that has not been used yet
+     and only starts a second pass when there are genuinely more shots than photographs —
+     and then in a different order, so a repeat never follows its first showing closely. */
+  const order = [];
+  for (let pass = 0; order.length < shots.length; pass++) {
+    const round = usable.map((_, k) => k);
+    if (pass > 0) {
+      const rr = rngFor(`${slug}:photopass${pass}`);
+      for (let k = round.length - 1; k > 0; k--) {
+        const j = Math.floor(rr() * (k + 1));
+        [round[k], round[j]] = [round[j], round[k]];
+      }
+    }
+    order.push(...round);
+    if (!usable.length) break;
+  }
+
+  /* Flags belong where the script actually names the countries, not sprinkled about. */
+  const flagSet = (flagImages || []).filter((f) => f.local);
+  /* The flags belong to the sentence that names the countries, so they stay up for the
+     whole of it rather than flicking away when it cuts to its second shot. */
+  const flagPhrase = flagSet.length >= 2 ? phrases.findIndex((ph) => {
+    const hay = String(ph.plain || ph.text || '').toLowerCase();
+    return flagSet.filter((f) => hay.includes(f.country.toLowerCase())).length >= 2;
+  }) : -1;
 
   shots.forEach((shot, i) => {
     const r = rngFor(`${slug}:shot${i}`);
@@ -132,7 +160,7 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
     const opening = i === 0;
     const arrive = (anim, delay) => (opening ? { in: anim, delay } : { in: 'none', delay: 0 });
     const frame = shot.shotIndex % 2 === 1 ? 'close' : 'wide';
-    const asset = usable.length ? usable[i % usable.length] : null;
+    const asset = usable.length ? usable[order[i] % usable.length] : null;
     const accent = pick(r, ['red', 'orange']);
     const side = i % 2 === 0 ? -1 : 1;
 
@@ -181,6 +209,19 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, credits,
         size16x9: { w: 0.23, h: squareH(tokens, '16x9', 0.23) },
         _swapsWith: deco,
       });
+
+    /* --- the flags, on the shot that names the countries ---
+       A row of torn-paper flags under the photo. They go on one shot only: repeated, they
+       stop being a fact about the subject and start being wallpaper. */
+    if (shot.phraseIndex === flagPhrase) {
+      layers.push({
+        type: 'flagRow', id: `fl${i}`, z: 40,
+        flags: flagSet.map((f) => ({ country: f.country, src: webPath(f.local) })),
+        rot: jit(r, 1.4), ...arrive('drop', 0.10),
+        at: { x: 0.5, y: band.top - 0.075 }, size: { w: 0.86, h: 0.075 },
+        at16x9: { x: 0.5, y: band.top - 0.095 }, size16x9: { w: 0.58, h: 0.095 },
+      });
+    }
 
     // --- the photo ---
     if (asset) {

@@ -297,6 +297,57 @@
       el._img = img;
     },
 
+    /**
+     * A row of national flags as torn-paper scraps.
+     *
+     * Each flag keeps its own aspect ratio rather than being squeezed into a uniform box:
+     * a flag drawn at the wrong proportions looks wrong to anyone who knows it. They are
+     * laid out by their natural widths at a shared height, with a seeded tilt each so the
+     * row reads as pieces of paper rather than a toolbar.
+     */
+    flagRow(spec, el) {
+      const list = spec.flags || [];
+      if (!list.length) return;
+      const rnd = rngFor((spec.seed || spec.id) + ':flags');
+      const S = TOK.sticker;
+      const b = Math.max(2, Math.round(S.borderPx * 0.55));
+      const gap = el._w * 0.025;
+      const h = el._h;
+
+      /* Natural widths are not known until the images decode, so start from the common
+         3:2 and correct in fitEverything once they are in. */
+      const row = document.createElement('div');
+      row.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;' +
+        `justify-content:center;gap:${px(gap)}`;
+      el.appendChild(row);
+
+      el._flagCells = list.map((f) => {
+        const cell = document.createElement('div');
+        cell.style.cssText = `position:relative;height:${px(h)};width:${px(h * 1.5)};flex:0 0 auto;`;
+        cell.style.transform = `rotate(${(rnd() * 5 - 2.5).toFixed(2)}deg)`;
+
+        const sticker = document.createElement('div');
+        sticker.style.cssText = `position:absolute;left:${px(-b)};top:${px(-b)};right:${px(-b)};
+          bottom:${px(-b)};background:${PAL.sticker};`;
+        sticker.style.filter =
+          `drop-shadow(${S.shadowDx}px ${S.shadowDy}px ${S.shadowBlur * 0.7}px rgba(28,26,23,${S.shadowAlpha}))`;
+
+        const win = document.createElement('div');
+        win.style.cssText = 'position:absolute;inset:0;overflow:hidden';
+
+        const img = document.createElement('img');
+        img.src = f.src;
+        img.alt = f.country || '';
+        img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:fill';
+
+        win.appendChild(img);
+        cell.appendChild(sticker);
+        cell.appendChild(win);
+        row.appendChild(cell);
+        return { cell, sticker, img, b };
+      });
+    },
+
     tape(spec, el) {
       const rnd = rngFor((spec.seed || spec.id) + ':tape');
       const d = document.createElement('div');
@@ -416,6 +467,32 @@
 
   /* ---------- captions ---------- */
   /** Strip height in px — mirrors stripHeight() in src/scenes.mjs. */
+  /**
+   * Give each flag its real proportions, now that the images have decoded.
+   *
+   * Flags differ widely: Afghanistan is 2:1, India and Pakistan 3:2, Bangladesh 5:3. Drawn
+   * at one shared width they would all be subtly wrong, and a national flag drawn wrong is
+   * the kind of mistake a viewer notices immediately. The row keeps a common height and
+   * takes each flag's own width from the file.
+   */
+  function sizeFlags(el, spec) {
+    const cells = el._flagCells;
+    if (!cells || !cells.length) return;
+    const h = el._h;
+    for (const c of cells) {
+      const nw = c.img.naturalWidth, nh = c.img.naturalHeight;
+      const ratio = nw && nh ? nw / nh : 1.5;
+      const w = h * ratio;
+      c.cell.style.width = px(w);
+      // the torn edge is generated per flag, at the size it actually ends up
+      const rnd = rngFor((spec.seed || spec.id) + ':edge:' + (c.img.alt || ''));
+      const inner = tornPath(w, h, rnd, 3.2, 6);
+      c.cell.lastElementChild.style.clipPath = inner;
+      const rndOut = rngFor((spec.seed || spec.id) + ':edge:' + (c.img.alt || ''));
+      c.sticker.style.clipPath = tornPath(w + c.b * 2, h + c.b * 2, rndOut, 3.2 + c.b * 0.3, 6);
+    }
+  }
+
   function stripHeightPx() {
     const v = TOK.caption.stripHeightPx;
     const base = typeof v === 'number' ? v : (v[SUBS] != null ? v[SUBS] : v.en);
@@ -548,7 +625,10 @@
     fitEverything();
     const imgs = [...document.images].filter((i) => i.src);
     await Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
-    for (const { el, spec } of layerIndex) if (spec.type === 'photo') frameImage(el, spec);
+    for (const { el, spec } of layerIndex) {
+      if (spec.type === 'photo') frameImage(el, spec);
+      else if (spec.type === 'flagRow') sizeFlags(el, spec);
+    }
     seek(0);
     window.__COLLAGE_READY__ = true;
     return { w: W, h: H, layers: layerIndex.length };

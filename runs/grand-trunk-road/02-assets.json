@@ -1,13 +1,134 @@
 {
   "slug": "grand-trunk-road",
-  "fetchedAt": "2026-12-09T18:24:13.961Z",
+  "fetchedAt": "2026-12-09T21:14:34.585Z",
   "allowlist": [
     "CC0-1.0",
     "Public domain",
     "CC BY-SA",
     "CC BY"
   ],
+  "countries": [
+    "Bangladesh",
+    "Myanmar",
+    "Afghanistan",
+    "India",
+    "Pakistan"
+  ],
   "chosen": [
+    {
+      "title": "M A Aziz Road, Chittagong (01).jpg",
+      "pageid": 45262020,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:M_A_Aziz_Road,_Chittagong_(01).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/M_A_Aziz_Road%2C_Chittagong_%2801%29.jpg/1280px-M_A_Aziz_Road%2C_Chittagong_%2801%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/M_A_Aziz_Road%2C_Chittagong_%2801%29.jpg",
+      "width": 1280,
+      "height": 851,
+      "mime": "image/jpeg",
+      "author": "Moheen Reeyad",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Chittagong Bangladesh road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/01-M_A_Aziz_Road_Chittagong_01_.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Dhaka City area Roads in Bangladesh 01.jpg",
+      "pageid": 156698770,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Dhaka_City_area_Roads_in_Bangladesh_01.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Dhaka_City_area_Roads_in_Bangladesh_01.jpg/1280px-Dhaka_City_area_Roads_in_Bangladesh_01.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Dhaka_City_area_Roads_in_Bangladesh_01.jpg",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/jpeg",
+      "author": "Tarunsamanta",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Dhaka Bangladesh road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/02-Dhaka_City_area_Roads_in_Bangladesh_01.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "66-178 Kabul Afghanistan 1966.jpg",
+      "pageid": 109528751,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:66-178_Kabul_Afghanistan_1966.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/66-178_Kabul_Afghanistan_1966.jpg/1280px-66-178_Kabul_Afghanistan_1966.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/66-178_Kabul_Afghanistan_1966.jpg",
+      "width": 1280,
+      "height": 814,
+      "mime": "image/jpeg",
+      "author": "wilford peloquin",
+      "credit": "https://www.flickr.com/photos/193055396@N08/51192981881/",
+      "license": "CC BY",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Kabul Afghanistan road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/03-66-178_Kabul_Afghanistan_1966.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Paavan Chintan Dhara Ashram, Ghaziabad, Uttar Pradesh.jpg",
+      "pageid": 202523990,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Paavan_Chintan_Dhara_Ashram,_Ghaziabad,_Uttar_Pradesh.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Paavan_Chintan_Dhara_Ashram%2C_Ghaziabad%2C_Uttar_Pradesh.jpg/1280px-Paavan_Chintan_Dhara_Ashram%2C_Ghaziabad%2C_Uttar_Pradesh.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Paavan_Chintan_Dhara_Ashram%2C_Ghaziabad%2C_Uttar_Pradesh.jpg",
+      "width": 1280,
+      "height": 729,
+      "mime": "image/jpeg",
+      "author": "Pawansinhaguruji",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Ghaziabad India road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/04-Paavan_Chintan_Dhara_Ashram_Ghaziabad_Uttar_Prad.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "A view of Road Traffic Chandagaur to New Delhi India Highways.jpg",
+      "pageid": 34368567,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_India_Highways.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_India_Highways.jpg/1280px-A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_India_Highways.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_India_Highways.jpg",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/jpeg",
+      "author": "ItsReallyRobert",
+      "credit": "Road Trip Chandagaur to New Delhi India October 2011",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Delhi India road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/05-A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_I.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Road in Peshawar.jpg",
+      "pageid": 10489936,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Road_in_Peshawar.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Road_in_Peshawar.jpg/1280px-Road_in_Peshawar.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Road_in_Peshawar.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Khalid Mir from Karachi, Pakistan",
+      "credit": "Peshawar",
+      "license": "CC BY",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Peshawar Pakistan road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/06-Road_in_Peshawar.jpg.jpg",
+      "cutout": "torn"
+    },
     {
       "title": "Busy Grand Trunk Road in India, section Ambala ←→ Delhi 1940s.jpg",
       "pageid": 1584580,
@@ -24,7 +145,7 @@
       "licenseUrl": null,
       "attributionRequired": false,
       "matchedTerm": "Grand Trunk Road",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/07-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
       "cutout": "torn"
     },
     {
@@ -43,7 +164,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "attributionRequired": true,
       "matchedTerm": "Uttarapatha",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/02-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/08-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
       "cutout": "torn"
     },
     {
@@ -62,7 +183,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "attributionRequired": true,
       "matchedTerm": "Chandragupta Maurya",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/03-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/09-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
       "cutout": "torn"
     },
     {
@@ -81,7 +202,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "attributionRequired": true,
       "matchedTerm": "Ashoka",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/04-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/10-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
       "cutout": "torn"
     },
     {
@@ -100,7 +221,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "attributionRequired": true,
       "matchedTerm": "Kos Minar",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/07-Kos_Minar_02.jpg.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/12-Kos_Minar_02.jpg.jpg",
       "cutout": "torn"
     },
     {
@@ -119,7 +240,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "attributionRequired": true,
       "matchedTerm": "Sher Shah Suri Tomb",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/08-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/13-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
       "cutout": "torn"
     },
     {
@@ -138,7 +259,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "attributionRequired": true,
       "matchedTerm": "Rohtas Fort",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/09-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/14-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
       "cutout": "torn"
     },
     {
@@ -157,7 +278,121 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
       "attributionRequired": true,
       "matchedTerm": "Ashoka pillar",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/11-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/16-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "The Absurd Glory Of Khyber Pass Road I.jpg",
+      "pageid": 15319162,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg/1280px-The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Ingolfson",
+      "credit": "Self-photographed",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Khyber Pass",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/18-The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Bird's Eye View of Shahi Guzargah, Delhi Gate, Lahore, Punjab, Pakistan.jpg",
+      "pageid": 43760934,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Bird%27s_Eye_View_of_Shahi_Guzargah,_Delhi_Gate,_Lahore,_Punjab,_Pakistan.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Bird%27s_Eye_View_of_Shahi_Guzargah%2C_Delhi_Gate%2C_Lahore%2C_Punjab%2C_Pakistan.jpg/1280px-Bird%27s_Eye_View_of_Shahi_Guzargah%2C_Delhi_Gate%2C_Lahore%2C_Punjab%2C_Pakistan.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bird%27s_Eye_View_of_Shahi_Guzargah%2C_Delhi_Gate%2C_Lahore%2C_Punjab%2C_Pakistan.jpg",
+      "width": 1280,
+      "height": 853,
+      "mime": "image/jpeg",
+      "author": "AnoshNadeemButt",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Lahore Shahi Guzargah",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/20-Bird_s_Eye_View_of_Shahi_Guzargah_Delhi_Gate_Lah.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Nicholson's obelisk Original GT road Sign post (Probably).jpg",
+      "pageid": 35752030,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Nicholson%27s_obelisk_Original_GT_road_Sign_post_(Probably).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Nicholson%27s_obelisk_Original_GT_road_Sign_post_%28Probably%29.jpg/1280px-Nicholson%27s_obelisk_Original_GT_road_Sign_post_%28Probably%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Nicholson%27s_obelisk_Original_GT_road_Sign_post_%28Probably%29.jpg",
+      "width": 1280,
+      "height": 1707,
+      "mime": "image/jpeg",
+      "author": "Omarjhawarian",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "GT Road Pakistan",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/23-Nicholson_s_obelisk_Original_GT_road_Sign_post_P.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Grand Trunk Road in Delhi.jpg",
+      "pageid": 199055653,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Grand_Trunk_Road_in_Delhi.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Grand_Trunk_Road_in_Delhi.jpg/1280px-Grand_Trunk_Road_in_Delhi.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Grand_Trunk_Road_in_Delhi.jpg",
+      "width": 1280,
+      "height": 855,
+      "mime": "image/jpeg",
+      "author": "Jan Kranendonk ( https://www.jankranendonk.nl )",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Grand Trunk Road Delhi",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/25-Grand_Trunk_Road_in_Delhi.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Bullock cart in road.JPG",
+      "pageid": 17692500,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Bullock_cart_in_road.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bullock_cart_in_road.JPG/1280px-Bullock_cart_in_road.JPG",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bullock_cart_in_road.JPG",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Surya Prakash.S.A.",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "bullock cart India road",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/26-Bullock_cart_in_road.JPG.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Mughal Serai Noor Jahan at Nurmahal.JPG",
+      "pageid": 18011619,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG/1280px-Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG",
+      "width": 1280,
+      "height": 956,
+      "mime": "image/jpeg",
+      "author": "Sushilkin",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "caravanserai Mughal",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/27-Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG.jpg",
       "cutout": "torn"
     },
     {
@@ -176,7 +411,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "attributionRequired": true,
       "matchedTerm": "Grand Trunk Road",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/13-Grand_Trunk_Road_-_Howrah_050052.JPG.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/28-Grand_Trunk_Road_-_Howrah_050052.JPG.jpg",
       "cutout": "torn"
     },
     {
@@ -195,8 +430,100 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "attributionRequired": true,
       "matchedTerm": "Uttarapatha",
-      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/14-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/29-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
       "cutout": "torn"
+    },
+    {
+      "title": "Footprint of Chandragupta Maurya.jpg",
+      "pageid": 93772801,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Footprint_of_Chandragupta_Maurya.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Footprint_of_Chandragupta_Maurya.jpg/1280px-Footprint_of_Chandragupta_Maurya.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Footprint_of_Chandragupta_Maurya.jpg",
+      "width": 1280,
+      "height": 828,
+      "mime": "image/jpeg",
+      "author": "KGBedits",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Chandragupta Maurya",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/30-Footprint_of_Chandragupta_Maurya.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Column of Emperor Ashoka at Kolhua.jpg",
+      "pageid": 73200301,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Column_of_Emperor_Ashoka_at_Kolhua.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Column_of_Emperor_Ashoka_at_Kolhua.jpg/1280px-Column_of_Emperor_Ashoka_at_Kolhua.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Column_of_Emperor_Ashoka_at_Kolhua.jpg",
+      "width": 1280,
+      "height": 848,
+      "mime": "image/jpeg",
+      "author": "Debazoti1985",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Ashoka",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/31-Column_of_Emperor_Ashoka_at_Kolhua.jpg.jpg",
+      "cutout": "torn"
+    }
+  ],
+  "flags": [
+    {
+      "country": "Afghanistan",
+      "title": "Flag of Afghanistan.svg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/flags/Afghanistan.png",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg",
+      "author": "Original: Taliban Vector: Lexicon",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "width": 900,
+      "height": 450
+    },
+    {
+      "country": "Pakistan",
+      "title": "Flag of Pakistan.svg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/flags/Pakistan.png",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Pakistan.svg",
+      "author": "User:Zscout370",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "width": 900,
+      "height": 600
+    },
+    {
+      "country": "India",
+      "title": "Flag of India.svg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/flags/India.png",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+      "author": "Government of India",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "width": 900,
+      "height": 600
+    },
+    {
+      "country": "Bangladesh",
+      "title": "Flag of Bangladesh.svg",
+      "local": "/home/user/KashanSabir-Portfolio/runs/grand-trunk-road/assets/raw/flags/Bangladesh.png",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg",
+      "author": "See File history below for details.",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "width": 900,
+      "height": 540
     }
   ],
   "rejected": [
@@ -209,8 +536,24 @@
       "reason": "excluded (\"grand trunk western\")"
     },
     {
+      "title": "University of Engineering and Technology on Grand Trunk Road in Lahore.jpg",
+      "reason": "excluded (\"university\")"
+    },
+    {
       "title": "Renumbered National Highways map of India (Schematic) hilight 19 44.png",
       "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "The Grand Trunk Road in Shahdara, Delhi, viewed from the Welcome Metro Station of Delhi Metro's Red and Pink Lines.jpg",
+      "reason": "excluded (\"metro station\")"
+    },
+    {
+      "title": "University of Engineering and Technology on Grand Trunk Road in Lahore.jpg",
+      "reason": "excluded (\"university\")"
+    },
+    {
+      "title": "The Grand Trunk Road in Shahdara, Delhi, viewed from the Welcome Metro Station of Delhi Metro's Red and Pink Lines.jpg",
+      "reason": "excluded (\"metro station\")"
     },
     {
       "title": "Chandragupta Maurya Empire.png",
@@ -285,6 +628,22 @@
       "reason": "looks like a map/logo/diagram"
     },
     {
+      "title": "University of Engineering and Technology on Grand Trunk Road in Lahore.jpg",
+      "reason": "excluded (\"university\")"
+    },
+    {
+      "title": "The Grand Trunk Road in Shahdara, Delhi, viewed from the Welcome Metro Station of Delhi Metro's Red and Pink Lines.jpg",
+      "reason": "excluded (\"metro station\")"
+    },
+    {
+      "title": "University of Engineering and Technology on Grand Trunk Road in Lahore.jpg",
+      "reason": "excluded (\"university\")"
+    },
+    {
+      "title": "The Grand Trunk Road in Shahdara, Delhi, viewed from the Welcome Metro Station of Delhi Metro's Red and Pink Lines.jpg",
+      "reason": "excluded (\"metro station\")"
+    },
+    {
       "title": "Mughal-era Kos Minar in the Delhi National Zoo.jpg",
       "reason": "too small (533px)"
     },
@@ -305,6 +664,10 @@
       "reason": "too small (540px)"
     },
     {
+      "title": "University of Engineering and Technology on Grand Trunk Road in Lahore.jpg",
+      "reason": "excluded (\"university\")"
+    },
+    {
       "title": "Pillars of Ashoka.jpg",
       "reason": "too small (575px)"
     },
@@ -321,20 +684,8 @@
       "reason": "too small (489px)"
     },
     {
-      "title": "Sher Shah Suri by Breshna.jpg",
-      "reason": "download failed"
-    },
-    {
-      "title": "Caravanserai between Dafdar and Tashkurgan.jpg",
-      "reason": "download failed"
-    },
-    {
-      "title": "Grand Trunk Road (6141177).jpg",
-      "reason": "download failed"
-    },
-    {
-      "title": "Muglisaraisurat.jpg",
-      "reason": "download failed"
+      "title": "Khyber Pass, Kabul, Jalalabad, Torkham, Peshawar -1.png",
+      "reason": "too small (514px)"
     }
   ]
 }

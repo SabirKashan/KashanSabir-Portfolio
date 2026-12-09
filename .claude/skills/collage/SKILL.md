@@ -74,6 +74,9 @@ fix here. Re-running `voice` after an edit is required if the number of phrases 
 | `--vo-dir folder/` | The user's own voice, one clip per phrase (`01.wav`, `02.wav`, ... sorted into script order, one per phrase). Boundaries come from the file lengths, so timing is exact — the same guarantee the generated voiceover gives. This is the right answer when the user asks to use their own voice. |
 | `--variant <name>` | Keep a second voiceover of a topic beside the first instead of overwriting it: `03-voice.<name>.wav`, `04-timing.<name>.json`, `05-scenes.<name>.json`, `renders/<slug>-<name>.mp4`. Pass the same `--variant` to `voice`, `build`, `lint`, `stills` and `render`. Use it for an Urdu-voiceover cut of a topic that already has an English one. |
 | `--voice af_heart` | Kokoro voice id. |
+| `--count <n>` | How many photographs to fetch. Defaults to about one per shot (`phrases × 2.5 + 3`); raise it if shots still repeat a picture. |
+| `--countries "A;B"` | Override the countries detected in the article and script. |
+| `--flags off` | Do not fetch or place national flags. |
 | `--aspect 9x16\|16x9` | Default renders both. |
 | `--seconds 20` | Cap the render — for quick test renders. |
 | `--browser msedge` | Required on Windows ARM64. |

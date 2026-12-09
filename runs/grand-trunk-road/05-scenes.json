@@ -74,7 +74,7 @@
   ],
   "credits": {
     "start": 48.499,
-    "text": "SOURCES\n\nText: Wikipedia, \"Grand Trunk Road\" (CC BY-SA 4.0)\n\nBusy Grand Trunk Road in India, section Am…\n   Unknown author Unknown author · Public domain\nGrand Trunk Road - Bataitala - Howrah 2014…\n   Biswarup Ganguly · CC BY 3.0\nAerial view of Chandragiri site and Chandr…\n   Ms Sarah Welch · CC BY-SA 4.0\nAshoka's visit to the Ramagrama stupa Sanc…\n   Photo Dharma from Sadao, Thailand · CC BY 2.0\nKos Minar 02.jpg\n   Anupamg · CC BY-SA 3.0\nSher Shah Suri Tomb pathway.jpg\n   Apleeo · CC BY-SA 4.0\nRohtas Fort (Jhelum, Pakistan) - World Her…\n   Hussain Khalid · CC BY-SA 4.0\nAshoka pillar at Vaishali, Bihar, India.jpg\n   Bpilgrim ( talk · contribs ) · CC BY-SA 2.5\nGrand Trunk Road - Howrah 050052.JPG\n   Biswarup Ganguly · CC BY 3.0\nGrand Trunk Road - Sibpur - Howrah 2014-06…\n   Biswarup Ganguly · CC BY 3.0\n\nWikimedia Commons · PD / CC BY / CC BY-SA"
+    "text": "SOURCES\n\nText: Wikipedia, \"Grand Trunk Road\" (CC BY-SA 4.0)\n\nM A Aziz Road, Chittagong (01).jpg\n   Moheen Reeyad · CC BY-SA 4.0\nDhaka City area Roads in Bangladesh 01.jpg\n   Tarunsamanta · CC BY-SA 4.0\n66-178 Kabul Afghanistan 1966.jpg\n   wilford peloquin · CC BY 2.0\nPaavan Chintan Dhara Ashram, Ghaziabad, Ut…\n   Pawansinhaguruji · CC BY-SA 4.0\nA view of Road Traffic Chandagaur to New D…\n   ItsReallyRobert · CC BY-SA 2.0\nRoad in Peshawar.jpg\n   Khalid Mir from Karachi, Pakistan · CC BY 2.0\nBusy Grand Trunk Road in India, section Am…\n   Unknown author Unknown author · Public domain\nGrand Trunk Road - Bataitala - Howrah 2014…\n   Biswarup Ganguly · CC BY 3.0\nAerial view of Chandragiri site and Chandr…\n   Ms Sarah Welch · CC BY-SA 4.0\nAshoka's visit to the Ramagrama stupa Sanc…\n   Photo Dharma from Sadao, Thailand · CC BY 2.0\nKos Minar 02.jpg\n   Anupamg · CC BY-SA 3.0\nSher Shah Suri Tomb pathway.jpg\n   Apleeo · CC BY-SA 4.0\nRohtas Fort (Jhelum, Pakistan) - World Her…\n   Hussain Khalid · CC BY-SA 4.0\nAshoka pillar at Vaishali, Bihar, India.jpg\n   Bpilgrim ( talk · contribs ) · CC BY-SA 2.5\nThe Absurd Glory Of Khyber Pass Road I.jpg\n   Ingolfson · Public domain\nBird's Eye View of Shahi Guzargah, Delhi G…\n   AnoshNadeemButt · CC BY-SA 4.0\nNicholson's obelisk Original GT road Sign …\n   Omarjhawarian · CC BY-SA 3.0\nGrand Trunk Road in Delhi.jpg\n   Jan Kranendonk ( https://www.jankranen… · CC BY-SA 4.0\nBullock cart in road.JPG\n   Surya Prakash.S.A. · CC BY-SA 3.0\nMughal Serai Noor Jahan at Nurmahal.JPG\n   Sushilkin · CC BY-SA 3.0\nGrand Trunk Road - Howrah 050052.JPG\n   Biswarup Ganguly · CC BY 3.0\nGrand Trunk Road - Sibpur - Howrah 2014-06…\n   Biswarup Ganguly · CC BY 3.0\nFootprint of Chandragupta Maurya.jpg\n   KGBedits · CC BY-SA 4.0\nColumn of Emperor Ashoka at Kolhua.jpg\n   Debazoti1985 · CC BY-SA 4.0\n\nWikimedia Commons · PD / CC BY / CC BY-SA"
   },
   "scenes": [
     {
@@ -140,7 +140,7 @@
           "type": "photo",
           "id": "p0",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/01-M_A_Aziz_Road_Chittagong_01_.jpg.jpg",
           "mask": "torn",
           "rot": -0.20816084905527532,
           "in": "slideR",
@@ -362,7 +362,7 @@
           "type": "photo",
           "id": "p1",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/02-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/02-Dhaka_City_area_Roads_in_Bangladesh_01.jpg.jpg",
           "mask": "torn",
           "rot": 2.6016479590907693,
           "in": "none",
@@ -546,7 +546,7 @@
           "type": "photo",
           "id": "p2",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/03-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/03-66-178_Kabul_Afghanistan_1966.jpg.jpg",
           "mask": "torn",
           "rot": 3.2162946816533804,
           "in": "none",
@@ -737,7 +737,7 @@
           "type": "photo",
           "id": "p3",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/04-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/04-Paavan_Chintan_Dhara_Ashram_Ghaziabad_Uttar_Prad.jpg",
           "mask": "torn",
           "rot": -3.0121826943941414,
           "in": "none",
@@ -926,7 +926,7 @@
           "type": "photo",
           "id": "p4",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/07-Kos_Minar_02.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/05-A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_I.jpg",
           "mask": "torn",
           "rot": -0.7672176465857774,
           "in": "none",
@@ -1112,26 +1112,68 @@
           "outAt": 0.488
         },
         {
+          "type": "flagRow",
+          "id": "fl5",
+          "z": 40,
+          "flags": [
+            {
+              "country": "Afghanistan",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/Afghanistan.png"
+            },
+            {
+              "country": "Pakistan",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/Pakistan.png"
+            },
+            {
+              "country": "India",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/India.png"
+            },
+            {
+              "country": "Bangladesh",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/Bangladesh.png"
+            }
+          ],
+          "rot": -0.9739723321050405,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6229166666666667
+          },
+          "size": {
+            "w": 0.86,
+            "h": 0.075
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.6029166666666667
+          },
+          "size16x9": {
+            "w": 0.58,
+            "h": 0.095
+          }
+        },
+        {
           "type": "photo",
           "id": "p5",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/08-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/06-Road_in_Peshawar.jpg.jpg",
           "mask": "torn",
-          "rot": 2.865305796265602,
+          "rot": 1.0723897537682205,
           "in": "none",
           "delay": 0,
           "zoom": 1,
           "focus": "auto",
           "at": {
-            "x": 0.49711442951112983,
+            "x": 0.52147924663499,
             "y": 0.3789583333333333
           },
           "size": {
-            "w": 0.4617633546778709,
-            "h": 0.5448807585198876
+            "w": 0.47647245762711865,
+            "h": 0.5622375
           },
           "at16x9": {
-            "x": 0.5268490582937375,
+            "x": 0.48976194851566107,
             "y": 0.3422222222222222
           },
           "size16x9": {
@@ -1144,7 +1186,7 @@
           "id": "s5",
           "z": 6,
           "color": "blue",
-          "rot": -1.2189108710736036,
+          "rot": -1.9718293505720794,
           "in": "none",
           "delay": 0,
           "at": {
@@ -1192,18 +1234,18 @@
           "type": "tape",
           "id": "tp5",
           "z": 40,
-          "rot": 38,
+          "rot": -38,
           "in": "drop",
           "at": {
-            "x": 0.30144175748851554,
-            "y": 0.13376199199938385
+            "x": 0.704883156779661,
+            "y": 0.12595145833333332
           },
           "size": {
             "w": 0.17,
             "h": 0.0309375
           },
           "at16x9": {
-            "x": 0.32872589830508475,
+            "x": 0.6712741016949153,
             "y": 0.13071862222222222
           },
           "size16x9": {
@@ -1213,30 +1255,27 @@
           "delay": 0.858
         },
         {
-          "type": "stickyNote",
-          "id": "sn5",
+          "type": "stampLabel",
+          "id": "st5",
           "z": 60,
-          "text": "four countries",
-          "rot": -0.6459335945546627,
-          "in": "drop",
+          "text": "FOUR COUNTRIES",
+          "color": "red",
+          "rot": 1.189688466489315,
+          "in": "stamp",
           "at": {
-            "x": 0.22,
-            "y": 0.17370894199237227
+            "x": 0.08,
+            "y": 0.17557960316538812
           },
           "size": {
-            "w": 0.26,
-            "h": 0.24
+            "w": 0.044
           },
-          "fontSize": 0.044,
           "at16x9": {
-            "x": 0.16,
-            "y": 0.24
+            "x": 0.07,
+            "y": 0.16
           },
           "size16x9": {
-            "w": 0.16,
-            "h": 0.26
+            "w": 0.028
           },
-          "fontSize16x9": 0.028,
           "delay": 1.228
         },
         {
@@ -1244,7 +1283,7 @@
           "id": "s25",
           "z": 7,
           "color": "orange",
-          "rot": 1.189688466489315,
+          "rot": -3.304470455273986,
           "in": "slideR",
           "at": {
             "x": 0.44,
@@ -1326,26 +1365,68 @@
           "outAt": 0.488
         },
         {
+          "type": "flagRow",
+          "id": "fl6",
+          "z": 40,
+          "flags": [
+            {
+              "country": "Afghanistan",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/Afghanistan.png"
+            },
+            {
+              "country": "Pakistan",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/Pakistan.png"
+            },
+            {
+              "country": "India",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/India.png"
+            },
+            {
+              "country": "Bangladesh",
+              "src": "/runs/grand-trunk-road/assets/raw/flags/Bangladesh.png"
+            }
+          ],
+          "rot": -0.18655557455494998,
+          "in": "none",
+          "delay": 0,
+          "at": {
+            "x": 0.5,
+            "y": 0.6229166666666667
+          },
+          "size": {
+            "w": 0.86,
+            "h": 0.075
+          },
+          "at16x9": {
+            "x": 0.5,
+            "y": 0.6029166666666667
+          },
+          "size16x9": {
+            "w": 0.58,
+            "h": 0.095
+          }
+        },
+        {
           "type": "photo",
           "id": "p6",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/09-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/07-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
           "mask": "torn",
-          "rot": -2.410133592085913,
+          "rot": -2.1470380458049476,
           "in": "none",
           "delay": 0,
           "zoom": 1.55,
           "focus": "auto",
           "at": {
-            "x": 0.4773415745981038,
+            "x": 0.5079811594076454,
             "y": 0.3789583333333333
           },
           "size": {
-            "w": 0.6929593917897631,
-            "h": 0.5543675134318105
+            "w": 0.6812503260484242,
+            "h": 0.5450002608387393
           },
           "at16x9": {
-            "x": 0.5099764492595569,
+            "x": 0.5177924589021131,
             "y": 0.3422222222222222
           },
           "size16x9": {
@@ -1358,7 +1439,7 @@
           "id": "s6",
           "z": 6,
           "color": "orange",
-          "rot": 0.6243891175836325,
+          "rot": 1.51670962292701,
           "in": "none",
           "delay": 0,
           "at": {
@@ -1408,18 +1489,18 @@
           "type": "tape",
           "id": "tp6",
           "z": 40,
-          "rot": -38,
+          "rot": 38,
           "in": "drop",
           "at": {
-            "x": 0.7979725384695981,
-            "y": 0.12949295228901858
+            "x": 0.2070623597991776,
+            "y": 0.1337082159559006
           },
           "size": {
             "w": 0.17,
             "h": 0.0309375
           },
           "at16x9": {
-            "x": 0.702272,
+            "x": 0.297728,
             "y": 0.1728782222222222
           },
           "size16x9": {
@@ -1433,7 +1514,7 @@
           "id": "s26",
           "z": 7,
           "color": "blue",
-          "rot": -2.037395028397441,
+          "rot": -1.4920823071151972,
           "in": "slideL",
           "at": {
             "x": 0.56,
@@ -1518,7 +1599,7 @@
           "type": "photo",
           "id": "p7",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/11-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/08-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
           "mask": "torn",
           "rot": 0.24365843064151704,
           "in": "none",
@@ -1708,7 +1789,7 @@
           "type": "photo",
           "id": "p8",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/13-Grand_Trunk_Road_-_Howrah_050052.JPG.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/09-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
           "mask": "torn",
           "rot": 2.548199998214841,
           "in": "none",
@@ -1888,7 +1969,7 @@
           "type": "photo",
           "id": "p9",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/14-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/10-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
           "mask": "torn",
           "rot": -1.7438495918177068,
           "in": "none",
@@ -2104,7 +2185,7 @@
           "type": "photo",
           "id": "p10",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/12-Kos_Minar_02.jpg.jpg",
           "mask": "torn",
           "rot": -0.6673599500209093,
           "in": "none",
@@ -2295,7 +2376,7 @@
           "type": "photo",
           "id": "p11",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/02-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/13-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
           "mask": "torn",
           "rot": 2.376319124829024,
           "in": "none",
@@ -2508,7 +2589,7 @@
           "type": "photo",
           "id": "p12",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/03-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/14-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
           "mask": "torn",
           "rot": -2.8083467765245587,
           "in": "none",
@@ -2695,7 +2776,7 @@
           "type": "photo",
           "id": "p13",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/04-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/16-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
           "mask": "torn",
           "rot": 2.384682221338153,
           "in": "none",
@@ -2886,7 +2967,7 @@
           "type": "photo",
           "id": "p14",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/07-Kos_Minar_02.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/18-The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg.jpg",
           "mask": "torn",
           "rot": -0.30746831209398806,
           "in": "none",
@@ -3070,7 +3151,7 @@
           "type": "photo",
           "id": "p15",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/08-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/20-Bird_s_Eye_View_of_Shahi_Guzargah_Delhi_Gate_Lah.jpg",
           "mask": "torn",
           "rot": 1.2645165920257568,
           "in": "none",
@@ -3252,7 +3333,7 @@
           "type": "photo",
           "id": "p16",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/09-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/23-Nicholson_s_obelisk_Original_GT_road_Sign_post_P.jpg",
           "mask": "torn",
           "rot": -0.31326088472269475,
           "in": "none",
@@ -3465,7 +3546,7 @@
           "type": "photo",
           "id": "p17",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/11-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/25-Grand_Trunk_Road_in_Delhi.jpg.jpg",
           "mask": "torn",
           "rot": -1.8839820763096213,
           "in": "none",
@@ -3672,7 +3753,7 @@
           "type": "photo",
           "id": "p18",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/13-Grand_Trunk_Road_-_Howrah_050052.JPG.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/26-Bullock_cart_in_road.JPG.jpg",
           "mask": "torn",
           "rot": -0.08975034160539508,
           "in": "none",
@@ -3886,7 +3967,7 @@
           "type": "photo",
           "id": "p19",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/14-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/27-Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG.jpg",
           "mask": "torn",
           "rot": 2.4752592586446553,
           "in": "none",
@@ -4093,7 +4174,7 @@
           "type": "photo",
           "id": "p20",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/01-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/28-Grand_Trunk_Road_-_Howrah_050052.JPG.jpg",
           "mask": "torn",
           "rot": 0.16341696144081652,
           "in": "none",
@@ -4302,7 +4383,7 @@
           "type": "photo",
           "id": "p21",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/02-Grand_Trunk_Road_-_Bataitala_-_Howrah_2014-06-15.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/29-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
           "mask": "torn",
           "rot": 3.0469080372713506,
           "in": "none",
@@ -4489,7 +4570,7 @@
           "type": "photo",
           "id": "p22",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/03-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/30-Footprint_of_Chandragupta_Maurya.jpg.jpg",
           "mask": "torn",
           "rot": 1.4223955757915974,
           "in": "none",
@@ -4680,7 +4761,7 @@
           "type": "photo",
           "id": "p23",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/04-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/31-Column_of_Emperor_Ashoka_at_Kolhua.jpg.jpg",
           "mask": "torn",
           "rot": 2.774022910743952,
           "in": "none",
@@ -4868,7 +4949,7 @@
           "type": "photo",
           "id": "p24",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/07-Kos_Minar_02.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/29-Grand_Trunk_Road_-_Sibpur_-_Howrah_2014-06-15_50.jpg",
           "mask": "torn",
           "rot": 2.830864771269262,
           "in": "none",
@@ -4987,5 +5068,6 @@
     }
   ],
   "title": "GRAND TRUNK ROAD",
+  "variant": "",
   "audioDuration": 48.499
 }

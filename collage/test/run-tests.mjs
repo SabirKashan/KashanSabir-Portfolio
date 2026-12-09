@@ -7,7 +7,7 @@ import { promisify } from 'node:util';
 import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr,
   artifact, checkVariant } from '../src/util.mjs';
 import { lint, captionBand, pacing, planShots, composeScenes, stripHeight } from '../src/scenes.mjs';
-import { classifyLicense } from '../src/assets.mjs';
+import { classifyLicense, countriesIn, placesByCountry } from '../src/assets.mjs';
 import { proportionalTiming, alignFromSilence } from '../src/voice.mjs';
 import { parseScript } from '../src/script.mjs';
 import { serve, openStage } from '../src/render.mjs';
@@ -403,6 +403,88 @@ await t('alignment refuses rather than guess when there are too few pauses', () 
   try { alignFromSilence([{ start: 1.0, end: 1.3 }], phrases, 4.0); } catch (e) { msg = e.message; }
   assert(/need 2/.test(msg), `should say how many it needed, got "${msg}"`);
   return msg;
+});
+
+/* ---------- covering every country a subject spans ---------- */
+console.log('Geographic coverage');
+await t('countries are found by name and by demonym, in the order named', () => {
+  const got = countriesIn('It runs from Teknaf, Bangladesh west to Kabul, Afghanistan, ' +
+    'passing through Indian and Pakistani cities on the way.');
+  assert(got.join() === 'Bangladesh,Afghanistan,India,Pakistan', `got ${got.join()}`);
+  return got.join(', ');
+});
+await t('a country only mentioned in the article is not treated as a subject of the script', () => {
+  // the Grand Trunk Road article names Myanmar only as the far side of a border
+  const article = countriesIn('from Teknaf, Bangladesh on the border with Myanmar west to Kabul, Afghanistan');
+  const script  = countriesIn('Through four countries: Afghanistan, Pakistan, India, Bangladesh.');
+  assert(article.includes('Myanmar'), 'the article does mention Myanmar');
+  assert(!script.includes('Myanmar'), 'the script does not, so no Myanmar flag');
+  return `article ${article.length}, script ${script.length}`;
+});
+await t('places attach to the nearest country, not to every country in the sentence', () => {
+  const text = 'It runs from Teknaf, Bangladesh west to Kabul, Afghanistan, through Peshawar in Pakistan.';
+  const by = placesByCountry(text, ['Bangladesh', 'Afghanistan', 'Pakistan']);
+  assert((by.get('Afghanistan') || []).includes('Kabul'), 'Kabul belongs to Afghanistan');
+  assert((by.get('Bangladesh') || []).includes('Teknaf'), 'Teknaf belongs to Bangladesh');
+  assert(!(by.get('Bangladesh') || []).includes('Kabul'), 'Kabul must not also be Bangladesh');
+  return 'Teknaf/Kabul/Peshawar sorted';
+});
+await t('continents and bare country names are not mistaken for places to photograph', () => {
+  const by = placesByCountry('For 2,500 years it has linked Central Asia to South Asia through India.',
+    ['India']);
+  const got = by.get('India') || [];
+  assert(!got.some((n) => /Asia/.test(n)), `continents leaked in: ${got.join(', ')}`);
+  return got.length ? got.join(', ') : '(none, correctly)';
+});
+
+console.log('Photo variety');
+await t('every shot gets a different photo while unused ones remain', () => {
+  const phrases = Array.from({ length: 6 }, (_, i) => ({
+    text: `phrase ${i}`, plain: `phrase number ${i} with several words in it`,
+    start: i * 3, end: i * 3 + 2.6,
+  }));
+  const assetList = Array.from({ length: 12 }, (_, i) => ({ local: `/runs/x/assets/raw/p${i}.jpg` }));
+  const built = composeScenes({
+    slug: 'variety', title: 'T', subtitle: '', phrases, assets: assetList,
+    credits: { lines: [] }, tokens, aspect: '9x16', subs: 'en',
+  });
+  const used = [];
+  for (const sc of built.scenes) {
+    for (const l of sc.layers || []) if (l.type === 'photo') used.push(l.src);
+  }
+  const firstPass = used.slice(0, Math.min(used.length, assetList.length));
+  assert(new Set(firstPass).size === firstPass.length,
+    `a photo repeated before the set was exhausted: ${firstPass.length} shots, ${new Set(firstPass).size} distinct`);
+  return `${used.length} shots, ${new Set(used).size} distinct photos`;
+});
+await t('flags go on the phrase that names the countries, and nowhere else', () => {
+  const phrases = [
+    { text: 'one', plain: 'the road is old and much travelled', start: 0, end: 3 },
+    { text: 'two', plain: 'through Afghanistan Pakistan India and Bangladesh', start: 3, end: 6 },
+    { text: 'three', plain: 'it carries traffic to this day across the plain', start: 6, end: 9 },
+  ];
+  const flagImages = ['Afghanistan', 'Pakistan', 'India', 'Bangladesh']
+    .map((c) => ({ country: c, local: `/runs/x/assets/raw/flags/${c}.png` }));
+  const built = composeScenes({
+    slug: 'flags', title: 'T', subtitle: '', phrases,
+    assets: [{ local: '/runs/x/assets/raw/p0.jpg' }], flagImages,
+    credits: { lines: [] }, tokens, aspect: '9x16', subs: 'en',
+  });
+  const onPhrase = new Set();
+  built.scenes.forEach((sc) => {
+    for (const l of sc.layers || []) {
+      if (l.type !== 'flagRow') continue;
+      assert(l.flags.length === 4, `expected 4 flags, got ${l.flags.length}`);
+      onPhrase.add(sc.phraseIndex != null ? sc.phraseIndex : '?');
+    }
+  });
+  const withFlags = built.scenes.filter((sc) => (sc.layers || []).some((l) => l.type === 'flagRow'));
+  assert(withFlags.length > 0, 'no flag row was placed at all');
+  // every flag shot must be inside the window of the phrase that names the countries
+  for (const sc of withFlags) {
+    assert(sc.start >= 3 - 0.01 && sc.start < 6, `flags on a shot at ${sc.start}s, outside the phrase`);
+  }
+  return `${withFlags.length} shot(s), all inside the naming phrase`;
 });
 
 console.log(`\n\x1b[1m${pass} passed, ${fail} failed\x1b[0m\n`);

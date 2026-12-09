@@ -106,6 +106,45 @@ second in a hook. A phrase of narration is a unit of speech, not a unit of looki
   and never for more than **1.7s** at a stretch. "Holds still" means time beyond the 0.35s an entry
   takes to settle, with nothing arriving, leaving or cutting.
 
+## 8a. Pictures: enough of them, and the right ones
+
+- **One photograph per shot.** A 25-shot film needs about 25 pictures, not six shown four
+  times each. Repeating a photograph inside a minute reads as having run out of material.
+  `collage assets` asks for roughly one per shot (`phrases × 2.5`), and the composer spends
+  each one before any is shown twice.
+- **Every country the subject spans gets its share.** Commons will not do this for you:
+  searching "Grand Trunk Road Afghanistan" returns the same Indian photographs as the bare
+  title, because the search ignores a word the file titles never contain. So the countries
+  are found in the article's own words and searched for in their own right — and each gets
+  its share before anything takes a second helping.
+- **Search the route's towns, not the country.** "Afghanistan road" finds roads in
+  Afghanistan; "Kabul Afghanistan road" finds *this* road. The article names the places it
+  runs through, so each place is attached to the country named nearest to it and searched
+  with it. Without this a four-country road is illustrated with roads in Balochistan, Sindh
+  and Madhya Pradesh — the right countries, nowhere near the road.
+- **A result that matches nothing is dropped, not merely ranked low.** Commons answers a
+  rare query with whatever it has; a search for "Teknaf Bangladesh road" came back with a
+  seed orchard in Oregon. If a title shares no word with the search that found it or with
+  the subject, it cannot honestly be put against any claim, so it goes.
+- Accidents, military subjects and archive dump filenames are scored *down*, not banned: a
+  film about a war or a crash genuinely needs them, and only the topic can say.
+
+## 9. Flags
+
+Flags make a claim, so they follow the narration rather than the article. The countries are
+taken from the **script**, not the research: the Grand Trunk Road article names Myanmar only
+as the far side of a border, and flying its flag would say something the script never says.
+
+- They appear on the one sentence that names the countries, and stay up for all of it. On
+  every shot they stop being a fact and become wallpaper.
+- Each flag keeps its **own proportions** — Afghanistan 2:1, India and Pakistan 3:2,
+  Bangladesh 5:3. Drawn to one shared box they are all subtly wrong, and a national flag
+  drawn wrong is noticed immediately.
+- Torn-paper edge and white border like any other cutout, with a seeded tilt each, so the
+  row reads as scraps rather than a toolbar.
+- Fetched from Commons by exact file name, licence recorded and listed in `CREDITS.txt`
+  like every other image, even though national flags are public domain.
+
 ## 9. Urdu subtitles
 
 Urdu is optional and off unless the script has a `# Script (Urdu)` block. `--subs en|ur|both`

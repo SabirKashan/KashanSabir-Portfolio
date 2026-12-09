@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fetchJson, fetchBuffer, writeJson, readJson, runDir, ensureDir, exists, log } from './util.mjs';
 import { parseScript } from './script.mjs';
+import { fileURLToPath } from 'node:url';
+
+const PLACES = JSON.parse(fs.readFileSync(
+  path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'places.json'), 'utf8'));
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 /* Wikimedia serves thumbnails only at these widths (https://w.wiki/GHai). */
@@ -55,7 +59,153 @@ async function searchCommons(term, limit = 25) {
   return d?.query?.pages ?? [];
 }
 
+/* Subjects that are rarely what an explainer wants, scored down rather than refused:
+   a film about a war or a crash genuinely needs them, and only the topic can say. */
+const OFF_TONE = /\b(accident|crash|collision|wreck(ed|age)?|derail|protest|riot|funeral|corpse|casualt(y|ies)|militar(y|ies)|soldier|troops?|army|navy|marine|usmc|nato|isaf|patrol|convoy|weapon|rifle|tank|artiller(y|ies)|bomb|airstrike|checkpoint)\b/i;
+/* Archive dumps and camera roll names: possibly fine pictures, but nothing in the title
+   says what is in them, so they cannot be matched to a phrase with any confidence. */
+const OPAQUE_TITLE = /^[A-Z]{2,6}[-_ ]?\d|\b[A-Z]{2,}[-_][A-Z0-9]{4,}\b|^(DSC|IMG|P\d{6,}|PICT)/i;
+
 const BAD_TITLE = /\b(map|diagram|logo|flag|coat of arms|signature|stamp|banknote|coin|chart|graph|icon|seal)\b/i;
+
+
+/**
+ * Which countries a topic actually spans.
+ *
+ * A road that crosses four countries should not be illustrated with photographs of one of
+ * them. Commons will not do this for you: searching "Grand Trunk Road Afghanistan" returns
+ * the same Indian photographs as "Grand Trunk Road", because the search ignores a word the
+ * file titles never contain. So the countries have to be found in the text and searched
+ * for in their own right.
+ */
+export function countriesIn(text) {
+  const hay = ' ' + String(text || '').replace(/\s+/g, ' ') + ' ';
+  const found = new Map();
+  const note = (name, at) => {
+    if (at < 0) return;
+    if (!found.has(name) || at < found.get(name)) found.set(name, at);
+  };
+  for (const [alias, name] of Object.entries(PLACES.aliases || {})) {
+    const i = hay.search(new RegExp(`\\b${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`));
+    note(name, i);
+  }
+  for (const [name, demonym] of Object.entries(PLACES.countries)) {
+    let i = hay.search(new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'));
+    if (i < 0 && demonym && demonym !== name) {
+      i = hay.search(new RegExp(`\\b${demonym}s?\\b`, 'i'));
+    }
+    note(name, i);
+  }
+  // in the order the text introduces them, which usually follows the subject itself
+  return [...found.entries()].sort((a, b) => a[1] - b[1]).map(([name]) => name);
+}
+
+/**
+ * Place names the article ties to each country.
+ *
+ * "<country> <noun>" is a poor search on its own: for the Grand Trunk Road it returns
+ * roads in Balochistan, Sindh and Madhya Pradesh, which are the right countries and the
+ * wrong places — the road goes nowhere near them. The article names the route's own towns,
+ * so take the capitalised names it mentions in the same sentence as each country and
+ * search for those instead.
+ */
+export function placesByCountry(text, countries) {
+  const hay = String(text || '');
+  const out = new Map(countries.map((c) => [c, []]));
+  const countrySet = new Set(Object.keys(PLACES.countries).map((c) => c.toLowerCase()));
+  // words that start a sentence or head a title are capitalised without naming anywhere
+  const NOT_A_PLACE = /^(the|a|an|it|its|this|that|for|from|west|east|north|south|at|in|on|by|and|or|but|he|she|they|his|her|their|one|two|during|after|before|under|over|when|while|although|today|now|most|many|some|several|modern|ancient|early|late|first|second|third|km|mi|bc|bce|ad|ce)$/i;
+
+  /* Where each country is spoken of. A place belongs to whichever country is named
+     nearest to it: one long sentence can list every country on a route, so sentences are
+     too coarse to tell Teknaf from Kabul. */
+  const marks = [];
+  for (const c of countries) {
+    const re = new RegExp(`\\b${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+    let m;
+    while ((m = re.exec(hay))) marks.push({ country: c, at: m.index });
+  }
+  if (!marks.length) return out;
+
+  const nameRe = /\b[A-Z][a-z]{2,}(?:[ -][A-Z][a-z]{2,})?\b/g;
+  let m;
+  while ((m = nameRe.exec(hay))) {
+    const name = m[0].trim();
+    // a continent or region is the right part of the world and the wrong search
+    if (NOT_A_PLACE.test(name) || countrySet.has(name.toLowerCase())) continue;
+    if (/\b(Asia|Africa|Europe|America|Oceania|Antarctica|Subcontinent)\b/i.test(name)) continue;
+    let best = null, bestD = Infinity;
+    for (const k of marks) {
+      const d = Math.abs(k.at - m.index);
+      if (d < bestD) { bestD = d; best = k.country; }
+    }
+    // beyond a couple of clauses away the association is guesswork, so drop it
+    if (!best || bestD > 120) continue;
+    const list = out.get(best);
+    if (list && !list.includes(name)) list.push(name);
+  }
+  return out;
+}
+
+/** The thing the topic *is* — "road" from "Grand Trunk Road" — for country searches. */
+function topicNoun(title) {
+  const words = String(title).trim().split(/\s+/).filter(Boolean);
+  const last = words[words.length - 1] || '';
+  return last.replace(/[^A-Za-z]/g, '').toLowerCase();
+}
+
+/**
+ * National flags, from Commons, with their licence recorded like any other image.
+ *
+ * Flags are drawn, not photographed, so they are fetched by exact file name rather than
+ * searched for, and they are kept apart from the photographs so the composer can place
+ * them deliberately rather than have one turn up as a scenery shot.
+ */
+export async function fetchFlags(countries, rawDir) {
+  if (!countries.length) return [];
+  const files = countries.map((c) => (PLACES.flagFile && PLACES.flagFile[c]) || `Flag of ${c}.svg`);
+  const u = new URL(API);
+  u.search = new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2',
+    titles: files.map((f) => 'File:' + f).join('|'),
+    prop: 'imageinfo', iiprop: 'url|mime|size|extmetadata', iiurlwidth: '900',
+  }).toString();
+
+  let pages = [];
+  try { pages = (await fetchJson(u.toString())).query?.pages || []; }
+  catch (e) { log.warn(`flags: ${e.message}`); return []; }
+
+  const byFile = new Map(pages.map((p) => [String(p.title).replace(/^File:/, ''), p]));
+  const out = [];
+  const dir = ensureDir(path.join(rawDir, 'flags'));
+  for (let i = 0; i < countries.length; i++) {
+    const country = countries[i];
+    const p = byFile.get(files[i]);
+    const ii = p?.imageinfo?.[0];
+    if (!ii) { log.warn(`no flag file on Commons for ${country} (${files[i]})`); continue; }
+    const lic = classifyLicense(ii.extmetadata);
+    if (!lic.ok) { log.warn(`flag of ${country} rejected: ${lic.reason}`); continue; }
+
+    const file = path.join(dir, `${country.replace(/\s+/g, '_')}.png`);
+    if (!exists(file)) {
+      let buf = null;
+      try { buf = await fetchBuffer(ii.thumburl, { tries: 3, budgetMs: 20000 }); }
+      catch (e) { log.warn(`flag of ${country}: ${e.message.split(' — ')[0]}`); }
+      if (!buf) continue;
+      fs.writeFileSync(file, buf);
+    }
+    out.push({
+      country, title: files[i], local: file,
+      descriptionUrl: ii.descriptionurl,
+      author: stripHtml(ii.extmetadata?.Artist?.value) || 'Unknown author',
+      license: lic.id, licenseName: lic.name, licenseUrl: lic.url,
+      attributionRequired: lic.attributionRequired,
+      width: ii.thumbwidth, height: ii.thumbheight,
+    });
+    log.info(`flag: ${country}  [${lic.id}]`);
+  }
+  return out;
+}
 
 export async function assets(slug, flags = {}) {
   if (!slug) throw new Error('Usage: collage assets <slug>');
@@ -64,7 +214,12 @@ export async function assets(slug, flags = {}) {
   if (!exists(researchFile)) throw new Error(`Run research first: ${researchFile} missing`);
   const research = readJson(researchFile);
 
-  const want = Number(flags.count || 6);
+  /* How many photographs to fetch. Six was a fixed guess that left a 25-shot film reusing
+     every picture two or three times, which reads as having run out of material. Ask for
+     roughly one per shot instead, plus a few spares for downloads that fail. */
+  let phraseCount = 0;
+  try { phraseCount = parseScript(slug).phrases.length; } catch { /* no script yet */ }
+  const want = Number(flags.count || (phraseCount ? Math.ceil(phraseCount * 2.5) + 3 : 8));
 
   /* The script names its own subjects. A topic that spans eras ("Grand Trunk Road": Ashoka,
      Sher Shah Suri, caravanserais) gets nothing but modern photographs if we only ever search
@@ -94,14 +249,45 @@ export async function assets(slug, flags = {}) {
   if (flags.exclude) exclude.push(...String(flags.exclude).split(';'));
   exclude = exclude.map((e) => e.trim().toLowerCase()).filter(Boolean);
 
+  /* Countries the subject spans, from the article's own words and the script's. Each
+     becomes a search in its own right, so a four-country road is not illustrated with
+     four pictures of one country. */
+  let scriptText = '';
+  try { scriptText = parseScript(slug).phrases.map((p) => p.plain).join(' '); } catch { /* none */ }
+  const countries = (flags.countries
+    ? String(flags.countries).split(';').map((c) => c.trim()).filter(Boolean)
+    : countriesIn(`${research.extract || ''} ${research.description || ''} ${scriptText}`)
+  ).slice(0, 8);
+  /* Flags make a claim the narration has to back. The article mentions every country it
+     touches on — the Grand Trunk Road article names Myanmar only as the far side of a
+     border — so flying its flag would say something the script never says. Take the
+     flags from the script, and only fall back to the article when the script names none. */
+  const scriptCountries = countriesIn(scriptText);
+  const flagCountries = scriptCountries.length >= 2 ? scriptCountries : countries;
+  const noun = topicNoun(research.source.title);
+  const titleWords = new Set(String(research.source.title).toLowerCase().split(/\s+/));
+  const places = placesByCountry(`${research.extract || ''} ${scriptText}`, countries);
+  const countryTerms = countries.flatMap((c) => {
+    const named = (places.get(c) || [])
+      .filter((n) => !titleWords.has(n.toLowerCase()))
+      .slice(0, 3)
+      .map((n) => `${n} ${c}${noun && noun.length > 2 ? ' ' + noun : ''}`);
+    // nothing named in that country: fall back to the country itself
+    return named.length ? named : [noun && noun.length > 2 ? `${c} ${noun}` : c];
+  });
+
   const terms = [...new Set([
     research.source.title, research.topic,
     ...(flags.terms ? String(flags.terms).split(';').map((t) => t.trim()) : []),
     ...scriptTerms,
+    ...countryTerms,
   ])].filter(Boolean);
 
   log.step(`Photos for "${research.source.title}" — searching Commons`);
   if (scriptTerms.length) log.info(`from the script: ${scriptTerms.join(', ')}`);
+  if (countries.length) log.info(`countries covered: ${countries.join(', ')}`);
+  if (flagCountries.length >= 2) log.info(`flags (named in the script): ${flagCountries.join(', ')}`);
+  log.info(`asking for ${want} photographs`);
   if (exclude.length) log.info(`excluding titles containing: ${exclude.join(', ')}`);
   const seen = new Map();
   const rejected = [];
@@ -142,16 +328,46 @@ export async function assets(slug, flags = {}) {
     }
   }
 
+  /* Commons answers a rare query with whatever it has, so a search for "Teknaf Bangladesh
+     road" comes back with a seed orchard in Oregon. A result whose title shares no word
+     with either the search that found it or the subject itself is not a picture we can
+     honestly put against any claim, whatever it shows — so it goes, rather than merely
+     scoring low and resurfacing when the good candidates run short. */
+  const topicWords = new Set(String(research.source.title).toLowerCase()
+    .split(/\s+/).filter((w) => w.length > 3));
+  const relevant = (a) => {
+    const t = a.title.toLowerCase();
+    const key = a.matchedTerm.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+    return key.some((w) => t.includes(w)) || [...topicWords].some((w) => t.includes(w));
+  };
+  for (const [k, a] of [...seen]) {
+    if (relevant(a)) continue;
+    rejected.push({ title: a.title, reason: `title matches nothing in "${a.matchedTerm}"` });
+    seen.delete(k);
+  }
+
   const all = [...seen.values()];
   log.ok(`${all.length} usable candidates, ${rejected.length} rejected on licence/quality`);
   for (const r of rejected.slice(0, 5)) log.info(`rejected: ${r.title.slice(0, 54)} — ${r.reason}`);
   if (!all.length) throw new Error('No freely-licensed images found. Try --terms "alt term;another"');
 
-  // prefer images whose filename echoes the term that found them, then the largest
+  /* Prefer images whose filename says they are about the subject, and whose subject suits
+     an explainer. Size is the last tie-break, not a reason on its own: Commons is full of
+     enormous photographs of the wrong thing. */
+  const titleWordSet = new Set(String(research.source.title).toLowerCase()
+    .split(/\s+/).filter((w) => w.length > 3));
   const score = (a) => {
     const t = a.title.toLowerCase();
     const key = a.matchedTerm.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
-    return key.reduce((n, w) => n + (t.includes(w) ? 2 : 0), 0) + Math.min(3, a.width / 900);
+    let n = key.reduce((m, w) => m + (t.includes(w) ? 2 : 0), 0);
+    // echoing the topic's own name is the strongest signal that it is on subject
+    for (const w of titleWordSet) if (t.includes(w)) n += 1.5;
+    if (OFF_TONE.test(a.title)) n -= 6;
+    if (OPAQUE_TITLE.test(a.title)) n -= 4;
+    // a title with no real words in it cannot be matched to anything with confidence
+    const wordy = a.title.split(/[\s,_()\-]+/).filter((w) => /[a-z]{3,}/.test(w)).length;
+    if (wordy < 2) n -= 4;
+    return n + Math.min(2, a.width / 1600);
   };
 
   /* Take the best of each term in turn. Sorting the whole pool by score hands every slot to
@@ -163,15 +379,36 @@ export async function assets(slug, flags = {}) {
     byTerm.get(a.matchedTerm).push(a);
   }
   for (const list of byTerm.values()) list.sort((x, y) => score(y) - score(x));
+
+  /* Every country the subject spans gets its share before anything takes a second helping.
+     Round-robin alone only balances across *terms*, and the title and the script's own
+     keywords are nearly all about whichever country Commons covers best — so without this
+     the thinly covered countries lose every tie and never appear. */
   const chosen = [];
-  for (let round = 0; chosen.length < want && round < 20; round++) {
-    let added = false;
-    for (const list of byTerm.values()) {
-      if (chosen.length >= want) break;
-      const pick = list[round];
-      if (pick) { chosen.push(pick); added = true; }
+  /* A floor, so that giving every country its share never means shipping whatever single
+     bad match a thin search returned. Anything below it is held back until the good
+     candidates run out, and only then taken rather than leaving the film short. */
+  const FLOOR = 0;
+  const take = (a) => { if (a && !chosen.includes(a)) { chosen.push(a); return true; } return false; };
+  const perCountry = Math.max(1, Math.floor(want / Math.max(4, countryTerms.length * 2)));
+  for (const term of countryTerms) {
+    const list = (byTerm.get(term) || []).filter((a) => score(a) >= FLOOR);
+    let n = 0;
+    for (const a of list) { if (n >= perCountry || chosen.length >= want) break; if (take(a)) n++; }
+    if (!n) log.info(`nothing well-matched for "${term}"`);
+  }
+
+  for (const floor of [FLOOR, -Infinity]) {
+    for (let round = 0; chosen.length < want && round < 30; round++) {
+      let added = false;
+      for (const list of byTerm.values()) {
+        if (chosen.length >= want) break;
+        const a = list[round];
+        if (a && score(a) >= floor && take(a)) added = true;
+      }
+      if (!added) break;
     }
-    if (!added) break;
+    if (chosen.length >= want) break;
   }
 
   const rawDir = ensureDir(path.join(dir, 'assets', 'raw'));
@@ -206,30 +443,44 @@ export async function assets(slug, flags = {}) {
   }
   if (!downloaded.length) throw new Error('every candidate image failed to download');
 
+  const flagSet = flags.flags === 'off' || flagCountries.length < 2
+    ? []
+    : await fetchFlags(flagCountries, rawDir);
+
   const out = {
     slug, fetchedAt: new Date().toISOString(),
     allowlist: ALLOWED.map((a) => a.id),
-    chosen: downloaded, rejected: rejected.slice(0, 40),
+    countries,
+    chosen: downloaded, flags: flagSet, rejected: rejected.slice(0, 40),
   };
   writeJson(path.join(dir, '02-assets.json'), out);
 
   /* An image on disk with no entry here has no recorded licence or author. It must never
      be reachable by a later step, so the raw directory is kept to exactly what shipped. */
   const keep = new Set(downloaded.map((a) => path.basename(a.local)));
+  const flagKeep = new Set(flagSet.map((f) => path.basename(f.local)));
+  const flagDir = path.join(rawDir, 'flags');
+  if (exists(flagDir)) {
+    for (const f of fs.readdirSync(flagDir)) {
+      if (flagKeep.has(f)) continue;
+      fs.rmSync(path.join(flagDir, f), { force: true });
+      log.info(`removed unattributed leftover flag: ${f}`);
+    }
+  }
   for (const f of fs.readdirSync(rawDir)) {
-    if (keep.has(f)) continue;
+    if (f === 'flags' || keep.has(f)) continue;
     fs.rmSync(path.join(rawDir, f), { force: true });
     log.info(`removed unattributed leftover: ${f.slice(0, 50)}`);
   }
 
-  const creditsText = buildCredits(research, downloaded);
+  const creditsText = buildCredits(research, downloaded, flagSet);
   fs.writeFileSync(path.join(dir, 'CREDITS.txt'), creditsText);
   log.ok(`→ ${path.join(dir, '02-assets.json')}`);
   log.ok(`→ ${path.join(dir, 'CREDITS.txt')}`);
   return out;
 }
 
-export function buildCredits(research, chosen) {
+export function buildCredits(research, chosen, flagSet = []) {
   const lines = [];
   lines.push('SOURCES & CREDITS');
   lines.push('');
@@ -243,6 +494,15 @@ export function buildCredits(research, chosen) {
     lines.push(`     ${a.author} — ${a.licenseName}`);
     lines.push(`     ${a.descriptionUrl}`);
   });
+  if (flagSet.length) {
+    lines.push('');
+    lines.push('Flags:');
+    flagSet.forEach((f) => {
+      lines.push(`  ${f.country} — ${f.title}`);
+      lines.push(`     ${f.author} — ${f.licenseName}`);
+      lines.push(`     ${f.descriptionUrl}`);
+    });
+  }
   lines.push('');
   lines.push('All images are public domain or Creative Commons (BY / BY-SA).');
   return lines.join('\n') + '\n';
