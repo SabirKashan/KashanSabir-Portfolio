@@ -160,6 +160,8 @@ export async function voice(slug, flags = {}) {
 
     timing = json.phrases.map((p, i) => ({
       index: i, text: phrases[i].text, plain: phrases[i].plain,
+      // what was actually said, which is not the English line when --lang ur
+      ...(urdu ? { spoken: phrases[i].plainUr } : {}),
       start: p.start, end: p.end,
     }));
     timing.source = 'kokoro-chunked';
@@ -176,7 +178,7 @@ export async function voice(slug, flags = {}) {
   writeJson(timingFile, out);
   log.ok(`→ ${outWav}`);
   log.ok(`→ ${timingFile}  (${out.phrases.length} phrases, ${out.duration.toFixed(2)}s)`);
-  for (const p of out.phrases) log.info(`${p.start.toFixed(2)}–${p.end.toFixed(2)}s  ${p.plain.slice(0, 54)}`);
+  for (const p of out.phrases) log.info(`${p.start.toFixed(2)}–${p.end.toFixed(2)}s  ${(p.spoken || p.plain).slice(0, 54)}`);
   return out;
 }
 

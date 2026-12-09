@@ -70,7 +70,9 @@ fix here. Re-running `voice` after an edit is required if the number of phrases 
 |---|---|
 | `--subs en\|ur\|both` | Which subtitle languages go on screen. Defaults to `both` when the script has an Urdu block. |
 | `--lang ur` | Urdu voiceover. Kokoro ships no Urdu voice: the text is phonemised by espeak-ng as Urdu and spoken by a Hindi voice (`hf_beta` by default), whose IPA is all but identical. |
-| `--vo path.wav` | Use the user's own recording instead of TTS; aligned by pause detection. |
+| `--vo path.wav` | The user's own recording, one file. Phrase boundaries are *inferred* from the pauses, so they are only as good as the pauses left: with an ordinary beat between phrases, 0-1 captions in 11 are out by ~0.4s; run phrases together and several are out by seconds. Prefer `--vo-dir`. |
+| `--vo-dir folder/` | The user's own voice, one clip per phrase (`01.wav`, `02.wav`, ... sorted into script order, one per phrase). Boundaries come from the file lengths, so timing is exact — the same guarantee the generated voiceover gives. This is the right answer when the user asks to use their own voice. |
+| `--variant <name>` | Keep a second voiceover of a topic beside the first instead of overwriting it: `03-voice.<name>.wav`, `04-timing.<name>.json`, `05-scenes.<name>.json`, `renders/<slug>-<name>.mp4`. Pass the same `--variant` to `voice`, `build`, `lint`, `stills` and `render`. Use it for an Urdu-voiceover cut of a topic that already has an English one. |
 | `--voice af_heart` | Kokoro voice id. |
 | `--aspect 9x16\|16x9` | Default renders both. |
 | `--seconds 20` | Cap the render — for quick test renders. |

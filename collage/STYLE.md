@@ -122,6 +122,25 @@ chooses what goes on screen; `--lang ur` makes the *voiceover* Urdu too.
 - Urdu and English lines must pair one to one. The parser refuses the file otherwise: a caption one
   line out of step with the voice is worse than no Urdu at all.
 
+## 9a. Using your own voice
+
+Two ways, and they are not equally good.
+
+- **One clip per phrase — `--vo-dir folder/`.** Record each phrase as its own file, named so they
+  sort into script order (`01.wav`, `02.wav`, ...). The boundaries are the file lengths, so the
+  captions are exact. Verified to reproduce known timings to the millisecond. **Prefer this.**
+- **One long file — `--vo take.wav`.** The boundaries have to be *found*, by looking for the pauses
+  between phrases and matching the stretches between them against the durations the script
+  predicts. Measured against ground truth: with an ordinary beat between phrases, 0 or 1 captions
+  in 11 land wrong and none land late. Run the phrases together, leaving a gap no longer than the
+  pauses inside a sentence, and several land seconds out — nothing in the audio marks the join,
+  and no amount of searching recovers it.
+
+So if you record in one take, **leave a clear beat — about half a second — between phrases**, and
+pause less inside them. There is no confidence score on this path on purpose: a take that aligns
+perfectly and a take that aligns badly look the same to every measure tried, so the tool states the
+method's limits rather than scoring a guess.
+
 ## 10. Optional face cam
 
 Round bubble, 360px, `red` 14px border, hard-edged shadow. Bottom-left or bottom-right, never
