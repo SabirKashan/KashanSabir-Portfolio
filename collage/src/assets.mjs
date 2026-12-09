@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fetchJson, fetchBuffer, writeJson, readJson, runDir, ensureDir, exists, log } from './util.mjs';
+import { parseScript } from './script.mjs';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 /* Wikimedia serves thumbnails only at these widths (https://w.wiki/GHai). */
@@ -39,6 +40,10 @@ export function classifyLicense(ext) {
   return { ok: false, reason: `licence not on the allowlist: ${short || code}` };
 }
 
+/* Commons hangs tracking parameters off imageinfo URLs; they are no help to us and the
+   download is more reliable without them. */
+const clean = (u) => (u ? String(u).split('?')[0] : u);
+
 async function searchCommons(term, limit = 25) {
   const url = `${API}?` + new URLSearchParams({
     action: 'query', format: 'json', formatversion: '2',
@@ -60,9 +65,44 @@ export async function assets(slug, flags = {}) {
   const research = readJson(researchFile);
 
   const want = Number(flags.count || 6);
-  const terms = [...new Set([research.source.title, research.topic, ...(flags.terms ? String(flags.terms).split(';') : [])])];
+
+  /* The script names its own subjects. A topic that spans eras ("Grand Trunk Road": Ashoka,
+     Sher Shah Suri, caravanserais) gets nothing but modern photographs if we only ever search
+     the article title, so the script's **bold** keywords become searches of their own. */
+  let scriptTerms = [], exclude = [];
+  try {
+    const { phrases, meta } = parseScript(slug);
+    scriptTerms = [...new Set(phrases.flatMap((ph) =>
+      [...ph.text.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1].trim())))]
+      .filter((k) => {
+        if (!/[a-z]/i.test(k) || /^\d/.test(k)) return false;
+        const words = k.split(/\s+/);
+        if (words.length > 4) return false;
+        // A name finds pictures; an abstraction finds noise. "Sher Shah Suri" and
+        // "caravanserais" are subjects, "four countries" and "a thousand pounds" are not.
+        // "This road" and "The Mughals" start with a capital but name nothing searchable
+        const STOP = /^(this|that|these|those|the|a|an|its|his|her|their|today|now|one|two|four|ten)$/i;
+        const named = words.some((w, i) => /^[A-Z]/.test(w) && !(i === 0 && STOP.test(w)));
+        const rareWord = words.length === 1 && k.length >= 8;
+        const mostlyLetters = k.replace(/[^A-Za-z]/g, '').length >= Math.max(5, k.length * 0.6);
+        return (named || rareWord) && mostlyLetters && !STOP.test(words[0] || '');
+      });
+    if (meta.exclude) exclude = String(meta.exclude).split(';');
+    if (meta.terms) scriptTerms.push(...String(meta.terms).split(';').map((t) => t.trim()).filter(Boolean));
+  } catch { /* assets can run before a script exists */ }
+
+  if (flags.exclude) exclude.push(...String(flags.exclude).split(';'));
+  exclude = exclude.map((e) => e.trim().toLowerCase()).filter(Boolean);
+
+  const terms = [...new Set([
+    research.source.title, research.topic,
+    ...(flags.terms ? String(flags.terms).split(';').map((t) => t.trim()) : []),
+    ...scriptTerms,
+  ])].filter(Boolean);
 
   log.step(`Photos for "${research.source.title}" — searching Commons`);
+  if (scriptTerms.length) log.info(`from the script: ${scriptTerms.join(', ')}`);
+  if (exclude.length) log.info(`excluding titles containing: ${exclude.join(', ')}`);
   const seen = new Map();
   const rejected = [];
 
@@ -78,6 +118,9 @@ export async function assets(slug, flags = {}) {
       if (!/^image\/(jpeg|png|webp)$/.test(ii.mime || '')) continue;
       if (ii.width < 640) { rejected.push({ title, reason: `too small (${ii.width}px)` }); continue; }
       if (BAD_TITLE.test(title)) { rejected.push({ title, reason: 'looks like a map/logo/diagram' }); continue; }
+      const low = title.toLowerCase();
+      const bad = exclude.find((e) => low.includes(e));
+      if (bad) { rejected.push({ title, reason: `excluded ("${bad}")` }); continue; }
 
       const lic = classifyLicense(ii.extmetadata);
       if (!lic.ok) { rejected.push({ title, reason: lic.reason }); continue; }
@@ -86,8 +129,8 @@ export async function assets(slug, flags = {}) {
       seen.set(p.title, {
         title, pageid: p.pageid,
         descriptionUrl: ii.descriptionurl,
-        sourceUrl: ii.thumburl || ii.url,
-        fullUrl: ii.url,
+        sourceUrl: clean(ii.thumburl) || clean(ii.url),
+        fullUrl: clean(ii.url),
         width: ii.thumbwidth || ii.width, height: ii.thumbheight || ii.height,
         mime: ii.mime,
         author,
@@ -97,7 +140,6 @@ export async function assets(slug, flags = {}) {
         matchedTerm: term,
       });
     }
-    if (seen.size >= want * 3) break;
   }
 
   const all = [...seen.values()];
@@ -105,14 +147,32 @@ export async function assets(slug, flags = {}) {
   for (const r of rejected.slice(0, 5)) log.info(`rejected: ${r.title.slice(0, 54)} — ${r.reason}`);
   if (!all.length) throw new Error('No freely-licensed images found. Try --terms "alt term;another"');
 
-  // prefer images whose filename echoes the article title, then the largest
-  const key = research.source.title.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+  // prefer images whose filename echoes the term that found them, then the largest
   const score = (a) => {
     const t = a.title.toLowerCase();
+    const key = a.matchedTerm.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
     return key.reduce((n, w) => n + (t.includes(w) ? 2 : 0), 0) + Math.min(3, a.width / 900);
   };
-  all.sort((a, b) => score(b) - score(a));
-  const chosen = all.slice(0, want);
+
+  /* Take the best of each term in turn. Sorting the whole pool by score hands every slot to
+     whichever subject Commons happens to cover best, which is how a film about 2,500 years
+     ends up as six photographs of the same stretch of modern tarmac. */
+  const byTerm = new Map();
+  for (const a of all) {
+    if (!byTerm.has(a.matchedTerm)) byTerm.set(a.matchedTerm, []);
+    byTerm.get(a.matchedTerm).push(a);
+  }
+  for (const list of byTerm.values()) list.sort((x, y) => score(y) - score(x));
+  const chosen = [];
+  for (let round = 0; chosen.length < want && round < 20; round++) {
+    let added = false;
+    for (const list of byTerm.values()) {
+      if (chosen.length >= want) break;
+      const pick = list[round];
+      if (pick) { chosen.push(pick); added = true; }
+    }
+    if (!added) break;
+  }
 
   const rawDir = ensureDir(path.join(dir, 'assets', 'raw'));
   const downloaded = [];
@@ -124,7 +184,7 @@ export async function assets(slug, flags = {}) {
     if (!exists(file)) {
       let buf = null;
       for (const url of [a.sourceUrl, a.fullUrl].filter(Boolean)) {
-        try { buf = await fetchBuffer(url, { tries: 2 }); break; }
+        try { buf = await fetchBuffer(url, { tries: 5 }); break; }
         catch (e) { log.warn(`${a.title.slice(0, 40)}: ${e.message.split(' — ')[0]}`); }
       }
       if (!buf) { rejected.push({ title: a.title, reason: 'download failed' }); continue; }

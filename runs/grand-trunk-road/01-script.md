@@ -8,6 +8,8 @@ subtitle_ur: کابل سے خلیجِ بنگال تک
 target_seconds: 46
 voice: af_heart
 voice_ur: hf_beta
+terms: Kos Minar; Sher Shah Suri Tomb; Rohtas Fort; Grand Trunk Road Pakistan; Ashoka pillar; Mughal caravanserai India
+exclude: Grand Trunk Western; Michigan; Railroad; Railway Bridge; Trowbridge; Figure Skating; Lake District
 ---
 
 # Script

@@ -46,7 +46,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* Wikimedia rate-limits by IP and we may share one. Serialise requests per host behind a
    minimum gap so a run stays polite instead of racing into 429s. */
-const MIN_GAP_MS = { 'en.wikipedia.org': 1100, 'commons.wikimedia.org': 1100, 'upload.wikimedia.org': 250, 'thumb.wikimedia.org': 250 };
+const MIN_GAP_MS = { 'en.wikipedia.org': 1100, 'commons.wikimedia.org': 1100, 'upload.wikimedia.org': 800, 'thumb.wikimedia.org': 800 };
 const lastHit = new Map();
 const chains = new Map();
 
