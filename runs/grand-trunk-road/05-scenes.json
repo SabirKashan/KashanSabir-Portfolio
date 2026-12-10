@@ -140,7 +140,7 @@
           "type": "photo",
           "id": "p0",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/01-M_A_Aziz_Road_Chittagong_01_.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/07-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
           "mask": "torn",
           "rot": -0.20816084905527532,
           "in": "slideR",
@@ -362,7 +362,7 @@
           "type": "photo",
           "id": "p1",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/02-Dhaka_City_area_Roads_in_Bangladesh_01.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/18-The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg.jpg",
           "mask": "torn",
           "rot": 2.6016479590907693,
           "in": "none",
@@ -462,21 +462,28 @@
           "delay": 0.814
         },
         {
-          "type": "typewriterNote",
-          "id": "tn1",
-          "z": 58,
-          "text": "2,500 years",
-          "in": "stamp",
+          "type": "tornStrip",
+          "id": "s21",
+          "z": 7,
+          "color": "blue",
+          "rot": -2.537117613479495,
+          "in": "slideR",
           "at": {
-            "x": 0.62,
-            "y": 0.5529166666666666
+            "x": 0.44,
+            "y": 0.6429166666666666
           },
-          "fontSize": 0.028,
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
           "at16x9": {
-            "x": 0.66,
-            "y": 0.5129166666666667
+            "x": 0.42,
+            "y": 0.6229166666666667
           },
-          "fontSize16x9": 0.02,
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
           "delay": 1.246
         }
       ]
@@ -644,31 +651,47 @@
           "delay": 0.857
         },
         {
-          "type": "stickyNote",
-          "id": "sn2",
-          "z": 60,
-          "text": "3,655 kilometres",
-          "rot": -3.896020919084549,
-          "in": "drop",
+          "type": "tornStrip",
+          "id": "s22",
+          "z": 7,
+          "color": "orange",
+          "rot": 0.4900043122470379,
+          "in": "slideL",
           "at": {
-            "x": 0.78,
-            "y": 0.19761815542355182
+            "x": 0.56,
+            "y": 0.6429166666666666
           },
           "size": {
-            "w": 0.26,
-            "h": 0.24
+            "w": 0.52,
+            "h": 0.02
           },
-          "fontSize": 0.044,
           "at16x9": {
-            "x": 0.84,
-            "y": 0.24
+            "x": 0.58,
+            "y": 0.6229166666666667
           },
           "size16x9": {
-            "w": 0.16,
-            "h": 0.26
+            "w": 0.4,
+            "h": 0.022
           },
-          "fontSize16x9": 0.028,
           "delay": 1.313
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn2",
+          "z": 58,
+          "text": "3,655 kilometres",
+          "in": "stamp",
+          "at": {
+            "x": 0.1,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.14,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 0.495
         }
       ]
     },
@@ -737,7 +760,7 @@
           "type": "photo",
           "id": "p3",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/04-Paavan_Chintan_Dhara_Ashram_Ghaziabad_Uttar_Prad.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/30-Kabul_street_life_in_1977_-_panoramio.jpg.jpg",
           "mask": "torn",
           "rot": -3.0121826943941414,
           "in": "none",
@@ -926,7 +949,7 @@
           "type": "photo",
           "id": "p4",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/05-A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_I.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/25-Grand_Trunk_Road_in_Delhi.jpg.jpg",
           "mask": "torn",
           "rot": -0.7672176465857774,
           "in": "none",
@@ -1157,7 +1180,7 @@
           "type": "photo",
           "id": "p5",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/06-Road_in_Peshawar.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/01-M_A_Aziz_Road_Chittagong_01_.jpg.jpg",
           "mask": "torn",
           "rot": 1.0723897537682205,
           "in": "none",
@@ -1252,31 +1275,7 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.858
-        },
-        {
-          "type": "stampLabel",
-          "id": "st5",
-          "z": 60,
-          "text": "FOUR COUNTRIES",
-          "color": "red",
-          "rot": 1.189688466489315,
-          "in": "stamp",
-          "at": {
-            "x": 0.08,
-            "y": 0.17557960316538812
-          },
-          "size": {
-            "w": 0.044
-          },
-          "at16x9": {
-            "x": 0.07,
-            "y": 0.16
-          },
-          "size16x9": {
-            "w": 0.028
-          },
-          "delay": 1.228
+          "delay": 1.043
         },
         {
           "type": "tornStrip",
@@ -1302,6 +1301,30 @@
             "h": 0.022
           },
           "delay": 1.598
+        },
+        {
+          "type": "stampLabel",
+          "id": "st5",
+          "z": 60,
+          "text": "FOUR COUNTRIES",
+          "color": "red",
+          "rot": 1.189688466489315,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.17557960316538812
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 0.266
         }
       ]
     },
@@ -1410,7 +1433,7 @@
           "type": "photo",
           "id": "p6",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/07-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/02-Dhaka_City_area_Roads_in_Bangladesh_01.jpg.jpg",
           "mask": "torn",
           "rot": -2.1470380458049476,
           "in": "none",
@@ -1699,28 +1722,47 @@
           "delay": 0.828
         },
         {
-          "type": "stampLabel",
-          "id": "st7",
-          "z": 60,
-          "text": "3RD CENTURY BCE",
-          "color": "red",
-          "rot": 1.232344115152955,
-          "in": "stamp",
+          "type": "tornStrip",
+          "id": "s27",
+          "z": 7,
+          "color": "blue",
+          "rot": -1.2201371025294065,
+          "in": "slideR",
           "at": {
-            "x": 0.08,
-            "y": 0.17219988645985723
+            "x": 0.44,
+            "y": 0.6429166666666666
           },
           "size": {
-            "w": 0.044
+            "w": 0.52,
+            "h": 0.02
           },
           "at16x9": {
-            "x": 0.07,
-            "y": 0.16
+            "x": 0.42,
+            "y": 0.6229166666666667
           },
           "size16x9": {
-            "w": 0.028
+            "w": 0.4,
+            "h": 0.022
           },
           "delay": 1.268
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn7",
+          "z": 58,
+          "text": "3rd century BCE",
+          "in": "stamp",
+          "at": {
+            "x": 0.62,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.66,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 0.359
         }
       ]
     },
@@ -1789,7 +1831,7 @@
           "type": "photo",
           "id": "p8",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/09-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/31-Jalalabad_Road_1.jpg.jpg",
           "mask": "torn",
           "rot": 2.548199998214841,
           "in": "none",
@@ -1887,22 +1929,56 @@
           "delay": 0.828
         },
         {
-          "type": "typewriterNote",
-          "id": "tn8",
-          "z": 58,
-          "text": "Uttarapatha",
-          "in": "stamp",
+          "type": "tornStrip",
+          "id": "s28",
+          "z": 7,
+          "color": "orange",
+          "rot": -3.8546929005533457,
+          "in": "slideL",
           "at": {
-            "x": 0.1,
-            "y": 0.5529166666666666
+            "x": 0.56,
+            "y": 0.6429166666666666
           },
-          "fontSize": 0.028,
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
           "at16x9": {
-            "x": 0.14,
-            "y": 0.5129166666666667
+            "x": 0.58,
+            "y": 0.6229166666666667
           },
-          "fontSize16x9": 0.02,
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
           "delay": 1.268
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn8",
+          "z": 60,
+          "text": "Uttarapatha",
+          "rot": -5.749735672026873,
+          "in": "drop",
+          "at": {
+            "x": 0.78,
+            "y": 0.20397344576194884
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.84,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 0.683
         }
       ]
     },
@@ -1969,7 +2045,7 @@
           "type": "photo",
           "id": "p9",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/10-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/09-Aerial_view_of_Chandragiri_site_and_Chandragupta.jpg",
           "mask": "torn",
           "rot": -1.7438495918177068,
           "in": "none",
@@ -2066,7 +2142,32 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.767
+          "delay": 0.933
+        },
+        {
+          "type": "tornStrip",
+          "id": "s29",
+          "z": 7,
+          "color": "blue",
+          "rot": -3.156602645292878,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.429
         },
         {
           "type": "stickyNote",
@@ -2093,32 +2194,7 @@
             "h": 0.26
           },
           "fontSize16x9": 0.028,
-          "delay": 1.098
-        },
-        {
-          "type": "tornStrip",
-          "id": "s29",
-          "z": 7,
-          "color": "blue",
-          "rot": -3.156602645292878,
-          "in": "slideR",
-          "at": {
-            "x": 0.44,
-            "y": 0.6429166666666666
-          },
-          "size": {
-            "w": 0.52,
-            "h": 0.02
-          },
-          "at16x9": {
-            "x": 0.42,
-            "y": 0.6229166666666667
-          },
-          "size16x9": {
-            "w": 0.4,
-            "h": 0.022
-          },
-          "delay": 1.429
+          "delay": 0
         }
       ]
     },
@@ -2185,7 +2261,7 @@
           "type": "photo",
           "id": "p10",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/11-Sher_Shah_Suri_by_Breshna.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/23-Nicholson_s_obelisk_Original_GT_road_Sign_post_P.jpg",
           "mask": "torn",
           "rot": -0.6673599500209093,
           "in": "none",
@@ -2376,7 +2452,7 @@
           "type": "photo",
           "id": "p11",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/12-Kos_Minar_02.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/10-Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stu.jpg",
           "mask": "torn",
           "rot": 2.376319124829024,
           "in": "none",
@@ -2471,31 +2547,7 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.848
-        },
-        {
-          "type": "stampLabel",
-          "id": "st11",
-          "z": 60,
-          "text": "ASHOKA",
-          "color": "red",
-          "rot": -0.6851002145558596,
-          "in": "stamp",
-          "at": {
-            "x": 0.08,
-            "y": 0.1587990599870682
-          },
-          "size": {
-            "w": 0.044
-          },
-          "at16x9": {
-            "x": 0.07,
-            "y": 0.16
-          },
-          "size16x9": {
-            "w": 0.028
-          },
-          "delay": 1.213
+          "delay": 1.03
         },
         {
           "type": "tornStrip",
@@ -2521,6 +2573,30 @@
             "h": 0.022
           },
           "delay": 1.579
+        },
+        {
+          "type": "stampLabel",
+          "id": "st11",
+          "z": 60,
+          "text": "ASHOKA",
+          "color": "red",
+          "rot": -0.6851002145558596,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.1587990599870682
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 0
         }
       ]
     },
@@ -2589,7 +2665,7 @@
           "type": "photo",
           "id": "p12",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/13-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/16-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
           "mask": "torn",
           "rot": -2.8083467765245587,
           "in": "none",
@@ -2776,7 +2852,7 @@
           "type": "photo",
           "id": "p13",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/14-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/11-Sher_Shah_Suri_by_Breshna.jpg.jpg",
           "mask": "torn",
           "rot": 2.384682221338153,
           "in": "none",
@@ -2876,6 +2952,31 @@
           "delay": 0.83
         },
         {
+          "type": "tornStrip",
+          "id": "s213",
+          "z": 7,
+          "color": "blue",
+          "rot": 1.1588584017008543,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.272
+        },
+        {
           "type": "stickyNote",
           "id": "sn13",
           "z": 60,
@@ -2900,7 +3001,7 @@
             "h": 0.26
           },
           "fontSize16x9": 0.028,
-          "delay": 1.272
+          "delay": 0
         }
       ]
     },
@@ -2967,7 +3068,7 @@
           "type": "photo",
           "id": "p14",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/16-Ashoka_pillar_at_Vaishali_Bihar_India.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/13-Sher_Shah_Suri_Tomb_pathway.jpg.jpg",
           "mask": "torn",
           "rot": -0.30746831209398806,
           "in": "none",
@@ -3067,10 +3168,35 @@
           "delay": 0.83
         },
         {
+          "type": "tornStrip",
+          "id": "s214",
+          "z": 7,
+          "color": "blue",
+          "rot": 2.875443520024419,
+          "in": "slideL",
+          "at": {
+            "x": 0.56,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.58,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.272
+        },
+        {
           "type": "typewriterNote",
           "id": "tn14",
           "z": 58,
-          "text": "caravanserais",
+          "text": "1500s",
           "in": "stamp",
           "at": {
             "x": 0.1,
@@ -3082,7 +3208,7 @@
             "y": 0.5129166666666667
           },
           "fontSize16x9": 0.02,
-          "delay": 1.272
+          "delay": 0.249
         }
       ]
     },
@@ -3151,7 +3277,7 @@
           "type": "photo",
           "id": "p15",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/18-The_Absurd_Glory_Of_Khyber_Pass_Road_I.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/27-Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG.jpg",
           "mask": "torn",
           "rot": 1.2645165920257568,
           "in": "none",
@@ -3249,22 +3375,56 @@
           "delay": 0.83
         },
         {
-          "type": "typewriterNote",
-          "id": "tn15",
-          "z": 58,
-          "text": "caravanserais",
-          "in": "stamp",
+          "type": "tornStrip",
+          "id": "s215",
+          "z": 7,
+          "color": "blue",
+          "rot": 1.4817163310945034,
+          "in": "slideR",
           "at": {
-            "x": 0.62,
-            "y": 0.5529166666666666
+            "x": 0.44,
+            "y": 0.6429166666666666
           },
-          "fontSize": 0.028,
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
           "at16x9": {
-            "x": 0.66,
-            "y": 0.5129166666666667
+            "x": 0.42,
+            "y": 0.6229166666666667
           },
-          "fontSize16x9": 0.02,
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
           "delay": 1.272
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn15",
+          "z": 60,
+          "text": "caravanserais",
+          "rot": 1.3773985244333744,
+          "in": "drop",
+          "at": {
+            "x": 0.22,
+            "y": 0.1872247656993568
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.16,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 0.579
         }
       ]
     },
@@ -3333,7 +3493,7 @@
           "type": "photo",
           "id": "p16",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/20-Bird_s_Eye_View_of_Shahi_Guzargah_Delhi_Gate_Lah.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/12-Kos_Minar_02.jpg.jpg",
           "mask": "torn",
           "rot": -0.31326088472269475,
           "in": "none",
@@ -3428,31 +3588,7 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.781
-        },
-        {
-          "type": "stampLabel",
-          "id": "st16",
-          "z": 60,
-          "text": "SADAK-E-AZAM",
-          "color": "red",
-          "rot": -1.2142072636634111,
-          "in": "stamp",
-          "at": {
-            "x": 0.08,
-            "y": 0.13984889833256603
-          },
-          "size": {
-            "w": 0.044
-          },
-          "at16x9": {
-            "x": 0.07,
-            "y": 0.16
-          },
-          "size16x9": {
-            "w": 0.028
-          },
-          "delay": 1.118
+          "delay": 0.95
         },
         {
           "type": "tornStrip",
@@ -3478,6 +3614,30 @@
             "h": 0.022
           },
           "delay": 1.455
+        },
+        {
+          "type": "stampLabel",
+          "id": "st16",
+          "z": 60,
+          "text": "SADAK-E-AZAM",
+          "color": "red",
+          "rot": -1.2142072636634111,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.13984889833256603
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 0.965
         }
       ]
     },
@@ -3546,7 +3706,7 @@
           "type": "photo",
           "id": "p17",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/23-Nicholson_s_obelisk_Original_GT_road_Sign_post_P.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/29-Panam_City_Sonargaon_6.jpg.jpg",
           "mask": "torn",
           "rot": -1.8839820763096213,
           "in": "none",
@@ -3641,32 +3801,14 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.781
-        },
-        {
-          "type": "typewriterNote",
-          "id": "tn17",
-          "z": 58,
-          "text": "Badshahi Sadak",
-          "in": "stamp",
-          "at": {
-            "x": 0.62,
-            "y": 0.5529166666666666
-          },
-          "fontSize": 0.028,
-          "at16x9": {
-            "x": 0.66,
-            "y": 0.5129166666666667
-          },
-          "fontSize16x9": 0.02,
-          "delay": 1.118
+          "delay": 0.95
         },
         {
           "type": "tornStrip",
           "id": "s217",
           "z": 7,
           "color": "blue",
-          "rot": 3.802510278299451,
+          "rot": 3.0675815530121326,
           "in": "slideR",
           "at": {
             "x": 0.44,
@@ -3685,6 +3827,33 @@
             "h": 0.022
           },
           "delay": 1.455
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn17",
+          "z": 60,
+          "text": "Badshahi Sadak",
+          "rot": 2.1179797016084194,
+          "in": "drop",
+          "at": {
+            "x": 0.22,
+            "y": 0.21084147138521075
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.16,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 0.875
         }
       ]
     },
@@ -3753,7 +3922,7 @@
           "type": "photo",
           "id": "p18",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/25-Grand_Trunk_Road_in_Delhi.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/04-Paavan_Chintan_Dhara_Ashram_Ghaziabad_Uttar_Prad.jpg",
           "mask": "torn",
           "rot": -0.08975034160539508,
           "in": "none",
@@ -3848,41 +4017,14 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.793
-        },
-        {
-          "type": "stickyNote",
-          "id": "sn18",
-          "z": 60,
-          "text": "1830s",
-          "rot": -6.062146972864866,
-          "in": "drop",
-          "at": {
-            "x": 0.78,
-            "y": 0.20655625371262432
-          },
-          "size": {
-            "w": 0.26,
-            "h": 0.24
-          },
-          "fontSize": 0.044,
-          "at16x9": {
-            "x": 0.84,
-            "y": 0.24
-          },
-          "size16x9": {
-            "w": 0.16,
-            "h": 0.26
-          },
-          "fontSize16x9": 0.028,
-          "delay": 1.135
+          "delay": 0.964
         },
         {
           "type": "tornStrip",
           "id": "s218",
           "z": 7,
           "color": "orange",
-          "rot": 2.3863420356065035,
+          "rot": 2.283087309449911,
           "in": "slideL",
           "at": {
             "x": 0.56,
@@ -3901,6 +4043,24 @@
             "h": 0.022
           },
           "delay": 1.477
+        },
+        {
+          "type": "typewriterNote",
+          "id": "tn18",
+          "z": 58,
+          "text": "1830s",
+          "in": "stamp",
+          "at": {
+            "x": 0.1,
+            "y": 0.5529166666666666
+          },
+          "fontSize": 0.028,
+          "at16x9": {
+            "x": 0.14,
+            "y": 0.5129166666666667
+          },
+          "fontSize16x9": 0.02,
+          "delay": 0.47
         }
       ]
     },
@@ -3967,7 +4127,7 @@
           "type": "photo",
           "id": "p19",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/26-Bullock_cart_in_road.JPG.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/05-A_view_of_Road_Traffic_Chandagaur_to_New_Delhi_I.jpg",
           "mask": "torn",
           "rot": 2.4752592586446553,
           "in": "none",
@@ -4064,25 +4224,7 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.793
-        },
-        {
-          "type": "typewriterNote",
-          "id": "tn19",
-          "z": 58,
-          "text": "a thousand pounds",
-          "in": "stamp",
-          "at": {
-            "x": 0.62,
-            "y": 0.5529166666666666
-          },
-          "fontSize": 0.028,
-          "at16x9": {
-            "x": 0.66,
-            "y": 0.5129166666666667
-          },
-          "fontSize16x9": 0.02,
-          "delay": 1.135
+          "delay": 0.964
         },
         {
           "type": "tornStrip",
@@ -4174,7 +4316,7 @@
           "type": "photo",
           "id": "p20",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/27-Mughal_Serai_Noor_Jahan_at_Nurmahal.JPG.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/26-Bullock_cart_in_road.JPG.jpg",
           "mask": "torn",
           "rot": 0.16341696144081652,
           "in": "none",
@@ -4271,32 +4413,14 @@
             "w": 0.1,
             "h": 0.05333333333333333
           },
-          "delay": 0.793
-        },
-        {
-          "type": "typewriterNote",
-          "id": "tn20",
-          "z": 58,
-          "text": "a thousand pounds",
-          "in": "stamp",
-          "at": {
-            "x": 0.1,
-            "y": 0.5529166666666666
-          },
-          "fontSize": 0.028,
-          "at16x9": {
-            "x": 0.14,
-            "y": 0.5129166666666667
-          },
-          "fontSize16x9": 0.02,
-          "delay": 1.135
+          "delay": 0.964
         },
         {
           "type": "tornStrip",
           "id": "s220",
           "z": 7,
           "color": "blue",
-          "rot": -2.4497063253074884,
+          "rot": 2.108436305075884,
           "in": "slideL",
           "at": {
             "x": 0.56,
@@ -4315,6 +4439,30 @@
             "h": 0.022
           },
           "delay": 1.477
+        },
+        {
+          "type": "stampLabel",
+          "id": "st20",
+          "z": 60,
+          "text": "A THOUSAND POUNDS",
+          "color": "red",
+          "rot": -3.397285846993327,
+          "in": "stamp",
+          "at": {
+            "x": 0.08,
+            "y": 0.17943750239908696
+          },
+          "size": {
+            "w": 0.044
+          },
+          "at16x9": {
+            "x": 0.07,
+            "y": 0.16
+          },
+          "size16x9": {
+            "w": 0.028
+          },
+          "delay": 0.46
         }
       ]
     },
@@ -4383,7 +4531,7 @@
           "type": "photo",
           "id": "p21",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/29-Panam_City_Sonargaon_6.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/14-Rohtas_Fort_Jhelum_Pakistan_-_World_Heritage_Sit.jpg",
           "mask": "torn",
           "rot": 3.0469080372713506,
           "in": "none",
@@ -4570,7 +4718,7 @@
           "type": "photo",
           "id": "p22",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/30-Kabul_street_life_in_1977_-_panoramio.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/07-Busy_Grand_Trunk_Road_in_India_section_Ambala_De.jpg",
           "mask": "torn",
           "rot": 1.4223955757915974,
           "in": "none",
@@ -4761,7 +4909,7 @@
           "type": "photo",
           "id": "p23",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/31-Jalalabad_Road_1.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/06-Road_in_Peshawar.jpg.jpg",
           "mask": "torn",
           "rot": 2.774022910743952,
           "in": "none",
@@ -4859,6 +5007,31 @@
           "delay": 0.881
         },
         {
+          "type": "tornStrip",
+          "id": "s223",
+          "z": 7,
+          "color": "orange",
+          "rot": -0.4953340496867895,
+          "in": "slideR",
+          "at": {
+            "x": 0.44,
+            "y": 0.6429166666666666
+          },
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
+          "at16x9": {
+            "x": 0.42,
+            "y": 0.6229166666666667
+          },
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
+          "delay": 1.349
+        },
+        {
           "type": "stampLabel",
           "id": "st23",
           "z": 60,
@@ -4880,7 +5053,7 @@
           "size16x9": {
             "w": 0.028
           },
-          "delay": 1.349
+          "delay": 0.669
         }
       ]
     },
@@ -4949,7 +5122,7 @@
           "type": "photo",
           "id": "p24",
           "z": 10,
-          "src": "/runs/grand-trunk-road/assets/raw/29-Panam_City_Sonargaon_6.jpg.jpg",
+          "src": "/runs/grand-trunk-road/assets/raw/20-Bird_s_Eye_View_of_Shahi_Guzargah_Delhi_Gate_Lah.jpg",
           "mask": "torn",
           "rot": 2.830864771269262,
           "in": "none",
@@ -5047,22 +5220,56 @@
           "delay": 0.881
         },
         {
-          "type": "typewriterNote",
-          "id": "tn24",
-          "z": 58,
-          "text": "NH 44",
-          "in": "stamp",
+          "type": "tornStrip",
+          "id": "s224",
+          "z": 7,
+          "color": "blue",
+          "rot": -1.6593979690223932,
+          "in": "slideL",
           "at": {
-            "x": 0.1,
-            "y": 0.5529166666666666
+            "x": 0.56,
+            "y": 0.6429166666666666
           },
-          "fontSize": 0.028,
+          "size": {
+            "w": 0.52,
+            "h": 0.02
+          },
           "at16x9": {
-            "x": 0.14,
-            "y": 0.5129166666666667
+            "x": 0.58,
+            "y": 0.6229166666666667
           },
-          "fontSize16x9": 0.02,
+          "size16x9": {
+            "w": 0.4,
+            "h": 0.022
+          },
           "delay": 1.349
+        },
+        {
+          "type": "stickyNote",
+          "id": "sn24",
+          "z": 60,
+          "text": "NH 44",
+          "rot": 4.372253481298685,
+          "in": "drop",
+          "at": {
+            "x": 0.78,
+            "y": 0.18834757054224613
+          },
+          "size": {
+            "w": 0.26,
+            "h": 0.24
+          },
+          "fontSize": 0.044,
+          "at16x9": {
+            "x": 0.84,
+            "y": 0.24
+          },
+          "size16x9": {
+            "w": 0.16,
+            "h": 0.26
+          },
+          "fontSize16x9": 0.028,
+          "delay": 0.268
         }
       ]
     }

@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { ROOT, runDir, readJson, writeJson, exists, loadTokens, mulberry32, hashStr, log,
-  artifact, checkVariant } from './util.mjs';
+  artifact, checkVariant, wordSpanInPhrase } from './util.mjs';
 
 const rngFor = (s) => mulberry32(hashStr(String(s)));
 const pick = (r, a) => a[Math.floor(r() * a.length) % a.length];
@@ -97,6 +97,175 @@ export function planShots(phrases, P) {
   return shots;
 }
 
+/** Words worth matching on: lowercased, de-duplicated, stripped of connective tissue. */
+const DULL = new Set(['the', 'and', 'for', 'from', 'with', 'into', 'that', 'this', 'was',
+  'were', 'has', 'had', 'its', 'are', 'been', 'over', 'under', 'than', 'then', 'they',
+  'their', 'them', 'all', 'one', 'two', 'its', 'but', 'not', 'any', 'out', 'who', 'how',
+  'now', 'still', 'more', 'most', 'some', 'other', 'where', 'when', 'what', 'which',
+  'file', 'jpg', 'jpeg', 'png', 'svg', 'img', 'photo', 'image', 'view', 'near']);
+
+function words(text) {
+  return (String(text || '').toLowerCase().match(/[a-z][a-z']{2,}/g) || [])
+    .filter((w) => !DULL.has(w))
+    /* "Roads in Bangladesh" is about the same thing as "road", and a plural that misses
+       its singular quietly loses a match that was there. */
+    .map((w) => (w.length > 4 && /[^s]s$/.test(w) ? w.slice(0, -1) : w));
+}
+
+/**
+ * What a shot is *about*: the names the script puts in this phrase.
+ *
+ * Proper nouns carry the weight — a phrase naming Sher Shah Suri or the Khyber Pass wants a
+ * photograph of that man or that pass, and nothing else in the sentence is a useful search
+ * key. Words the script marked `**bold**` count as names too, since that is the script
+ * saying which words matter. The rest of the phrase is kept as weak evidence.
+ */
+function shotCues(shot) {
+  const raw = String(shot.text || '');
+  const plain = raw.replace(/\*\*/g, '');
+  /* A capital mid-sentence is a name; a capital after a full stop is just a sentence
+     opening, so skip the first word of each sentence. */
+  const strong = new Set();
+  for (const sentence of plain.split(/(?<=[.!?])\s+/)) {
+    const ws = sentence.split(/\s+/).slice(1);
+    for (const w of ws) if (/^[A-Z][a-z'’-]{2,}/.test(w)) for (const t of words(w)) strong.add(t);
+  }
+  for (const k of keywords(raw)) for (const t of words(k)) strong.add(t);
+  const weak = new Set(words(plain).filter((w) => !strong.has(w)));
+  return { strong, weak };
+}
+
+/**
+ * Give every shot the photograph that best fits what its phrase is saying.
+ *
+ * This used to be a shuffled index, which is why a sentence about Sher Shah Suri could land
+ * on a bullock cart while his tomb sat unused two shots later: variety was the only thing
+ * being optimised. Relevance comes first now. Each candidate is scored against the shot's
+ * names (the asset's Commons title and the search term it was found by both count), the
+ * best pairings are taken first across the whole video, and a picture is only reused once
+ * every one of them has been seen — so no-reuse survives as a tie-break instead of
+ * overriding the point of the exercise.
+ */
+export function assignPhotos(slug, shots, usable, title = '') {
+  if (!usable.length) return shots.map(() => 0);
+  const assetWords = usable.map((a) => new Set(words(`${a.title} ${a.matchedTerm || ''}`)));
+  const cues = shots.map(shotCues);
+
+  /* A word from the topic's own title is no evidence at all: every photograph in a video
+     about the Grand Trunk Road has "road" in its caption, so counting that as a name let
+     "this road has been in use" pick a street in Chittagong over a picture of the road
+     itself. Topic words stay in as weak evidence, which is all they are. */
+  const score = (si, ai) => {
+    let n = 0;
+    for (const w of cues[si].strong) {
+      if (assetWords[ai].has(w)) n += topic.has(w) ? 1 : 3;
+    }
+    for (const w of cues[si].weak) if (assetWords[ai].has(w)) n += 1;
+    return n;
+  };
+
+  const topic = new Set(words(title));
+  const byTopic = (ai) => {
+    let n = 0;
+    for (const w of topic) if (assetWords[ai].has(w)) n += 1;
+    return n;
+  };
+
+  const out = new Array(shots.length).fill(-1);
+  const used = new Set();
+
+  /* The opening shot is the title card: the one frame everybody sees, and the frame that
+     has to say what the video is about. Left to the general matching it scores on whatever
+     weak word its sentence shares with a caption — "this road has been in use" matched a
+     street in Chittagong on the word "road" — so it is settled first, on the picture that
+     most resembles the topic. A phrase that names something specific keeps its match. */
+  if (shots.length) {
+    const cue = cues[0].strong;
+    const named = usable.some((_, ai) => [...cue]
+      .some((w) => !topic.has(w) && assetWords[ai].has(w)));
+    if (!named) {
+      const best = usable.reduce((a, _, ai) => (byTopic(ai) > byTopic(a) ? ai : a), 0);
+      if (byTopic(best) > 0) { out[0] = best; used.add(best); }
+    }
+  }
+
+  const pairs = [];
+  for (let si = 0; si < shots.length; si++) {
+    for (let ai = 0; ai < usable.length; ai++) {
+      const n = score(si, ai);
+      if (n > 0) pairs.push({ si, ai, n });
+    }
+  }
+  /* Highest score first; ties broken by position so the result never depends on sort
+     stability or on object order. */
+  pairs.sort((x, y) => y.n - x.n || x.si - y.si || x.ai - y.ai);
+
+  for (const p of pairs) {
+    if (out[p.si] !== -1 || used.has(p.ai)) continue;
+    out[p.si] = p.ai;
+    used.add(p.ai);
+  }
+
+  /* Shots whose phrase names nothing we have a picture of, and shots left over once every
+     picture is spoken for. A leftover slot still has to look like the subject, so the spares
+     go in order of how much each one resembles the topic: a photograph captioned "Grand
+     Trunk Road in Delhi" fills a general sentence about the road, while one that got in on a
+     place name alone waits at the back and may never be reached. Shuffle only breaks ties,
+     so variety no longer costs relevance. */
+  const rr = rngFor(`${slug}:photofill`);
+  const shuffled = (arr) => {
+    for (let k = arr.length - 1; k > 0; k--) {
+      const j = Math.floor(rr() * (k + 1));
+      [arr[k], arr[j]] = [arr[j], arr[k]];
+    }
+    return arr;
+  };
+  const rank = (arr) => shuffled(arr).sort((x, y) => byTopic(y) - byTopic(x));
+  const spare = rank(usable.map((_, k) => k).filter((k) => !used.has(k)));
+  let pool = spare;
+  for (let si = 0; si < out.length; si++) {
+    if (out[si] !== -1) continue;
+    if (!pool.length) pool = rank(usable.map((_, k) => k));
+    out[si] = pool.shift();
+  }
+  return out;
+}
+
+/**
+ * The phrase's label-worthy words, with the moment each is spoken, kept to this shot.
+ *
+ * `**bold**` marks the words the script itself wants pulled out; years and figures are
+ * worth a typed aside too. `wordSpanInPhrase` says where in the phrase a word falls as a
+ * fraction of its syllables, which maps onto the phrase's measured start and end — so a
+ * label can be timed without word-level ASR. Returned in spoken order, as offsets from the
+ * start of the shot, and only for words that fall inside it.
+ *
+ * A word spoken in the last fraction of a shot is pushed to 0 instead of being dropped:
+ * the label would otherwise flash for two frames and die at the cut.
+ */
+function spokenCues(shot) {
+  const ph = shot.phrase || {};
+  const plain = String(ph.plain || shot.text || '').replace(/\*\*/g, '');
+  const span = Math.max(0.25, (ph.end != null ? ph.end : shot.start + shot.dur) - ph.start);
+  const cues = [];
+  const seen = new Set();
+  const add = (text, isNumber) => {
+    const key = String(text).toLowerCase();
+    if (!text || seen.has(key)) return;
+    seen.add(key);
+    const where = wordSpanInPhrase(plain, text);
+    if (!where) return;
+    const abs = ph.start + where.start * span;
+    let at = abs - shot.start;
+    if (at < -0.08 || at > shot.dur) return;             // spoken in some other shot
+    at = Math.min(Math.max(0, at), Math.max(0, shot.dur - 0.45));
+    cues.push({ text: String(text), at: Number(at.toFixed(3)), isNumber });
+  };
+  for (const k of keywords(shot.text)) add(k, /^\d/.test(k));
+  for (const m of plain.matchAll(/\b\d[\d,]*(?:s|st|nd|rd|th)?\b/g)) add(m[0], true);
+  return cues.sort((a, b) => a.at - b.at);
+}
+
 /** Beat times inside a shot, spread across the window so nothing sits still for long. */
 function beatTimes(dur, n, window) {
   if (n <= 0) return [];
@@ -120,23 +289,7 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, flagImag
   const shots = planShots(phrases, P);
   const scenes = [];
 
-  /* A photograph is spent once it has been seen. Showing it again inside a minute reads as
-     having run out of material, so every shot takes a picture that has not been used yet
-     and only starts a second pass when there are genuinely more shots than photographs —
-     and then in a different order, so a repeat never follows its first showing closely. */
-  const order = [];
-  for (let pass = 0; order.length < shots.length; pass++) {
-    const round = usable.map((_, k) => k);
-    if (pass > 0) {
-      const rr = rngFor(`${slug}:photopass${pass}`);
-      for (let k = round.length - 1; k > 0; k--) {
-        const j = Math.floor(rr() * (k + 1));
-        [round[k], round[j]] = [round[j], round[k]];
-      }
-    }
-    order.push(...round);
-    if (!usable.length) break;
-  }
+  const order = assignPhotos(slug, shots, usable, title);
 
   /* Flags belong where the script actually names the countries, not sprinkled about. */
   const flagSet = (flagImages || []).filter((f) => f.local);
@@ -151,6 +304,7 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, flagImag
     const r = rngFor(`${slug}:shot${i}`);
     const layers = [];
     const beats = [];                       // scheduled across the shot, not at its head
+    const timed = [];                       // [t, layer] — fixed to a spoken word, never moved
     const isTitle = i === 0;
 
     /* A cut IS the change: the new composition is simply there on the first frame of the
@@ -160,7 +314,7 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, flagImag
     const opening = i === 0;
     const arrive = (anim, delay) => (opening ? { in: anim, delay } : { in: 'none', delay: 0 });
     const frame = shot.shotIndex % 2 === 1 ? 'close' : 'wide';
-    const asset = usable.length ? usable[order[i] % usable.length] : null;
+    const asset = usable.length ? usable[order[i]] : null;
     const accent = pick(r, ['red', 'orange']);
     const side = i % 2 === 0 ? -1 : 1;
 
@@ -273,34 +427,40 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, flagImag
         size: { w: 0.040 }, at16x9: { x: 0.10, y: 0.07 + lines.length * 0.14 + 0.03 }, size16x9: { w: 0.024 },
       });
     } else {
-      /* Labels come from the phrase's own keywords, so they belong to the phrase, not the
-         shot: showing the same sticky again after a cut reads as a mistake. The keyword
-         lands on the phrase's first shot; later shots of the same phrase get the aside. */
-      const kws = keywords(shot.text);
+      /* A label is a word pulled out of the narration and pinned to the frame, so it has to
+         arrive on the word. Scheduling it at a free beat of the shot instead put ASHOKA on
+         screen up to a second and a half after the narrator had moved on, which reads as a
+         mistake rather than as emphasis — and it meant the label belonged to the phrase at
+         large rather than to anything being said just then. Each keyword now goes to the
+         shot its word is spoken in, at the moment it is spoken, and a shot where nothing is
+         spoken gets no label. Fewer labels, all of them true. */
       const noteY = 0.17 + jit(r, 0.04);
-      const firstOfPhrase = shot.shotIndex === 0;
-      const kw = kws[0];
-      if (firstOfPhrase && kw && kw.length <= 22) {
-        beats.push(r() < 0.5
+      const spoken = spokenCues(shot);
+
+      const kw = spoken.find((c) => !c.isNumber && c.text.length <= 22);
+      if (kw) {
+        timed.push([kw.at, r() < 0.5
           ? {
-            type: 'stampLabel', id: `st${i}`, z: 60, text: kw.toUpperCase(), color: 'red',
+            type: 'stampLabel', id: `st${i}`, z: 60, text: kw.text.toUpperCase(), color: 'red',
             rot: jit(r, 4), in: 'stamp',
             at: { x: 0.08, y: noteY }, size: { w: 0.044 },
             at16x9: { x: 0.07, y: 0.16 }, size16x9: { w: 0.028 },
           }
           : {
-            type: 'stickyNote', id: `sn${i}`, z: 60, text: kw, rot: jit(r, 8), in: 'drop',
+            type: 'stickyNote', id: `sn${i}`, z: 60, text: kw.text, rot: jit(r, 8), in: 'drop',
             at: { x: side < 0 ? 0.78 : 0.22, y: noteY + 0.03 }, size: { w: 0.26, h: 0.24 }, fontSize: 0.044,
             at16x9: { x: side < 0 ? 0.84 : 0.16, y: 0.24 }, size16x9: { w: 0.16, h: 0.26 }, fontSize16x9: 0.028,
-          });
+          }]);
       }
-      // a date or a second keyword, typed small
-      const aside = (shot.text.match(/\b(1[0-9]{3}|20[0-9]{2})\b/) || [])[1] || kws[1];
-      if ((!firstOfPhrase || shot.shotsInPhrase === 1) && aside && String(aside).length <= 28) beats.push({
-        type: 'typewriterNote', id: `tn${i}`, z: 58, text: String(aside), in: 'stamp',
+      /* A date or figure, typed small — again only while it is being said, and never at the
+         same instant as the keyword stamp, which would land two labels in one frame. */
+      const aside = spoken.find((c) => c !== kw && String(c.text).length <= 28
+        && (!kw || Math.abs(c.at - kw.at) > 0.25));
+      if (aside) timed.push([aside.at, {
+        type: 'typewriterNote', id: `tn${i}`, z: 58, text: String(aside.text), in: 'stamp',
         at: { x: side < 0 ? 0.10 : 0.62, y: band.top - 0.145 }, fontSize: 0.028,
         at16x9: { x: side < 0 ? 0.14 : 0.66, y: band.top - 0.185 }, fontSize16x9: 0.020,
-      });
+      }]);
     }
 
     /* A fallback beat every shot can offer: the spec's torn strips in blue and orange,
@@ -324,6 +484,9 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, flagImag
       l.delay = at;
       layers.push(l);
     });
+    /* Word-timed labels are not beats competing for a slot: their time is the point of
+       them, so they go in as they are and on top of whatever the beat budget allowed. */
+    for (const [at, l] of timed) { l.delay = at; layers.push(l); }
 
     scenes.push({
       index: i, start: Number(shot.start.toFixed(3)), dur: Number(shot.dur.toFixed(3)),

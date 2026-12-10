@@ -6,7 +6,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr,
   artifact, checkVariant } from '../src/util.mjs';
-import { lint, captionBand, pacing, planShots, composeScenes, stripHeight } from '../src/scenes.mjs';
+import { lint, captionBand, pacing, planShots, composeScenes, stripHeight, assignPhotos } from '../src/scenes.mjs';
 import { classifyLicense, countriesIn, placesByCountry } from '../src/assets.mjs';
 import { proportionalTiming, alignFromSilence } from '../src/voice.mjs';
 import { parseScript } from '../src/script.mjs';
@@ -486,6 +486,90 @@ await t('flags go on the phrase that names the countries, and nowhere else', () 
   }
   return `${withFlags.length} shot(s), all inside the naming phrase`;
 });
+
+
+console.log('Pictures match what is said');
+await t('a phrase that names a person shows that person, not an unrelated picture', () => {
+  const phrases = [
+    { text: 'The road is **old**.', plain: 'The road is old.', start: 0, end: 2.4 },
+    { text: '**Sher Shah Suri** widened it.', plain: 'Sher Shah Suri widened it.', start: 2.4, end: 4.8 },
+    { text: '**Ashoka** planted trees.', plain: 'Ashoka planted trees.', start: 4.8, end: 7.2 },
+  ];
+  const assetList = [
+    { local: '/runs/x/assets/raw/a.jpg', title: 'Bullock cart in road', matchedTerm: 'bullock cart' },
+    { local: '/runs/x/assets/raw/b.jpg', title: 'Ashoka pillar at Vaishali', matchedTerm: 'Ashoka pillar' },
+    { local: '/runs/x/assets/raw/c.jpg', title: 'Sher Shah Suri by Breshna', matchedTerm: 'Sher Shah Suri' },
+  ];
+  const order = assignPhotos('match', planShots(phrases, tokens.pacing || {}), assetList, 'Grand Trunk Road');
+  const shots = planShots(phrases, tokens.pacing || {});
+  const got = {};
+  shots.forEach((s, i) => { if (!(s.phraseIndex in got)) got[s.phraseIndex] = assetList[order[i]].title; });
+  assert(/Sher Shah Suri/.test(got[1]), `phrase naming Sher Shah Suri got "${got[1]}"`);
+  assert(/Ashoka/.test(got[2]), `phrase naming Ashoka got "${got[2]}"`);
+  return `${got[1]} / ${got[2]}`;
+});
+await t('a word from the topic title is not mistaken for a name', () => {
+  // "road" is in the title, so it must not make a Chittagong street beat a photo of the road
+  const phrases = [{ text: 'This **road** has been in use.', plain: 'This road has been in use.', start: 0, end: 2.4 }];
+  const assetList = [
+    { local: '/runs/x/a.jpg', title: 'M A Aziz Road Chittagong', matchedTerm: 'Chittagong road' },
+    { local: '/runs/x/b.jpg', title: 'Busy Grand Trunk Road in India', matchedTerm: 'Grand Trunk Road' },
+  ];
+  const order = assignPhotos('topic', planShots(phrases, tokens.pacing || {}), assetList, 'Grand Trunk Road');
+  const title = assetList[order[0]].title;
+  assert(/Grand Trunk/.test(title), `title card got "${title}"`);
+  return title;
+});
+
+console.log('Labels on the word');
+await t('a label arrives when its word is spoken, not at a free beat of the shot', () => {
+  // "caravanserais" is the last word of a 6s phrase, so it belongs near the end, not at 34%
+  const phrases = [{
+    text: 'Sher Shah Suri widened it and added **caravanserais**.',
+    plain: 'Sher Shah Suri widened it and added caravanserais.',
+    start: 0, end: 6,
+  }];
+  const built = composeScenes({
+    slug: 'ontime', title: 'T', subtitle: '', phrases,
+    assets: [{ local: '/runs/x/p0.jpg', title: 'p0' }],
+    credits: { lines: [] }, tokens, aspect: '9x16', subs: 'en',
+  });
+  let found = null;
+  built.scenes.forEach((sc) => {
+    for (const l of sc.layers || []) {
+      if ((l.type === 'stampLabel' || l.type === 'stickyNote') && /caravanserai/i.test(l.text || '')) {
+        found = sc.start + l.delay;
+      }
+    }
+  });
+  assert(found != null, 'the keyword got no label at all');
+  assert(found > 4.0, `label at ${found.toFixed(2)}s but the word is spoken after 4s`);
+  return `spoken ~4.6s, label at ${found.toFixed(2)}s`;
+});
+await t('a shot where no keyword is spoken gets no keyword label', () => {
+  // shot 0 is the title card and carries no keyword labels, so the phrase under test follows one
+  const phrases = [
+    { text: 'The road is old.', plain: 'The road is old.', start: 0, end: 2 },
+    {
+      text: '**Ashoka** had trees planted along it and wells dug beside it and shade given to all.',
+      plain: 'Ashoka had trees planted along it and wells dug beside it and shade given to all.',
+      start: 2, end: 9.2,
+    },
+  ];
+  const built = composeScenes({
+    slug: 'quiet', title: 'T', subtitle: '', phrases,
+    assets: [{ local: '/runs/x/p0.jpg', title: 'p0' }],
+    credits: { lines: [] }, tokens, aspect: '9x16', subs: 'en',
+  });
+  const withLabel = built.scenes.filter((sc) => (sc.layers || [])
+    .some((l) => (l.type === 'stampLabel' || l.type === 'stickyNote') && /ashoka/i.test(l.text || '')));
+  assert(withLabel.length === 1,
+    `ASHOKA is said once but labelled in ${withLabel.length} shots`);
+  assert(withLabel[0].phraseIndex === 1 && withLabel[0].shotIndex === 0,
+    `labelled in shot ${withLabel[0].shotIndex} of its phrase, but the word opens the phrase`);
+  return 'labelled once, in the shot that says it';
+});
+
 
 console.log(`\n\x1b[1m${pass} passed, ${fail} failed\x1b[0m\n`);
 process.exit(fail ? 1 : 0);

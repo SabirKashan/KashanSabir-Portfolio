@@ -162,3 +162,56 @@ export function hashStr(s) {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
+
+/**
+ * Syllable-ish weighting — better than character count for spreading time across words.
+ *
+ * Digits are counted apart from letters. Stripping them, as a letters-only rule does,
+ * scores "3,655" as one syllable when a narrator says eight ("three thousand six hundred
+ * and fifty-five"), and a phrase full of numbers then gets a fraction of the time it
+ * really takes. 1.6 syllables a digit is about right across years, counts and ordinals.
+ */
+export function weight(word) {
+  const digits = (String(word).match(/\d/g) || []).length;
+  const w = String(word).toLowerCase().replace(/[^a-z]/g, '');
+  let n = 0;
+  if (w) {
+    const groups = w.match(/[aeiouy]+/g);
+    n = groups ? groups.length : 1;
+    if (/e$/.test(w) && n > 1) n--;
+  }
+  return Math.max(1, n + digits * 1.6);
+}
+
+/**
+ * Where in a phrase a given word is spoken, as a fraction of the phrase.
+ *
+ * Captions follow the audio, but a label naming a person or a date has no timing of its
+ * own — and dropping it at some even beat of the shot puts the word ASHOKA on screen a
+ * second and a half after the narrator said it, which reads as a mistake rather than as
+ * emphasis. Speech time runs roughly with syllables, so the syllables before the word
+ * divided by the syllables in the phrase says when it is reached.
+ *
+ * Returns { start, end } as fractions in [0, 1], or null when the word is not in the text.
+ */
+export function wordSpanInPhrase(phrase, word) {
+  const words = String(phrase || '').split(/\s+/).filter(Boolean);
+  if (!words.length || !word) return null;
+  const bare = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const target = String(word).split(/\s+/).filter(Boolean).map(bare).filter(Boolean);
+  if (!target.length) return null;
+
+  const w = words.map(weight);
+  const total = w.reduce((a, b) => a + b, 0) || 1;
+  for (let i = 0; i + target.length <= words.length; i++) {
+    let hit = true;
+    for (let k = 0; k < target.length; k++) {
+      if (bare(words[i + k]) !== target[k]) { hit = false; break; }
+    }
+    if (!hit) continue;
+    const before = w.slice(0, i).reduce((a, b) => a + b, 0);
+    const during = w.slice(i, i + target.length).reduce((a, b) => a + b, 0);
+    return { start: before / total, end: (before + during) / total };
+  }
+  return null;
+}

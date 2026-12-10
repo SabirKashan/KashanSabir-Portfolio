@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { runDir, ensureDir, writeJson, exists, log, COLLAGE_DIR, UA, artifact, checkVariant } from './util.mjs';
+import { runDir, ensureDir, writeJson, exists, log, COLLAGE_DIR, UA, artifact, checkVariant,
+  weight } from './util.mjs';
 import { parseScript } from './script.mjs';
 import { pythonBin, modelPaths } from './doctor.mjs';
 
@@ -54,25 +55,6 @@ async function ffprobeDuration(file) {
   return Number(stdout.trim());
 }
 
-/**
- * Syllable-ish weighting — better than character count for spreading time across words.
- *
- * Digits are counted apart from letters. Stripping them, as a letters-only rule does,
- * scores "3,655" as one syllable when a narrator says eight ("three thousand six hundred
- * and fifty-five"), and a phrase full of numbers then gets a fraction of the time it
- * really takes. 1.6 syllables a digit is about right across years, counts and ordinals.
- */
-function weight(word) {
-  const digits = (String(word).match(/\d/g) || []).length;
-  const w = String(word).toLowerCase().replace(/[^a-z]/g, '');
-  let n = 0;
-  if (w) {
-    const groups = w.match(/[aeiouy]+/g);
-    n = groups ? groups.length : 1;
-    if (/e$/.test(w) && n > 1) n--;
-  }
-  return Math.max(1, n + digits * 1.6);
-}
 
 /** Fallback timing: distribute a known duration across phrases by spoken weight. */
 export function proportionalTiming(phrases, total, gap = 0.18) {
