@@ -131,6 +131,28 @@ function shotCues(shot) {
     for (const w of ws) if (/^[A-Z][a-z'’-]{2,}/.test(w)) for (const t of words(w)) strong.add(t);
   }
   for (const k of keywords(raw)) for (const t of words(k)) strong.add(t);
+
+  /* A phrase can name two things in two countries — "the N-5 in Pakistan, NH 44 in India" —
+     and matching the picture to the phrase as a whole then puts a Lahore street under a
+     label reading NH 44. Labels are already timed to the word, so the picture can be too:
+     when some of the phrase's names are spoken during *this* shot, only those count as
+     names here, and the rest drop to weak evidence for whichever shot does say them. */
+  const ph = shot.phrase || {};
+  if (ph.start != null && shot.shotsInPhrase > 1) {
+    const span = Math.max(0.25, (ph.end != null ? ph.end : shot.start + shot.dur) - ph.start);
+    const here = new Set();
+    for (const w of strong) {
+      const at = wordSpanInPhrase(plain, w);
+      if (!at) continue;
+      const t = ph.start + at.start * span;
+      if (t >= shot.start - 0.15 && t < shot.start + shot.dur) here.add(w);
+    }
+    if (here.size) {
+      const weak = new Set(words(plain).filter((w) => !here.has(w)));
+      return { strong: here, weak };
+    }
+  }
+
   const weak = new Set(words(plain).filter((w) => !strong.has(w)));
   return { strong, weak };
 }
