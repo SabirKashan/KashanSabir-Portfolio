@@ -580,15 +580,25 @@ await t('a noun that means something else in English is not used for country sea
   return 'pass/gate rejected, road kept';
 });
 await t('a single-site topic does not spread its search across countries', () => {
-  const khyber = 'Almost every empire that wanted India came through it. '
-    + 'It still climbs to Landi Kotal, five kilometres short of Afghanistan.';
-  const route = 'Through four countries: Afghanistan, Pakistan, India, Bangladesh. '
-    + 'It runs from Kabul to the Bay of Bengal.';
-  assert(countriesIn(khyber).length < 3,
-    `Khyber names ${countriesIn(khyber).length} countries; country coverage would switch on`);
-  assert(countriesIn(route).length >= 3,
-    `a genuine route names ${countriesIn(route).length}; coverage must stay on`);
-  return `single site ${countriesIn(khyber).length}, route ${countriesIn(route).length}`;
+  /* Counting countries across the whole script is too crude: the Khyber script says
+     "Greek influence" and "the British", which is four countries by that measure and
+     none of them the subject. A video that really spans countries says so in one breath. */
+  const khyber = [
+    'Almost every empire that wanted India came through it.',
+    'Buddhism went out this way. Greek influence came in.',
+    'The British never subdued the tribes. They paid them.',
+    'It still climbs to Landi Kotal, five kilometres short of Afghanistan.',
+  ];
+  const route = [
+    'Through four countries: Afghanistan, Pakistan, India, Bangladesh.',
+    'It runs 3,655 kilometres, from Kabul to the Bay of Bengal.',
+  ];
+  const multi = (phrases) => phrases.some((p) => countriesIn(p).length >= 2);
+  assert(countriesIn(khyber.join(' ')).length >= 3,
+    'the Khyber script should name several countries in passing, or this test proves nothing');
+  assert(!multi(khyber), 'a single site must not switch country coverage on');
+  assert(multi(route), 'a genuine route must keep country coverage on');
+  return `single site off (4 named in passing), route on`;
 });
 
 console.log(`\n\x1b[1m${pass} passed, ${fail} failed\x1b[0m\n`);

@@ -264,7 +264,11 @@ export async function assets(slug, flags = {}) {
      becomes a search in its own right, so a four-country road is not illustrated with
      four pictures of one country. */
   let scriptText = '';
-  try { scriptText = parseScript(slug).phrases.map((p) => p.plain).join(' '); } catch { /* none */ }
+  let scriptPhrases = [];
+  try {
+    scriptPhrases = parseScript(slug).phrases.map((p) => p.plain);
+    scriptText = scriptPhrases.join(' ');
+  } catch { /* none */ }
   const countries = (flags.countries
     ? String(flags.countries).split(';').map((c) => c.trim()).filter(Boolean)
     : countriesIn(`${research.extract || ''} ${research.description || ''} ${scriptText}`)
@@ -285,10 +289,15 @@ export async function assets(slug, flags = {}) {
      fills the video with whatever those country names happen to match. So spread the net
      across countries only when the script is genuinely about several of them.
      `countries: on|off` in the script's frontmatter overrides the guess. */
+  /* Counting the countries named anywhere in the script is too crude a test: the Khyber
+     script says "Greek influence" and "the British", which is four countries by that
+     measure and none of them what the video is about. A video that really spans countries
+     says so in one breath — "through four countries: Afghanistan, Pakistan, India,
+     Bangladesh" — so ask whether any single phrase names more than one. */
   const askedCountries = String(flags.countries || '').toLowerCase();
   const multiCountry = askedCountries === 'on' ? true
     : askedCountries === 'off' ? false
-    : scriptCountries.length >= 3;
+    : scriptPhrases.some((ph) => countriesIn(ph).length >= 2);
   if (!multiCountry) {
     log.info(countries.length
       ? 'single-site topic: searching the script\'s own terms, not country by country'
