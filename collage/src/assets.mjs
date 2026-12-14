@@ -147,11 +147,22 @@ export function placesByCountry(text, countries) {
   return out;
 }
 
+/*
+ * Nouns that name a thing in the world but also mean something else entirely in English.
+ * "Khyber Pass" + "United Kingdom" became "United Kingdom pass", which found a licence
+ * plate, a 1970 airline boarding pass and a wildfire. A noun this ambiguous cannot carry a
+ * country search: better to search the country alone than to search for a pun.
+ */
+const AMBIGUOUS_NOUN = new Set(['pass', 'gate', 'line', 'point', 'house', 'spring', 'well',
+  'court', 'bank', 'mount', 'park', 'square', 'cross', 'bridge', 'range', 'mall', 'march',
+  'fair', 'rock', 'block', 'wall', 'yard', 'post', 'camp', 'base', 'works', 'mill']);
+
 /** The thing the topic *is* — "road" from "Grand Trunk Road" — for country searches. */
-function topicNoun(title) {
+export function topicNoun(title) {
   const words = String(title).trim().split(/\s+/).filter(Boolean);
   const last = words[words.length - 1] || '';
-  return last.replace(/[^A-Za-z]/g, '').toLowerCase();
+  const noun = last.replace(/[^A-Za-z]/g, '').toLowerCase();
+  return AMBIGUOUS_NOUN.has(noun) ? '' : noun;
 }
 
 /**
@@ -266,8 +277,27 @@ export async function assets(slug, flags = {}) {
   const flagCountries = scriptCountries.length >= 2 ? scriptCountries : countries;
   const noun = topicNoun(research.source.title);
   const titleWords = new Set(String(research.source.title).toLowerCase().split(/\s+/));
-  const places = placesByCountry(`${research.extract || ''} ${scriptText}`, countries);
-  const countryTerms = countries.flatMap((c) => {
+  /* Country coverage exists for a route that crosses borders: the Grand Trunk Road runs
+     through four countries and was being illustrated almost entirely from India. A single
+     site is a different problem. The Khyber Pass sits on one border, and generating a term
+     per country it is merely *mentioned* near — India, Greece, the United Kingdom — does
+     not widen the coverage, it swamps the script's own terms in the per-term quota and
+     fills the video with whatever those country names happen to match. So spread the net
+     across countries only when the script is genuinely about several of them.
+     `countries: on|off` in the script's frontmatter overrides the guess. */
+  const askedCountries = String(flags.countries || '').toLowerCase();
+  const multiCountry = askedCountries === 'on' ? true
+    : askedCountries === 'off' ? false
+    : scriptCountries.length >= 3;
+  if (!multiCountry) {
+    log.info(countries.length
+      ? 'single-site topic: searching the script\'s own terms, not country by country'
+      : 'no countries named: searching the script\'s own terms');
+  }
+  const places = multiCountry
+    ? placesByCountry(`${research.extract || ''} ${scriptText}`, countries)
+    : new Map();
+  const countryTerms = !multiCountry ? [] : countries.flatMap((c) => {
     const named = (places.get(c) || [])
       .filter((n) => !titleWords.has(n.toLowerCase()))
       .slice(0, 3)
@@ -443,7 +473,9 @@ export async function assets(slug, flags = {}) {
   }
   if (!downloaded.length) throw new Error('every candidate image failed to download');
 
-  const flagSet = flags.flags === 'off' || flagCountries.length < 2
+  /* Flags belong to a video about several countries. A single site that merely borders one
+     does not want a row of them. */
+  const flagSet = flags.flags === 'off' || !multiCountry || flagCountries.length < 2
     ? []
     : await fetchFlags(flagCountries, rawDir);
 

@@ -7,7 +7,7 @@ import { promisify } from 'node:util';
 import { ROOT, RENDERS, runDir, readJson, exists, loadTokens, mulberry32, hashStr,
   artifact, checkVariant } from '../src/util.mjs';
 import { lint, captionBand, pacing, planShots, composeScenes, stripHeight, assignPhotos } from '../src/scenes.mjs';
-import { classifyLicense, countriesIn, placesByCountry } from '../src/assets.mjs';
+import { classifyLicense, countriesIn, placesByCountry, topicNoun } from '../src/assets.mjs';
 import { proportionalTiming, alignFromSilence } from '../src/voice.mjs';
 import { parseScript } from '../src/script.mjs';
 import { serve, openStage } from '../src/render.mjs';
@@ -570,6 +570,26 @@ await t('a shot where no keyword is spoken gets no keyword label', () => {
   return 'labelled once, in the shot that says it';
 });
 
+
+console.log('Country coverage is for routes, not single sites');
+await t('a noun that means something else in English is not used for country searches', () => {
+  // "Khyber Pass" + "United Kingdom" became "United Kingdom pass": a licence plate and a wildfire
+  assert(topicNoun('Khyber Pass') === '', `"pass" should be rejected, got "${topicNoun('Khyber Pass')}"`);
+  assert(topicNoun('Wagah Border Gate') === '', 'gate should be rejected');
+  assert(topicNoun('Grand Trunk Road') === 'road', 'road is unambiguous and must survive');
+  return 'pass/gate rejected, road kept';
+});
+await t('a single-site topic does not spread its search across countries', () => {
+  const khyber = 'Almost every empire that wanted India came through it. '
+    + 'It still climbs to Landi Kotal, five kilometres short of Afghanistan.';
+  const route = 'Through four countries: Afghanistan, Pakistan, India, Bangladesh. '
+    + 'It runs from Kabul to the Bay of Bengal.';
+  assert(countriesIn(khyber).length < 3,
+    `Khyber names ${countriesIn(khyber).length} countries; country coverage would switch on`);
+  assert(countriesIn(route).length >= 3,
+    `a genuine route names ${countriesIn(route).length}; coverage must stay on`);
+  return `single site ${countriesIn(khyber).length}, route ${countriesIn(route).length}`;
+});
 
 console.log(`\n\x1b[1m${pass} passed, ${fail} failed\x1b[0m\n`);
 process.exit(fail ? 1 : 0);
