@@ -1,0 +1,505 @@
+{
+  "slug": "khyber-pass",
+  "fetchedAt": "2026-12-14T19:17:32.369Z",
+  "allowlist": [
+    "CC0-1.0",
+    "Public domain",
+    "CC BY-SA",
+    "CC BY"
+  ],
+  "countries": [
+    "Afghanistan",
+    "Pakistan",
+    "India",
+    "Greece",
+    "United Kingdom"
+  ],
+  "chosen": [
+    {
+      "title": "Buddhism 13 Naga.jpg",
+      "pageid": 75472512,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Buddhism_13_Naga.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Buddhism_13_Naga.jpg/1280px-Buddhism_13_Naga.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Buddhism_13_Naga.jpg",
+      "width": 1280,
+      "height": 853,
+      "mime": "image/jpeg",
+      "author": "Dmitry Makeev",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Buddhism",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/01-Buddhism_13_Naga.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "The Prince of Wales on the roof of the Officers' Mess Landi Kotal Khyber Pass in 1905-06.jpg",
+      "pageid": 37685410,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:The_Prince_of_Wales_on_the_roof_of_the_Officers%27_Mess_Landi_Kotal_Khyber_Pass_in_1905-06.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/The_Prince_of_Wales_on_the_roof_of_the_Officers%27_Mess_Landi_Kotal_Khyber_Pass_in_1905-06.jpg/1280px-The_Prince_of_Wales_on_the_roof_of_the_Officers%27_Mess_Landi_Kotal_Khyber_Pass_in_1905-06.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/The_Prince_of_Wales_on_the_roof_of_the_Officers%27_Mess_Landi_Kotal_Khyber_Pass_in_1905-06.jpg",
+      "width": 1280,
+      "height": 655,
+      "mime": "image/jpeg",
+      "author": "Unknown author Unknown author",
+      "credit": "http://www.oldindianphotos.in/2010_10_15_archive.html",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Landi Kotal",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/04-The_Prince_of_Wales_on_the_roof_of_the_Officers_.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Gezicht op het Fort van Ali Masjid in de Khyberpas Ali Masjíd fort from the Khyber Pass (titel op object), RP-F-2001-7-437-44.jpg",
+      "pageid": 85054634,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_het_Fort_van_Ali_Masjid_in_de_Khyberpas_Ali_Masj%C3%ADd_fort_from_the_Khyber_Pass_(titel_op_object),_RP-F-2001-7-437-44.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Gezicht_op_het_Fort_van_Ali_Masjid_in_de_Khyberpas_Ali_Masj%C3%ADd_fort_from_the_Khyber_Pass_%28titel_op_object%29%2C_RP-F-2001-7-437-44.jpg/1280px-Gezicht_op_het_Fort_van_Ali_Masjid_in_de_Khyberpas_Ali_Masj%C3%ADd_fort_from_the_Khyber_Pass_%28titel_op_object%29%2C_RP-F-2001-7-437-44.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Gezicht_op_het_Fort_van_Ali_Masjid_in_de_Khyberpas_Ali_Masj%C3%ADd_fort_from_the_Khyber_Pass_%28titel_op_object%29%2C_RP-F-2001-7-437-44.jpg",
+      "width": 1280,
+      "height": 947,
+      "mime": "image/jpeg",
+      "author": "Rijksmuseum",
+      "credit": "http://hdl.handle.net/10934/RM0001.COLLECT.631618",
+      "license": "CC0-1.0",
+      "licenseName": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attributionRequired": false,
+      "matchedTerm": "Ali Masjid Khyber",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/05-Gezicht_op_het_Fort_van_Ali_Masjid_in_de_Khyberp.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Idealized portrait of Babur (1483-1530) reading a book, painted circa 1605-1615 in India (British Museum 1921,1011,0.3).jpg",
+      "pageid": 22581644,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Idealized_portrait_of_Babur_(1483-1530)_reading_a_book,_painted_circa_1605-1615_in_India_(British_Museum_1921,1011,0.3).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Idealized_portrait_of_Babur_%281483-1530%29_reading_a_book%2C_painted_circa_1605-1615_in_India_%28British_Museum_1921%2C1011%2C0.3%29.jpg/1280px-Idealized_portrait_of_Babur_%281483-1530%29_reading_a_book%2C_painted_circa_1605-1615_in_India_%28British_Museum_1921%2C1011%2C0.3%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Idealized_portrait_of_Babur_%281483-1530%29_reading_a_book%2C_painted_circa_1605-1615_in_India_%28British_Museum_1921%2C1011%2C0.3%29.jpg",
+      "width": 1280,
+      "height": 1856,
+      "mime": "image/jpeg",
+      "author": "Probably Aqa Riza, a Khurasani Persian migrant painter to India ( The Indian heritage: court life & arts under Mughal rule, Victoria & Albert Museum, 1982, Item 38 )",
+      "credit": "British Museum",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Babur portrait",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/08-Idealized_portrait_of_Babur_1483-1530_reading_a_.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Persian drawing of a Turkoman prisonner (16th century), interpreted by Sir Gore Ouseley as a portrait of \"Amir Timur Gurkan\" (Timur), complete with Persian inscription.jpg",
+      "pageid": 157252577,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Persian_drawing_of_a_Turkoman_prisonner_(16th_century),_interpreted_by_Sir_Gore_Ouseley_as_a_portrait_of_%22Amir_Timur_Gurkan%22_(Timur),_complete_with_Persian_inscription.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Persian_drawing_of_a_Turkoman_prisonner_%2816th_century%29%2C_interpreted_by_Sir_Gore_Ouseley_as_a_portrait_of_%22Amir_Timur_Gurkan%22_%28Timur%29%2C_complete_with_Persian_inscription.jpg/1280px-thumbnail.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Persian_drawing_of_a_Turkoman_prisonner_%2816th_century%29%2C_interpreted_by_Sir_Gore_Ouseley_as_a_portrait_of_%22Amir_Timur_Gurkan%22_%28Timur%29%2C_complete_with_Persian_inscription.jpg",
+      "width": 1280,
+      "height": 836,
+      "mime": "image/jpeg",
+      "author": "17th century artist",
+      "credit": "Bodleian Library MS. Ouseley Add. 173",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Amir Timur portrait painting",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/09-Persian_drawing_of_a_Turkoman_prisonner_16th_cen.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Painting, portrait of Nader Shah seated on a carpet, oil on canvas, probably Tehran, 1780s or 1790s.jpg",
+      "pageid": 2220562,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Painting,_portrait_of_Nader_Shah_seated_on_a_carpet,_oil_on_canvas,_probably_Tehran,_1780s_or_1790s.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Painting%2C_portrait_of_Nader_Shah_seated_on_a_carpet%2C_oil_on_canvas%2C_probably_Tehran%2C_1780s_or_1790s.jpg/1280px-Painting%2C_portrait_of_Nader_Shah_seated_on_a_carpet%2C_oil_on_canvas%2C_probably_Tehran%2C_1780s_or_1790s.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Painting%2C_portrait_of_Nader_Shah_seated_on_a_carpet%2C_oil_on_canvas%2C_probably_Tehran%2C_1780s_or_1790s.jpg",
+      "width": 1280,
+      "height": 2057,
+      "mime": "image/jpeg",
+      "author": "Unknown author Unknown author",
+      "credit": "Victoria & Albert Museum, London (link: [1] )",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Nader Shah portrait",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/10-Painting_portrait_of_Nader_Shah_seated_on_a_carp.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Buddhism 15.jpg",
+      "pageid": 75472514,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Buddhism_15.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Buddhism_15.jpg/1280px-Buddhism_15.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Buddhism_15.jpg",
+      "width": 1280,
+      "height": 853,
+      "mime": "image/jpeg",
+      "author": "Dmitry Makeev",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Buddhism",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/12-Buddhism_15.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Group of Afridi fighters in 1878.jpg",
+      "pageid": 4166024,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Group_of_Afridi_fighters_in_1878.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Group_of_Afridi_fighters_in_1878.jpg/1280px-Group_of_Afridi_fighters_in_1878.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Group_of_Afridi_fighters_in_1878.jpg",
+      "width": 1280,
+      "height": 819,
+      "mime": "image/jpeg",
+      "author": "John Burke (1843-1900)",
+      "credit": "The British Library - Online Gallery",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Afridi",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/13-Group_of_Afridi_fighters_in_1878.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Gezicht op de Khyberpas, gezien vanaf het Fort van Ali Masjid Looking down the Khyber Pass from Ali Masjíd (titel op object), RP-F-2001-7-437-46.jpg",
+      "pageid": 85054691,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Khyberpas,_gezien_vanaf_het_Fort_van_Ali_Masjid_Looking_down_the_Khyber_Pass_from_Ali_Masj%C3%ADd_(titel_op_object),_RP-F-2001-7-437-46.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Gezicht_op_de_Khyberpas%2C_gezien_vanaf_het_Fort_van_Ali_Masjid_Looking_down_the_Khyber_Pass_from_Ali_Masj%C3%ADd_%28titel_op_object%29%2C_RP-F-2001-7-437-46.jpg/1280px-Gezicht_op_de_Khyberpas%2C_gezien_vanaf_het_Fort_van_Ali_Masjid_Looking_down_the_Khyber_Pass_from_Ali_Masj%C3%ADd_%28titel_op_object%29%2C_RP-F-2001-7-437-46.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Gezicht_op_de_Khyberpas%2C_gezien_vanaf_het_Fort_van_Ali_Masjid_Looking_down_the_Khyber_Pass_from_Ali_Masj%C3%ADd_%28titel_op_object%29%2C_RP-F-2001-7-437-46.jpg",
+      "width": 1280,
+      "height": 1694,
+      "mime": "image/jpeg",
+      "author": "Rijksmuseum",
+      "credit": "http://hdl.handle.net/10934/RM0001.COLLECT.631623",
+      "license": "CC0-1.0",
+      "licenseName": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attributionRequired": false,
+      "matchedTerm": "Ali Masjid Khyber",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/15-Gezicht_op_de_Khyberpas_gezien_vanaf_het_Fort_va.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Torkham border crossing in September 2011.jpg",
+      "pageid": 17159005,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Torkham_border_crossing_in_September_2011.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Torkham_border_crossing_in_September_2011.jpg/1280px-Torkham_border_crossing_in_September_2011.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Torkham_border_crossing_in_September_2011.jpg",
+      "width": 1280,
+      "height": 914,
+      "mime": "image/jpeg",
+      "author": "Master Sgt. Michael O'Connor (US armed forces)",
+      "credit": "This image was released by the United States Air Force with the ID 110905-F-QG390-034 (next) . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing . العربية ∙ বাংলা ∙ Bahasa Indonesia ∙ Bahaso Jambi ∙ Deutsch ∙ Deutsch (Sie-Form) ∙ English ∙ español ∙ euskara ∙ فارسی ∙ français ∙ italiano ∙ 日本語 ∙ 한국어 ∙ македонски ∙ മലയാളം ∙ Plattdüütsch ∙ Nederlands ∙ polski ∙ پښتو ∙ português ∙ русский ∙ slovenščina ∙ svenska ∙ Türkçe ∙ українська ∙ 简体中文 ∙ 繁體中文 ∙ +/−",
+      "license": "CC BY",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Torkham border",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/16-Torkham_border_crossing_in_September_2011.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Sculpture -gandhara School of art.jpg",
+      "pageid": 122502300,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Sculpture_-gandhara_School_of_art.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Sculpture_-gandhara_School_of_art.jpg/1280px-Sculpture_-gandhara_School_of_art.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Sculpture_-gandhara_School_of_art.jpg",
+      "width": 1280,
+      "height": 2020,
+      "mime": "image/jpeg",
+      "author": "The Nomadic Stalker",
+      "credit": "Own work",
+      "license": "CC BY",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Gandhara sculpture",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/17-Sculpture_-gandhara_School_of_art.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Buddhism 16.jpg",
+      "pageid": 75472516,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Buddhism_16.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Buddhism_16.jpg/1280px-Buddhism_16.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Buddhism_16.jpg",
+      "width": 1280,
+      "height": 1920,
+      "mime": "image/jpeg",
+      "author": "Dmitry Makeev",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Buddhism",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/22-Buddhism_16.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Khatir Afridi grave.jpg",
+      "pageid": 128948034,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Khatir_Afridi_grave.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Khatir_Afridi_grave.jpg/1280px-Khatir_Afridi_grave.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Khatir_Afridi_grave.jpg",
+      "width": 1280,
+      "height": 1707,
+      "mime": "image/jpeg",
+      "author": "Hafeez Alam Afridi",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Afridi",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/23-Khatir_Afridi_grave.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Torkham border crossing in September 2011-cropped.jpg",
+      "pageid": 17159055,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Torkham_border_crossing_in_September_2011-cropped.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Torkham_border_crossing_in_September_2011-cropped.jpg/1280px-Torkham_border_crossing_in_September_2011-cropped.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Torkham_border_crossing_in_September_2011-cropped.jpg",
+      "width": 1280,
+      "height": 582,
+      "mime": "image/jpeg",
+      "author": "Master Sgt. Michael O'Connor (US armed forces), cropped by Officer",
+      "credit": "This image was released by the United States Air Force with the ID 110905-F-QG390-034 (next) . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing . العربية ∙ বাংলা ∙ Bahasa Indonesia ∙ Bahaso Jambi ∙ Deutsch ∙ Deutsch (Sie-Form) ∙ English ∙ español ∙ euskara ∙ فارسی ∙ français ∙ italiano ∙ 日本語 ∙ 한국어 ∙ македонски ∙ മലയാളം ∙ Plattdüütsch ∙ Nederlands ∙ polski ∙ پښتو ∙ português ∙ русский ∙ slovenščina ∙ svenska ∙ Türkçe ∙ українська ∙ 简体中文 ∙ 繁體中文 ∙ +/−",
+      "license": "CC BY",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Torkham border",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/26-Torkham_border_crossing_in_September_2011-croppe.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Babur portrait.jpg",
+      "pageid": 157051756,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Babur_portrait.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Babur_portrait.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Babur_portrait.jpg",
+      "width": 1280,
+      "height": 1594,
+      "mime": "image/jpeg",
+      "author": "c.1640",
+      "credit": "This image has been extracted from another file",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Babur portrait",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/28-Babur_portrait.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Contemporary portrait of Nader Shah. Artist unknown, created in ca. 1740 in Iran.jpg",
+      "pageid": 138909358,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Contemporary_portrait_of_Nader_Shah._Artist_unknown,_created_in_ca._1740_in_Iran.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Contemporary_portrait_of_Nader_Shah._Artist_unknown%2C_created_in_ca._1740_in_Iran.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Contemporary_portrait_of_Nader_Shah._Artist_unknown%2C_created_in_ca._1740_in_Iran.jpg",
+      "width": 1280,
+      "height": 1526,
+      "mime": "image/jpeg",
+      "author": "Unknown artist",
+      "credit": "https://imagesonline.bl.uk/asset/143693 . Per page x of the The Contest for Rule in Eighteenth-Century Iran: Idea of Iran Vol. 11 , the artist is unknown, and the work was created in circa 1740. British Library: [1] Source: Foster 44 Caption: Nadir Shah of Persia (1732-1747). Three-quarter length, in an oval cartouche. The Shah wears a scarlet tunic with a sleeveless outer garment trimmed with fur. On his head is a high cap (a ‘tahmazi’) ornamented with a jewelled aigrette. The face is turned a little to the right. The left hand rests on the hip, the right holds a string of pearls. Jewelled bracelets on his upper arms.",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Nader Shah portrait",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/29-Contemporary_portrait_of_Nader_Shah._Artist_unkn.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Buddhism 17.jpg",
+      "pageid": 75472518,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Buddhism_17.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Buddhism_17.jpg/1280px-Buddhism_17.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Buddhism_17.jpg",
+      "width": 1280,
+      "height": 1886,
+      "mime": "image/jpeg",
+      "author": "Dmitry Makeev",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Buddhism",
+      "local": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/assets/raw/31-Buddhism_17.jpg.jpg",
+      "cutout": "torn"
+    }
+  ],
+  "flags": [],
+  "rejected": [
+    {
+      "title": "Buddhism 14 Flag.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Buddhism Vol 1-2 Lotus of Buddha Dhamma Illustration.png",
+      "reason": "too small (274px)"
+    },
+    {
+      "title": "Shahid Afridi at The Oval.jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Shahid Afridi Mohammad Aamer Fawad Alam Kamran Akmal Shazaib Hasan Huddle.jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Shahid Afridi at the County Ground, Taunton, during Pakistan's 2010 tour of England - 20100902.jpg",
+      "reason": "too small (612px)"
+    },
+    {
+      "title": "Shahid Afridi 2010.jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Shahid Afridi 2010-cropped.jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Shahid Afridi in 2017.jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Shahid Afridi answering RAPID FIRE questions (PCB) 03.jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Stamp of Afghanistan - 1951 - Colnect 474722 - Afridi Tribesman.jpeg",
+      "reason": "too small (300px)"
+    },
+    {
+      "title": "Shaheen Afridi (2).jpg",
+      "reason": "too small (583px)"
+    },
+    {
+      "title": "Malik Noureed Awan awarding to Boom Boom Shahid Afridi.jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Afridi Portrait.jpg",
+      "reason": "too small (430px)"
+    },
+    {
+      "title": "Afridi tribesmen fire.png",
+      "reason": "too small (450px)"
+    },
+    {
+      "title": "Shahid Afridi in 2017 (3x4 cropped).jpg",
+      "reason": "excluded (\"shahid\")"
+    },
+    {
+      "title": "Governor of Zabul Province Dilbar Arman speaking at a ceremony.jpg",
+      "reason": "too small (540px)"
+    },
+    {
+      "title": "Dilbar Jan Arman Shinwari with Peter Pace in 2005.jpg",
+      "reason": "too small (500px)"
+    },
+    {
+      "title": "Dilbar Jan Arman and Donald Rumsfeld in 2006.jpg",
+      "reason": "too small (500px)"
+    },
+    {
+      "title": "Faisal Ahmad Shinwari, 041207-F-5586B-025.jpg",
+      "reason": "too small (398px)"
+    },
+    {
+      "title": "Pashtana Shinwari at Camp Morehead in Afghanistan.jpg",
+      "reason": "excluded (\"camp morehead\")"
+    },
+    {
+      "title": "Afghan Dost Shinwari.jpg",
+      "reason": "too small (307px)"
+    },
+    {
+      "title": "Delegates with Shinwari (2473583830).jpg",
+      "reason": "too small (563px)"
+    },
+    {
+      "title": "Shinwari tribal headsmen honor tribal pact, produce high value individual for Afghanistan's reconciliation program DVIDS251496.jpg",
+      "reason": "excluded (\"tribal pact\")"
+    },
+    {
+      "title": "Afghan Border Police Meet With Shinwari Elders to Protect Border DVIDS246771.jpg",
+      "reason": "excluded (\"border police\")"
+    },
+    {
+      "title": "Shinwari tribal headsmen honor tribal pact, produce high value individual for Afghanistan's reconciliation program DVIDS251497.jpg",
+      "reason": "excluded (\"tribal pact\")"
+    },
+    {
+      "title": "Shinwari tribal headsmen honor tribal pact, produce high value individual for Afghanistan's reconciliation program DVIDS251498.jpg",
+      "reason": "excluded (\"tribal pact\")"
+    },
+    {
+      "title": "Shinwari tribal headsmen honor tribal pact, produce high value individual for Afghanistan's reconciliation program DVIDS251499.jpg",
+      "reason": "excluded (\"tribal pact\")"
+    },
+    {
+      "title": "Afghan Border Police Meet With Shinwari Elders to Protect Border DVIDS246767.jpg",
+      "reason": "excluded (\"border police\")"
+    },
+    {
+      "title": "Afghan Border Police Meet With Shinwari Elders to Protect Border DVIDS246769.jpg",
+      "reason": "excluded (\"border police\")"
+    },
+    {
+      "title": "Nur Muhammad Taraki Young.jpg",
+      "reason": "too small (280px)"
+    },
+    {
+      "title": "Azad Khan, a Shinwari Malik (1878) by William Simpson.jpg",
+      "reason": "too small (594px)"
+    },
+    {
+      "title": "Chicken shinwari.jpg",
+      "reason": "excluded (\"chicken\")"
+    },
+    {
+      "title": "507 PakistanKhyberPass 19931223.jpg",
+      "reason": "excluded (\"tank\")"
+    },
+    {
+      "title": "Ali Masjid sign (English portion only).png",
+      "reason": "too small (612px)"
+    },
+    {
+      "title": "Irish Times - Ali Masjid - November 23 1878.png",
+      "reason": "too small (316px)"
+    },
+    {
+      "title": "Ali Masjid - Shrapnel.jpg",
+      "reason": "too small (624px)"
+    },
+    {
+      "title": "Taliban-Torkham-2001.jpg",
+      "reason": "excluded (\"taliban\")"
+    },
+    {
+      "title": "Torkham border crossing.jpg",
+      "reason": "too small (308px)"
+    },
+    {
+      "title": "Afghan Border Police checkpoint, Torkham, Nangarhar, Afghanistan.jpg",
+      "reason": "too small (540px)"
+    },
+    {
+      "title": "A boy pushes a wheelbarrow holding his possessions through the customs checkpoint at Torkham Gate in Nangarhar province, Afghanistan, April 24, 2013 130424-A-SW098-121.jpg",
+      "reason": "excluded (\"checkpoint\")"
+    }
+  ]
+}
