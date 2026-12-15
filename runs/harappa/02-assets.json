@@ -1,0 +1,544 @@
+{
+  "slug": "harappa",
+  "fetchedAt": "2026-12-15T20:18:51.931Z",
+  "allowlist": [
+    "CC0-1.0",
+    "Public domain",
+    "CC BY-SA",
+    "CC BY"
+  ],
+  "countries": [
+    "Pakistan"
+  ],
+  "chosen": [
+    {
+      "title": "Skeleton from Harappa civilisation.JPG",
+      "pageid": 32225388,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Skeleton_from_Harappa_civilisation.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Skeleton_from_Harappa_civilisation.JPG/1280px-Skeleton_from_Harappa_civilisation.JPG",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Skeleton_from_Harappa_civilisation.JPG",
+      "width": 1280,
+      "height": 853,
+      "mime": "image/jpeg",
+      "author": "Rohini",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/01-Skeleton_from_Harappa_civilisation.JPG.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Harappa Ruins - III.jpg",
+      "pageid": 35282411,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Harappa_Ruins_-_III.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Harappa_Ruins_-_III.jpg/1280px-Harappa_Ruins_-_III.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Harappa_Ruins_-_III.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Hassan Nasir",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa ruins",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/04-Harappa_Ruins_-_III.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Workers busy at Archaeological site of Harappa.jpg",
+      "pageid": 35224547,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Workers_busy_at_Archaeological_site_of_Harappa.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Workers_busy_at_Archaeological_site_of_Harappa.jpg/1280px-Workers_busy_at_Archaeological_site_of_Harappa.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Workers_busy_at_Archaeological_site_of_Harappa.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Sabah Musood",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa archaeological site",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/05-Workers_busy_at_Archaeological_site_of_Harappa.j.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Details of Walls in Granary Area, Mound F - Archaeological site of Harappa.jpg",
+      "pageid": 35609615,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Details_of_Walls_in_Granary_Area,_Mound_F_-_Archaeological_site_of_Harappa.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Details_of_Walls_in_Granary_Area%2C_Mound_F_-_Archaeological_site_of_Harappa.jpg/1280px-Details_of_Walls_in_Granary_Area%2C_Mound_F_-_Archaeological_site_of_Harappa.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Details_of_Walls_in_Granary_Area%2C_Mound_F_-_Archaeological_site_of_Harappa.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Muhammad Bin Naveed",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa granary",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/06-Details_of_Walls_in_Granary_Area_Mound_F_-_Archa.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Mound AB Central Area - Archaeological Museum, Harappa.jpg",
+      "pageid": 43771204,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Mound_AB_Central_Area_-_Archaeological_Museum,_Harappa.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Mound_AB_Central_Area_-_Archaeological_Museum%2C_Harappa.jpg/1280px-Mound_AB_Central_Area_-_Archaeological_Museum%2C_Harappa.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Mound_AB_Central_Area_-_Archaeological_Museum%2C_Harappa.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Haseeb Ur Rehman malik",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa Mound AB",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/07-Mound_AB_Central_Area_-_Archaeological_Museum_Ha.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Harappa seals nm india 03.JPG",
+      "pageid": 30791880,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Harappa_seals_nm_india_03.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Harappa_seals_nm_india_03.JPG/1280px-Harappa_seals_nm_india_03.JPG",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Harappa_seals_nm_india_03.JPG",
+      "width": 1280,
+      "height": 378,
+      "mime": "image/jpeg",
+      "author": "Nomu420",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa seal",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/10-Harappa_seals_nm_india_03.JPG.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "IndusValleySeals unicorns.jpg",
+      "pageid": 15375576,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:IndusValleySeals_unicorns.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/IndusValleySeals_unicorns.jpg/1280px-IndusValleySeals_unicorns.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/IndusValleySeals_unicorns.jpg",
+      "width": 1280,
+      "height": 360,
+      "mime": "image/jpeg",
+      "author": "Mukerjee",
+      "credit": "http://commons.wikimedia.org/w/index.php?title=File%3AIndusValleySeals.JPG",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "attributionRequired": true,
+      "matchedTerm": "unicorn seal",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/12-IndusValleySeals_unicorns.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Indus carnelian beads with white design imported to Susa in 2600-1700 BCE LOUVRE Sb 13099.jpg",
+      "pageid": 77578181,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Indus_carnelian_beads_with_white_design_imported_to_Susa_in_2600-1700_BCE_LOUVRE_Sb_13099.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Indus_carnelian_beads_with_white_design_imported_to_Susa_in_2600-1700_BCE_LOUVRE_Sb_13099.jpg/1280px-Indus_carnelian_beads_with_white_design_imported_to_Susa_in_2600-1700_BCE_LOUVRE_Sb_13099.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Indus_carnelian_beads_with_white_design_imported_to_Susa_in_2600-1700_BCE_LOUVRE_Sb_13099.jpg",
+      "width": 1280,
+      "height": 740,
+      "mime": "image/jpeg",
+      "author": "ALFGRN",
+      "credit": "https://www.flickr.com/photos/156915032@N07/47386901022/",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "Carnelian beads Indus",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/13-Indus_carnelian_beads_with_white_design_imported.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Standard of Ur - Peace Panel - Sumer.jpg",
+      "pageid": 82720168,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_Peace_Panel_-_Sumer.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Standard_of_Ur_-_Peace_Panel_-_Sumer.jpg/1280px-Standard_of_Ur_-_Peace_Panel_-_Sumer.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Standard_of_Ur_-_Peace_Panel_-_Sumer.jpg",
+      "width": 1280,
+      "height": 806,
+      "mime": "image/jpeg",
+      "author": "Juan Carlos Fonseca Mata",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Ur Sumer",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/15-Standard_of_Ur_-_Peace_Panel_-_Sumer.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Alexander Cunningham of the ASI 02.jpg",
+      "pageid": 38877907,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Cunningham_of_the_ASI_02.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Alexander_Cunningham_of_the_ASI_02.jpg/1280px-Alexander_Cunningham_of_the_ASI_02.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Alexander_Cunningham_of_the_ASI_02.jpg",
+      "width": 1280,
+      "height": 1717,
+      "mime": "image/jpeg",
+      "author": "Unknown author Unknown author",
+      "credit": "Reprinted in Sandes, E.W.C. (1935) The Military Engineer in India. Volume II. Institution of Royal Engineers, Chatham.",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Alexander Cunningham",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/16-Alexander_Cunningham_of_the_ASI_02.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Pottery artifacts Harappa Krishnapuram Palace.jpg",
+      "pageid": 49936485,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Pottery_artifacts_Harappa_Krishnapuram_Palace.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Pottery_artifacts_Harappa_Krishnapuram_Palace.jpg/1280px-Pottery_artifacts_Harappa_Krishnapuram_Palace.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Pottery_artifacts_Harappa_Krishnapuram_Palace.jpg",
+      "width": 1280,
+      "height": 1726,
+      "mime": "image/jpeg",
+      "author": "Akhilan",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa pottery",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/19-Pottery_artifacts_Harappa_Krishnapuram_Palace.jp.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Harappa Ruins - I.jpg",
+      "pageid": 35282412,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Harappa_Ruins_-_I.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Harappa_Ruins_-_I.jpg/1280px-Harappa_Ruins_-_I.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Harappa_Ruins_-_I.jpg",
+      "width": 1280,
+      "height": 905,
+      "mime": "image/jpeg",
+      "author": "Hassan Nasir",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa ruins",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/25-Harappa_Ruins_-_I.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Archaeological site of Harappa.jpg",
+      "pageid": 35229502,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Archaeological_site_of_Harappa.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Archaeological_site_of_Harappa.jpg/1280px-Archaeological_site_of_Harappa.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Archaeological_site_of_Harappa.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "M.sohailtariq",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa archaeological site",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/26-Archaeological_site_of_Harappa.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Another view of Granary and Great Hall on Mound F.JPG",
+      "pageid": 35609613,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Another_view_of_Granary_and_Great_Hall_on_Mound_F.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Another_view_of_Granary_and_Great_Hall_on_Mound_F.JPG/1280px-Another_view_of_Granary_and_Great_Hall_on_Mound_F.JPG",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Another_view_of_Granary_and_Great_Hall_on_Mound_F.JPG",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Muhammad Bin Naveed",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa granary",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/27-Another_view_of_Granary_and_Great_Hall_on_Mound_.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Well In Mound AB Central Area - Archaeological Museum, Harappa.jpg",
+      "pageid": 43771205,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Well_In_Mound_AB_Central_Area_-_Archaeological_Museum,_Harappa.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Well_In_Mound_AB_Central_Area_-_Archaeological_Museum%2C_Harappa.jpg/1280px-Well_In_Mound_AB_Central_Area_-_Archaeological_Museum%2C_Harappa.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Well_In_Mound_AB_Central_Area_-_Archaeological_Museum%2C_Harappa.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Haseeb Ur Rehman malik",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa Mound AB",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/28-Well_In_Mound_AB_Central_Area_-_Archaeological_M.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Harrapa excavation.jpg",
+      "pageid": 91151641,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Harrapa_excavation.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Harrapa_excavation.jpg/1280px-Harrapa_excavation.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Harrapa_excavation.jpg",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/jpeg",
+      "author": "Aamircheema",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa excavation",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/29-Harrapa_excavation.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Harappa seals nm india 04.JPG",
+      "pageid": 30791881,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Harappa_seals_nm_india_04.JPG",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Harappa_seals_nm_india_04.JPG/1280px-Harappa_seals_nm_india_04.JPG",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Harappa_seals_nm_india_04.JPG",
+      "width": 1280,
+      "height": 1223,
+      "mime": "image/jpeg",
+      "author": "Nomu420",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Harappa seal",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/31-Harappa_seals_nm_india_04.JPG.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Sceau avec un animal unicorne - I 10136 - Licornes.jpg",
+      "pageid": 200571595,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Sceau_avec_un_animal_unicorne_-_I_10136_-_Licornes.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Sceau_avec_un_animal_unicorne_-_I_10136_-_Licornes.jpg/1280px-Sceau_avec_un_animal_unicorne_-_I_10136_-_Licornes.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Sceau_avec_un_animal_unicorne_-_I_10136_-_Licornes.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Sukkoria",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "unicorn seal",
+      "local": "/home/user/KashanSabir-Portfolio/runs/harappa/assets/raw/33-Sceau_avec_un_animal_unicorne_-_I_10136_-_Licorn.jpg",
+      "cutout": "torn"
+    }
+  ],
+  "flags": [],
+  "rejected": [
+    {
+      "title": "Cylinder of Nabopolassar from Babylon, Mesopotamia..JPG",
+      "reason": "off-topic or misleading (manual review)"
+    },
+    {
+      "title": "Indus Valley near Leh.jpg",
+      "reason": "off-topic or misleading (manual review)"
+    },
+    {
+      "title": "Inauguration Plate of Link Road to Harappa Museum and Site.JPG",
+      "reason": "off-topic or misleading (manual review)"
+    },
+    {
+      "title": "TOBU railway's Ballast sweeper.jpg",
+      "reason": "off-topic or misleading (manual review)"
+    },
+    {
+      "title": "Construction of Boundary Wall Around Harappa Museum after 90 years.JPG",
+      "reason": "off-topic or misleading (manual review)"
+    },
+    {
+      "title": "Ancient Egypt and Mesopotamia c. 1450 BC af.png",
+      "reason": "off-topic or misleading (manual review)"
+    },
+    {
+      "title": "Portrait of Harappa man. National Museum of India.jpg",
+      "reason": "too small (551px)"
+    },
+    {
+      "title": "Aerial photograph of the area around Harappa Stadium. Naganuma Town, Hokkaido.jpg",
+      "reason": "licence not on the allowlist: Attribution"
+    },
+    {
+      "title": "Terracotta Figurines, Mature Harappan Period, National Museum New Delhi.jpg",
+      "reason": "too small (459px)"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE, Mohenjodaro Harappa, Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE Mohenjodaro Harappa, Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE, Mohenjodaro Harappa Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE Mohenjodaro Harappa, Indian Museum Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Another Seal, 3rd-2nd Millennium BCE, Mohenjodaro Harappa, Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE, Mohenjodaro Harappa Indian Museum Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal 3rd-2nd Millennium BCE, Mohenjodaro Harappa Indian Museum Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Another Seal 3rd-2nd Millennium BCE, Mohenjodaro Harappa, Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Indus near Skardu.jpg",
+      "reason": "licence not on the allowlist: GFDL"
+    },
+    {
+      "title": "Indus constellation map ru lite.png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Indus constellation map-fr.png",
+      "reason": "too small (298px)"
+    },
+    {
+      "title": "Indus (fleuve).png",
+      "reason": "too small (515px)"
+    },
+    {
+      "title": "Indus constellation map ka.png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Arabskypedia Indus constellation map (Arabic).png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Mesopotamia argentina.png",
+      "reason": "too small (568px)"
+    },
+    {
+      "title": "C+B-Mesopotamia-Map.JPG",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Uruk period Mesopotamia and Iran.jpg",
+      "reason": "too small (385px)"
+    },
+    {
+      "title": "Mesopotamia WV map PNG.png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Palestine and Syria with the chief routes through Mesopotamia and Babylonia; handbook for travellers; (1906) (14597994328).jpg",
+      "reason": "licence not on the allowlist: No restrictions"
+    },
+    {
+      "title": "Mappa Mesopotamia (Isin).jpg",
+      "reason": "excluded (\"map\")"
+    },
+    {
+      "title": "Map of Mesopotamia, 1770 BCE .jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Mesopotamia-ciutats3000.png",
+      "reason": "too small (633px)"
+    },
+    {
+      "title": "Fertile Crescent Mesopotamian map.png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "This stone bowl has two sets of cuneiform inscriptions, the bowl was booty brought to Mesopotamia,the daughter of King Shulgi of Ur III, dedicated the bowl to the moon god Sin at Ur ,2094-2047 BC.jpg",
+      "reason": "too small (455px)"
+    },
+    {
+      "title": "Temple in Gwalior Fortress.jpg",
+      "reason": "too small (500px)"
+    },
+    {
+      "title": "Harappa Heritage.jpg",
+      "reason": "too small (320px)"
+    },
+    {
+      "title": "Cowroid Seal Amulet Inscribed with a Geometric Pattern MET 27.3.367 bot.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Dancing Girl engraving on a potsherd.jpg",
+      "reason": "too small (228px)"
+    },
+    {
+      "title": "Cicular houses Dholavira.jpg",
+      "reason": "excluded (\"dholavira\")"
+    },
+    {
+      "title": "Burial pot,Harappa.png",
+      "reason": "too small (284px)"
+    },
+    {
+      "title": "Harappa Swastika seal.png",
+      "reason": "too small (255px)"
+    },
+    {
+      "title": "Harappa Swastika seal-2.png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Portrait of Harappa man. National Museum of India.jpg",
+      "reason": "too small (551px)"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE, Mohenjodaro Harappa, Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE Mohenjodaro Harappa, Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE, Mohenjodaro Harappa Indian Museum, Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Seal, 3rd-2nd Millennium BCE Mohenjodaro Harappa, Indian Museum Kolkata.jpg",
+      "reason": "looks like a map/logo/diagram"
+    }
+  ]
+}
