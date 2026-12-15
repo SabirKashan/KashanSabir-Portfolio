@@ -54,6 +54,51 @@ Set the personal address as recovery, not as the account itself.
   accounts is not.
 - Domain, if pursued: `muraqqa.co` or similar, ~$12/year. Not urgent.
 
+## Visual identity
+
+Logo, banner and palette are generated from the real render engine (`brand/build.mjs`, using
+`collage/stage/engine.js` the videos themselves run on), not a separate design tool — so the
+channel identity is pixel-consistent with every video: same paper texture, same fonts, same
+torn-paper/ransom-note vocabulary. Regenerate with:
+```
+COLLAGE_CHROME=/opt/pw-browsers/chromium node brand/build.mjs
+```
+Output: `brand/out/icon.png` (1600×1600, profile picture) and `brand/out/banner.png`
+(2560×1440, YouTube banner — keep edits inside the centred ~1546×423 safe area, since banks,
+TVs and phones crop the rest differently).
+
+**Palette** (`collage/style.tokens.json` — these are the exact values every video uses, not a
+separate brand palette):
+
+| Swatch | Name | Hex | Use |
+|---|---|---|---|
+| 🟥 | red | `#D3321F` | primary accent, stamps, title scraps |
+| 🟥 | redDeep | `#B2241A` | red shadow/pressed state |
+| 🟧 | orange | `#E8762C` | secondary accent |
+| 🟧 | orangeDeep | `#C85A18` | orange shadow |
+| 🟦 | blue | `#2B5F8C` | cool accent, halftone |
+| 🟦 | blueLight | `#4E86B4` | blue tint |
+| ⬛ | ink | `#1C1A17` | primary text |
+| ⬛ | inkSoft | `#3A3630` | secondary text |
+| 🟨 | sticky | `#F2D04B` | sticky-note yellow |
+| 🟨 | stickyDeep | `#E3B81F` | sticky-note shadow |
+| ⬜ | paperWarm | `#E8E2D4` | background paper (warm) |
+| ⬜ | paperGrey | `#D9D3C5` | background paper (grey) |
+| ⬜ | paperDeep | `#CFC7B6` | background paper (deep) |
+| ⬜ | sticker | `#FAF7F0` | white sticker/border |
+| ⬜ | tape | `#E8E0C8` | tape strips |
+
+**Fonts** (all bundled OFL, `collage/assets/fonts/`): ransom-note title mix — Anton, Archivo
+Black, Alfa Slab One, Abril Fatface, Bungee, Staatliches, Ultra, Rubik Mono One; stamps —
+Oswald, Bebas Neue; typewriter notes — Special Elite, Courier Prime; handwriting — Caveat;
+captions — Archivo; Urdu — Noto Nastaliq Urdu.
+
+**Logo mark:** مرقع (Muraqqa) set in Noto Nastaliq Urdu, white-on-red in a torn-ink-ring
+circle — used for the profile picture across platforms, where a single Urdu glyph cluster
+reads at any size. The banner instead uses the same Latin ransom-note "MURAQQA" lockup every
+video's title card uses, with a red stamp tagline underneath: **"Paper-cut history."** (open to
+a better tagline — this is a first pass).
+
 ## Open decisions
 
 - **Afghanistan flag.** Commons' `Flag of Afghanistan.svg` is the Islamic Emirate (Taliban)
