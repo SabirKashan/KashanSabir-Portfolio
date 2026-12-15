@@ -11,12 +11,19 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
   (`runs/khyber-pass/01-script.md`). Next: try Dutch/German terms, or add Openverse as a
   second image source first — see Known issues below.
 
+## Rendered, ready to post
+
+- **Faisal Mosque, Islamabad** — `rendered`, made elsewhere (see Made elsewhere below), all
+  four cuts delivered 2026-12-15: EN 9x16, EN 16x9, UR 9x16, UR 16x9, all 49.57s. Same visual
+  style as this pipeline (torn-paper, on-screen "Photo: X / CC BY-SA Y.0" credits) — the
+  architect risk flagged below played out exactly as expected, and the name was cut rather
+  than illustrated. 12 photographers credited on screen across the video (Hamza440, Obaid747,
+  Rahilrou, Ibnazhar, Mhtoori, Ali Mujtaba, Usman.pg, Sa'ad Mohamed, Shehroz Kaleem, Umair,
+  ZeeK2332, all CC BY-SA; one Public Domain portrait of King Faisal, unknown author). No
+  separate end-credits card in these cuts — attribution is per-photo, in-frame only.
+
 ## Written, not started
 
-- **Faisal Mosque, Islamabad** — prompt written in chat. Should be the best-looking video
-  yet: single site, well photographed, genuine variety of angle available (exterior,
-  interior, courtyard, aerial, night). Risk: Vedat Dalokay (the architect) likely has no
-  free-licensed portrait — cut the name if so, per the script's own rule.
 - **Androon Lahore (Walled City of Lahore)** — prompt written in chat. Coverage is uneven
   across the thirteen gates; Wazir Khan Mosque and the Shahi Hammam are well documented
   thanks to the Aga Khan restoration, several gates are not. Rule in the prompt: cut a gate
@@ -33,10 +40,11 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
 
 ## Made elsewhere
 
-- **ElevenLabs videos** — made in a separate chat with ElevenLabs-generated audio. Not in
-  this repo or container. **To do:** bring the files or details over (topic, what's in them,
-  whether they fit the Muraqqa style) so they can be logged here and, if appropriate, folded
-  into the renders/ history.
+- **ElevenLabs videos** — made in a separate chat/session, with ElevenLabs-generated audio,
+  using (or closely matching) this same render pipeline. Faisal Mosque (see above) is the
+  first of these actually delivered. Files aren't committed to this repo (delivered straight
+  to the user as uploads) — if more of these exist, bring them over the same way so they can
+  be logged here.
 
 ## Known issues (apply to every topic, not one)
 
