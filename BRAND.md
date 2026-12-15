@@ -59,6 +59,8 @@ Set the personal address as recovery, not as the account itself.
 ## Accounts
 
 - YouTube: **Brand Account**, not personal — transferable, multiple managers.
+- Facebook: **Page**, not personal profile.
+- LinkedIn: **Company Page**, not personal profile.
 - One account for English + Urdu together, at least for the first six months. A single
   account builds a bigger audience faster; splitting later is easy, merging two established
   accounts is not.
@@ -111,7 +113,7 @@ a better tagline — this is a first pass).
 
 ## Profiles
 
-Ready-to-paste setup for all three accounts. Handle is `@muraqqa` everywhere; if taken on a
+Ready-to-paste setup for all five accounts. Handle is `@muraqqa` everywhere; if taken on a
 given platform, use `@muraqqa.films` / `@muraqqafilms` there (see Handles above) — don't mix
 `muraqqa` on one platform and a fallback on another.
 
@@ -159,6 +161,62 @@ given platform, use `@muraqqa.films` / `@muraqqafilms` there (see Handles above)
 - Channel keywords (settings, not public): history, South Asia, Pakistan, Silk Road, paper
   collage animation, stop motion, explainer, documentary shorts, Urdu history
 - Default video category: Education
+
+**Facebook Page**
+- Page name: Muraqqa
+- Username: `@muraqqa` (fallback `@muraqqa.films`)
+- Category: Video Creator
+- Intro (short, shows under the name):
+  ```
+  Paper-cut history. Short explainers on South Asia and the Silk Road, in paper-collage
+  animation. English and Urdu.
+  ```
+- About / Our Story:
+  ```
+  Muraqqa (مرقع) is the Persian and Mughal word for an album of cut-and-pasted paintings
+  and calligraphy, bound with decorated borders. Four centuries before video, that was
+  already paper collage.
+
+  This page shares short explainers on places, passes and people along the historic Silk
+  Road and South Asia, told in stop-motion paper-collage animation and researched from
+  primary sources, with every photo's licence credited on screen. In English and Urdu.
+
+  New video every week.
+  ```
+- Profile picture: `brand/out/icon.png`
+- Cover photo: `brand/out/banner.png` (Facebook's ideal cover is 820x312, a different
+  ratio than this 2560x1440 banner, so use Facebook's own reposition tool on upload to
+  recentre the wordmark rather than pre-cropping it)
+- Contact email: muraqqa.films@gmail.com
+- Website: leave blank for now, or the YouTube channel URL
+- Page button: "Watch Videos" to the YouTube channel
+
+**LinkedIn Company Page**
+- Page name: Muraqqa
+- Public URL: `linkedin.com/company/muraqqa` (fallback `muraqqa-films`, hyphenated, which is
+  LinkedIn's own convention rather than a dot)
+- Tagline (120-char limit): `Paper-cut history. Short explainers on South Asia and the Silk
+  Road, in English and Urdu.`
+- Industry: Online Audio and Video Media
+- Organization size: 1 employee
+- Organization type: Self-Employed
+- About / Overview:
+  ```
+  Muraqqa (مرقع) is the Persian and Mughal word for an album of cut-and-pasted paintings
+  and calligraphy, bound with decorated borders: the literal definition of paper collage,
+  four centuries before video.
+
+  We make short, researched explainers on places, passes and people along the historic
+  Silk Road and South Asia, told in stop-motion paper-collage animation. Every photo's
+  licence is credited on screen. Published in English and Urdu.
+
+  New video every week.
+  ```
+- Logo: `brand/out/icon.png`
+- Cover image: `brand/out/banner.png` (LinkedIn's cover is 1128x191, far wider and shorter
+  than this banner, so expect heavy cropping top and bottom, recentre on the wordmark using
+  LinkedIn's reposition tool rather than this file as-is)
+- Button: "Visit website", pointed at the YouTube channel until a real site exists
 
 ## Open decisions
 
