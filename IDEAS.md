@@ -5,13 +5,19 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
 
 ## In progress
 
-- **Khyber Pass** — `scripted`, assets weak. Commons is thin on this specific site; good
-  material exists but is catalogued in Dutch/German ("Gezicht op de Khyberpas"), which
-  English search terms miss. Script and fact-check are done and approved
-  (`runs/khyber-pass/01-script.md`). Next: try Dutch/German terms, or add Openverse as a
-  second image source first — see Known issues below.
-
 ## Rendered, ready to post
+
+- **Khyber Pass** — `rendered`, made in this pipeline (first topic voiced with ElevenLabs
+  instead of Kokoro). Voiceover generated phrase-by-phrase, one take each, no retries: Emma
+  (`f1K8uOKtx0TAmtXBiLqx`) for English, Elaaf — Documentary & Narrator (`zrZlxsY1nfEVjan39rYm`)
+  for Urdu, model `eleven_multilingual_v2`. Each phrase clip was fed through the existing
+  `--vo-dir` exact-timing path (one clip per phrase, same mechanism built for a user-supplied
+  recording), so sync is exact with no ASR needed. Four cuts rendered 2026-12-15: EN 9x16/16x9
+  at 56.47s, UR 9x16/16x9 at 63.80s. The "assets weak" worry from this topic's `scripted`
+  stage didn't bite — the 17 Commons images already fetched covered all 11 phrases fine, so
+  Openverse wasn't needed for this one (still worth building — see Known issues). 17
+  photographers/sources credited in `runs/khyber-pass/CREDITS.txt`, all PD/CC0/CC BY/CC BY-SA.
+  Not yet posted.
 
 - **Faisal Mosque, Islamabad** — `rendered`, made elsewhere (see Made elsewhere below), all
   four cuts delivered 2026-12-15: EN 9x16, EN 16x9, UR 9x16, UR 16x9, all 49.57s. Same visual
