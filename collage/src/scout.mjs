@@ -35,11 +35,20 @@ async function probe(topic) {
 
   // --- freely-licensed imagery ---
   try {
-    const c = await fetchJson(`${COMMONS}?` + new URLSearchParams({
+    const url = `${COMMONS}?` + new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2',
       generator: 'search', gsrsearch: `${out.article} filetype:bitmap`, gsrnamespace: '6', gsrlimit: '40',
       prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime',
-    }));
+    });
+    // Commons answers an overloaded search with HTTP 200 and an error body, not an
+    // exception, so without this check a busy server reads as "no free images".
+    let c;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      c = await fetchJson(url);
+      if (!c?.error) break;
+      await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)));
+    }
+    if (c?.error) throw new Error(c.error.code || 'commons error');
     for (const p of c?.query?.pages ?? []) {
       const ii = p.imageinfo?.[0];
       if (!ii || !/^image\/(jpeg|png|webp)$/.test(ii.mime || '')) continue;
