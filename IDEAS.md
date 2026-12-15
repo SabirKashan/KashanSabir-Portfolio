@@ -22,6 +22,19 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
   ZeeK2332, all CC BY-SA; one Public Domain portrait of King Faisal, unknown author). No
   separate end-credits card in these cuts — attribution is per-photo, in-frame only.
 
+- **Mohenjo-daro** — `rendered`, made elsewhere (see Made elsewhere below), all four cuts
+  delivered 2026-12-15: EN 9x16 (49.63s), EN 16x9 (49.63s), UR 9x16 (50.60s), UR 16x9
+  (50.60s). Same visual style and credit convention as Faisal Mosque. Covers straight
+  streets/brick houses, the Great Bath, the Priest-King sculpture, the Unicorn Seal, R. D.
+  Banerji's 1922 excavation under the later Buddhist stupa, and closes on the Indus script
+  still being undeciphered — the story this topic was proposed for (see below) came through
+  intact. 9 photographers credited on screen (SpeakingArch, James Glazier, Hardnfast, Saqib
+  Qayyum, Zieglar175, Smn121, Mamoon Mengal, PHGCOM, all CC BY-SA) plus 3 CC0/PD sources
+  (Cleveland Museum of Art, The Met, a public-domain c.1926 portrait of R. D. Banerji). No
+  separate end-credits card, same as Faisal Mosque — attribution is per-photo, in-frame only.
+  None of the watch-fors from the proposal (Bollywood-film search noise, Dancing Girl statue
+  location) show up in this cut.
+
 ## Written, not started
 
 - **Androon Lahore (Walled City of Lahore)** — prompt written in chat. Coverage is uneven
@@ -29,22 +42,13 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
   thanks to the Aga Khan restoration, several gates are not. Rule in the prompt: cut a gate
   from the script rather than illustrate it generically.
 
-## Proposed, not written
-
-- **Mohenjo-daro** — strongest story on the table: 4,500-year-old sanitation, forgotten so
-  completely a Buddhist stupa was built on top of it, undeciphered script as the closing
-  line. Imagery plentiful and varied (ruins, seals, bronze) — unlike the road/mosque videos,
-  this isn't fighting thin source material. Watch for: the 2016 Bollywood film dominating
-  search results (needs an exclude list), and the Dancing Girl statue being in New Delhi,
-  not Karachi, if that fact comes up.
-
 ## Made elsewhere
 
 - **ElevenLabs videos** — made in a separate chat/session, with ElevenLabs-generated audio,
-  using (or closely matching) this same render pipeline. Faisal Mosque (see above) is the
-  first of these actually delivered. Files aren't committed to this repo (delivered straight
-  to the user as uploads) — if more of these exist, bring them over the same way so they can
-  be logged here.
+  using (or closely matching) this same render pipeline. Faisal Mosque and Mohenjo-daro (see
+  above) are the two of these delivered so far. Files aren't committed to this repo (delivered
+  straight to the user as uploads) — if more of these exist, bring them over the same way so
+  they can be logged here.
 
 ## Known issues (apply to every topic, not one)
 
