@@ -1,87 +1,87 @@
 {
   "slug": "khyber-pass",
   "variant": "",
-  "source": "kokoro-chunked",
+  "source": "clips",
   "gap": 0.18,
   "audio": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/03-voice.wav",
-  "duration": 49.371,
+  "duration": 52.466,
   "phrases": [
     {
       "index": 0,
       "text": "A **forty-kilometre** gap in the mountains — and almost every empire that wanted India came through it.",
       "plain": "A forty-kilometre gap in the mountains — and almost every empire that wanted India came through it.",
       "start": 0,
-      "end": 5.5204
+      "end": 5.898
     },
     {
       "index": 1,
       "text": "**Darius**. **Mahmud of Ghazni**. **Timur**. **Babur**. **Nader Shah**.",
       "plain": "Darius. Mahmud of Ghazni. Timur. Babur. Nader Shah.",
-      "start": 5.7004,
-      "end": 9.0958
+      "start": 6.078,
+      "end": 9.7
     },
     {
       "index": 2,
       "text": "But it carried more trade than armies. This was the **Silk Road**.",
       "plain": "But it carried more trade than armies. This was the Silk Road.",
-      "start": 9.2758,
-      "end": 12.5886
+      "start": 9.88,
+      "end": 13.549
     },
     {
       "index": 3,
       "text": "**Gandhara** linked **Bagram** to **Taxila** — ivory, pepper and textiles.",
       "plain": "Gandhara linked Bagram to Taxila — ivory, pepper and textiles.",
-      "start": 12.7686,
-      "end": 16.943
+      "start": 13.729,
+      "end": 18.187
     },
     {
       "index": 4,
       "text": "**Buddhism** went out this way. **Greek** influence came in.",
       "plain": "Buddhism went out this way. Greek influence came in.",
-      "start": 17.123,
-      "end": 20.0918
+      "start": 18.367,
+      "end": 21.572
     },
     {
       "index": 5,
       "text": "And the people of the pass — the **Afridi**, the **Shinwari** — charged a toll on everyone who crossed.",
       "plain": "And the people of the pass — the Afridi, the Shinwari — charged a toll on everyone who crossed.",
-      "start": 20.2718,
-      "end": 25.6417
+      "start": 21.752,
+      "end": 28.485
     },
     {
       "index": 6,
       "text": "For centuries that toll was their living, and they defended it fiercely.",
       "plain": "For centuries that toll was their living, and they defended it fiercely.",
-      "start": 25.8217,
-      "end": 29.597
+      "start": 28.665,
+      "end": 33.309
     },
     {
       "index": 7,
       "text": "In **1837** **Hari Singh Nalwa** built **Jamrud Fort** at its mouth.",
       "plain": "In 1837 Hari Singh Nalwa built Jamrud Fort at its mouth.",
-      "start": 29.777,
-      "end": 35.1739
+      "start": 33.489,
+      "end": 37.808
     },
     {
       "index": 8,
       "text": "The British never subdued the tribes. They paid them — and in **1925** ran a **railway** through.",
       "plain": "The British never subdued the tribes. They paid them — and in 1925 ran a railway through.",
-      "start": 35.3539,
-      "end": 41.532
+      "start": 37.988,
+      "end": 44.351
     },
     {
       "index": 9,
       "text": "It still climbs to **Landi Kotal**, five kilometres short of **Afghanistan**.",
       "plain": "It still climbs to Landi Kotal, five kilometres short of Afghanistan.",
-      "start": 41.712,
-      "end": 45.6757
+      "start": 44.531,
+      "end": 48.571
     },
     {
       "index": 10,
       "text": "Nobody ever conquered the **Khyber**. They only ever paid to pass.",
       "plain": "Nobody ever conquered the Khyber. They only ever paid to pass.",
-      "start": 45.8557,
-      "end": 49.3712
+      "start": 48.751,
+      "end": 52.466
     }
   ]
 }

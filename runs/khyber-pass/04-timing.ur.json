@@ -1,98 +1,87 @@
 {
   "slug": "khyber-pass",
   "variant": "ur",
-  "source": "kokoro-chunked",
+  "source": "clips",
   "gap": 0.18,
   "audio": "/home/user/KashanSabir-Portfolio/runs/khyber-pass/03-voice.ur.wav",
-  "duration": 57.676,
+  "duration": 59.803,
   "phrases": [
     {
       "index": 0,
       "text": "A **forty-kilometre** gap in the mountains — and almost every empire that wanted India came through it.",
       "plain": "A forty-kilometre gap in the mountains — and almost every empire that wanted India came through it.",
-      "spoken": "پہاڑوں میں چالیس کلومیٹر کا ایک درّہ — اور ہندوستان کا رخ کرنے والی تقریباً ہر سلطنت اسی سے گزری۔",
       "start": 0,
-      "end": 7.2185
+      "end": 7.43
     },
     {
       "index": 1,
       "text": "**Darius**. **Mahmud of Ghazni**. **Timur**. **Babur**. **Nader Shah**.",
       "plain": "Darius. Mahmud of Ghazni. Timur. Babur. Nader Shah.",
-      "spoken": "دارا۔ محمود غزنوی۔ تیمور۔ بابر۔ نادر شاہ۔",
-      "start": 7.3985,
-      "end": 10.2766
+      "start": 7.61,
+      "end": 11.697
     },
     {
       "index": 2,
       "text": "But it carried more trade than armies. This was the **Silk Road**.",
       "plain": "But it carried more trade than armies. This was the Silk Road.",
-      "spoken": "لیکن اس نے لشکروں سے زیادہ تجارت ڈھوئی۔ یہ شاہراہِ ریشم تھی۔",
-      "start": 10.4566,
-      "end": 14.8786
+      "start": 11.877,
+      "end": 16.196
     },
     {
       "index": 3,
       "text": "**Gandhara** linked **Bagram** to **Taxila** — ivory, pepper and textiles.",
       "plain": "Gandhara linked Bagram to Taxila — ivory, pepper and textiles.",
-      "spoken": "گندھارا نے بگرام کو ٹیکسلا سے ملایا — ہاتھی دانت، کالی مرچ اور کپڑا۔",
-      "start": 15.0586,
-      "end": 19.7379
+      "start": 16.376,
+      "end": 21.531
     },
     {
       "index": 4,
       "text": "**Buddhism** went out this way. **Greek** influence came in.",
       "plain": "Buddhism went out this way. Greek influence came in.",
-      "spoken": "بدھ مت یہیں سے باہر گیا۔ یونانی اثر یہیں سے اندر آیا۔",
-      "start": 19.9179,
-      "end": 23.811
+      "start": 21.711,
+      "end": 25.705
     },
     {
       "index": 5,
       "text": "And the people of the pass — the **Afridi**, the **Shinwari** — charged a toll on everyone who crossed.",
       "plain": "And the people of the pass — the Afridi, the Shinwari — charged a toll on everyone who crossed.",
-      "spoken": "اور درّے کے باسی — آفریدی، شنواری — ہر گزرنے والے سے محصول لیتے تھے۔",
-      "start": 23.991,
-      "end": 28.9042
+      "start": 25.885,
+      "end": 31.922
     },
     {
       "index": 6,
       "text": "For centuries that toll was their living, and they defended it fiercely.",
       "plain": "For centuries that toll was their living, and they defended it fiercely.",
-      "spoken": "صدیوں تک یہی محصول اُن کی روزی تھا، اور وہ اس کا سخت دفاع کرتے تھے۔",
-      "start": 29.0842,
-      "end": 33.592
+      "start": 32.102,
+      "end": 37.35
     },
     {
       "index": 7,
       "text": "In **1837** **Hari Singh Nalwa** built **Jamrud Fort** at its mouth.",
       "plain": "In 1837 Hari Singh Nalwa built Jamrud Fort at its mouth.",
-      "spoken": "1837 میں ہری سنگھ نلوہ نے اس کے دہانے پر جمرود کا قلعہ بنایا۔",
-      "start": 33.772,
-      "end": 39.9237
+      "start": 37.53,
+      "end": 42.592
     },
     {
       "index": 8,
       "text": "The British never subdued the tribes. They paid them — and in **1925** ran a **railway** through.",
       "plain": "The British never subdued the tribes. They paid them — and in 1925 ran a railway through.",
-      "spoken": "انگریز قبائل کو کبھی زیر نہ کر سکے۔ اُنہوں نے اُنہیں معاوضہ دیا — اور 1925 میں ریل گزار دی۔",
-      "start": 40.1037,
-      "end": 47.4301
+      "start": 42.772,
+      "end": 50.063
     },
     {
       "index": 9,
       "text": "It still climbs to **Landi Kotal**, five kilometres short of **Afghanistan**.",
       "plain": "It still climbs to Landi Kotal, five kilometres short of Afghanistan.",
-      "spoken": "آج بھی یہ لنڈی کوتل تک چڑھتا ہے — افغانستان سے پانچ کلومیٹر اِدھر۔",
-      "start": 47.6101,
-      "end": 52.4313
+      "start": 50.243,
+      "end": 54.562
     },
     {
       "index": 10,
       "text": "Nobody ever conquered the **Khyber**. They only ever paid to pass.",
       "plain": "Nobody ever conquered the Khyber. They only ever paid to pass.",
-      "spoken": "خیبر کو کبھی کسی نے فتح نہیں کیا۔ لوگ ہمیشہ گزرنے کی قیمت دیتے رہے۔",
-      "start": 52.6113,
-      "end": 57.6763
+      "start": 54.742,
+      "end": 59.803
     }
   ]
 }
