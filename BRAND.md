@@ -3,6 +3,11 @@
 Single source of truth for the channel's name, handles, and the decisions behind them.
 Decided items are final unless noted; open items are waiting on you.
 
+## Editorial rules
+
+- **No em dashes** in any title, caption, description, or tag written for publishing (titles,
+  captions, video descriptions). Use a period, comma, or colon instead.
+
 ## Name: Muraqqa
 
 مرقع — decided.
