@@ -1,0 +1,94 @@
+{
+  "slug": "harappa",
+  "variant": "ur",
+  "source": "clips",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/harappa/03-voice.ur.wav",
+  "duration": 56.64,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "Around **2600 BC**, Harappa was one of the great cities of the **Indus** Valley.",
+      "plain": "Around 2600 BC, Harappa was one of the great cities of the Indus Valley.",
+      "start": 0,
+      "end": 5.201
+    },
+    {
+      "index": 1,
+      "text": "By one estimate, up to **80,000** people lived here.",
+      "plain": "By one estimate, up to 80,000 people lived here.",
+      "start": 5.381,
+      "end": 8.864
+    },
+    {
+      "index": 2,
+      "text": "They traded **carnelian** and lapis lazuli as far as **Mesopotamia**.",
+      "plain": "They traded carnelian and lapis lazuli as far as Mesopotamia.",
+      "start": 9.044,
+      "end": 13.456
+    },
+    {
+      "index": 3,
+      "text": "Their seals carry a **script** that no one has ever deciphered.",
+      "plain": "Their seals carry a script that no one has ever deciphered.",
+      "start": 13.636,
+      "end": 17.769
+    },
+    {
+      "index": 4,
+      "text": "In **1856**, Alexander **Cunningham** found its mounds still in good condition.",
+      "plain": "In 1856, Alexander Cunningham found its mounds still in good condition.",
+      "start": 17.949,
+      "end": 22.686
+    },
+    {
+      "index": 5,
+      "text": "Within a few years, they were **gone**.",
+      "plain": "Within a few years, they were gone.",
+      "start": 22.866,
+      "end": 24.956
+    },
+    {
+      "index": 6,
+      "text": "Railway builders dug them up for **bricks**, to use as track **ballast**.",
+      "plain": "Railway builders dug them up for bricks, to use as track ballast.",
+      "start": 25.136,
+      "end": 30.198
+    },
+    {
+      "index": 7,
+      "text": "Cunningham reckoned they supplied about **100 miles** of the Lahore to Multan railway.",
+      "plain": "Cunningham reckoned they supplied about 100 miles of the Lahore to Multan railway.",
+      "start": 30.378,
+      "end": 35.208
+    },
+    {
+      "index": 8,
+      "text": "Real excavation only began in **1921**.",
+      "plain": "Real excavation only began in 1921.",
+      "start": 35.388,
+      "end": 38.778
+    },
+    {
+      "index": 9,
+      "text": "Even so, one season alone turned up **350** seals and inscribed objects.",
+      "plain": "Even so, one season alone turned up 350 seals and inscribed objects.",
+      "start": 38.958,
+      "end": 43.184
+    },
+    {
+      "index": 10,
+      "text": "In **2005**, a plan to build an **amusement park** here was dropped, after workers dug up artefacts.",
+      "plain": "In 2005, a plan to build an amusement park here was dropped, after workers dug up artefacts.",
+      "start": 43.364,
+      "end": 50.701
+    },
+    {
+      "index": 11,
+      "text": "A city of the Bronze Age. First a **railway**, then nearly a theme park.",
+      "plain": "A city of the Bronze Age. First a railway, then nearly a theme park.",
+      "start": 50.881,
+      "end": 56.64
+    }
+  ]
+}
