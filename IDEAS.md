@@ -5,6 +5,31 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
 
 ## In progress
 
+- **Badshahi Mosque, Lahore** — `scripted`, awaiting approval. Picked 2026-12-15 from a
+  scouted top 10 (39 free Commons images, 2,500-word article). Angle: not the size but what
+  it was used as. Stable, barracks and gun platform under the Sikhs, garrison under the
+  British, handed back in 1856, and repaired in 2008 with sandstone from the original Mughal
+  source near Jaipur. Ties back to Faisal Mosque through King Faisal praying here in 1974.
+  Script and fact-check in `runs/badshahi-mosque/01-script.md`.
+
+## Scouted, not started
+
+Scouted 2026-12-15 with `collage scout`; all strong on both article depth and free images.
+Hooks are from memory and get fact-checked against the article at script time.
+- **Harappa** — 1850s railway builders used its bricks as track ballast.
+- **Mehrgarh** — far older than Mohenjo-daro; early evidence of drilled teeth.
+- **Zamzama ("Kim's Gun")** — "whoever holds Zamzama holds Punjab". Watch-for: the Zamzam
+  well will pollute image search, needs exclude terms.
+- **Ranikot Fort** — "Great Wall of Sindh", builder and date unknown.
+- **Makli Necropolis** — one of the largest cemeteries in the world.
+- **Katas Raj Temples** — the pond of Shiva's tears, drained by cement factories. Tone with care.
+- **Shalimar Gardens, Lahore** — Mughal fountain engineering, later stripped of marble.
+- **Uch Sharif** — Bibi Jawindi's tomb, half washed away by flood.
+- **Hiran Minar** — Jahangir's tower for his pet antelope.
+- Also strong: Lahore Fort, Tomb of Jahangir, Derawar Fort, Wazir Khan Mosque (overlaps
+  Androon Lahore). Not yet scoutable (Commons search was overloaded): Taxila, Rohtas Fort,
+  Takht-i-Bahi, Khewra Salt Mine, Karakoram Highway.
+
 ## Rendered, ready to post
 
 - **Khyber Pass** — `rendered`, made in this pipeline (first topic voiced with ElevenLabs
