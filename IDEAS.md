@@ -5,13 +5,15 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
 
 ## In progress
 
-(nothing right now)
+- **Harappa** — `scripted`, awaiting approval. Picked 2026-12-15. Angle: what happened after it
+  was found. Described in good condition in the 1850s, then dug up for railway ballast
+  (Cunningham: about 100 miles of the Lahore to Multan line); 2005 amusement-park plan
+  dropped when workers hit artefacts. Script and fact-check in `runs/harappa/01-script.md`.
 
 ## Scouted, not started
 
 Scouted 2026-12-15 with `collage scout`; all strong on both article depth and free images.
 Hooks are from memory and get fact-checked against the article at script time.
-- **Harappa** — 1850s railway builders used its bricks as track ballast.
 - **Mehrgarh** — far older than Mohenjo-daro; early evidence of drilled teeth.
 - **Zamzama ("Kim's Gun")** — "whoever holds Zamzama holds Punjab". Watch-for: the Zamzam
   well will pollute image search, needs exclude terms.
