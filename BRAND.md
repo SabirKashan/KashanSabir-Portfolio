@@ -39,11 +39,11 @@ to a fallback on *all three* rather than mismatch the name across platforms.
 
 ## Email
 
-New Gmail, separate from personal:
+New Gmail, separate from personal — decided, confirmed available:
 ```
-muraqqa.studio@gmail.com
+muraqqa.films@gmail.com
 ```
-Fallbacks: `hello.muraqqa@gmail.com`, `muraqqastudio@gmail.com`.
+Fallbacks if ever needed: `muraqqa.studio@gmail.com`, `hello.muraqqa@gmail.com`.
 Set the personal address as recovery, not as the account itself.
 
 ## Accounts
