@@ -5,10 +5,7 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
 
 ## In progress
 
-- **Harappa** — `scripted`, awaiting approval. Picked 2026-12-15. Angle: what happened after it
-  was found. Described in good condition in the 1850s, then dug up for railway ballast
-  (Cunningham: about 100 miles of the Lahore to Multan line); 2005 amusement-park plan
-  dropped when workers hit artefacts. Script and fact-check in `runs/harappa/01-script.md`.
+(nothing right now)
 
 ## Scouted, not started
 
@@ -28,6 +25,16 @@ Hooks are from memory and get fact-checked against the article at script time.
   Takht-i-Bahi, Khewra Salt Mine, Karakoram Highway.
 
 ## Rendered, ready to post
+
+- **Harappa** — `rendered` 2026-12-15. Angle: what happened after it was found (mounds in
+  good condition in 1856, dug up for railway ballast within a few years, about 100 miles of
+  the Lahore to Multan line by Cunningham's estimate; 2005 amusement-park plan dropped).
+  ElevenLabs Emma / Elaaf, one take per phrase, about 730 credits. Four cuts: EN 9x16/16x9 at
+  58.77s, UR 9x16/16x9 at 60.63s, single-language captions. Commons busy on 5 of 29 search
+  terms; 24 images back, 6 dropped by hand (Japanese track machine, Indus near Leh, a
+  Babylonian cylinder, a map, two modern construction photos), 18 kept. Mohenjo-daro and
+  Indian Indus sites excluded by title. Standard of Ur moved by hand onto the Mesopotamia
+  line in both scene files. Not yet posted.
 
 - **Badshahi Mosque, Lahore** — `rendered` 2026-12-15. Angle: not the size but what it was
   used as (stable, barracks, gun platform under the Sikhs, garrison under the British, handed
