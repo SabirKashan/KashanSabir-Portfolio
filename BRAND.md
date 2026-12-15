@@ -31,11 +31,16 @@ Primary, same string everywhere:
 ```
 @muraqqa
 ```
-Fallbacks if taken: `@muraqqa.studio` (Instagram/TikTok), `@muraqqastudio` (YouTube, no dots).
+Fallbacks if taken: `@muraqqa.films` (Instagram/TikTok), `@muraqqafilms` (YouTube, no dots) —
+matches the email below, rather than introducing a different word ("studio") the brand
+doesn't use anywhere else.
 
-**Not yet checked for availability.** Check `instagram.com/muraqqa`, `tiktok.com/@muraqqa`,
-`youtube.com/@muraqqa` before registering anything — a 404 means free. If any is taken, drop
-to a fallback on *all three* rather than mismatch the name across platforms.
+**Checked 2026-12-15 via web search:** no existing public profile turned up for `muraqqa` on
+Instagram, TikTok or YouTube — a reasonable signal it's free, but search not finding a page
+isn't a guaranteed confirmation (private/inactive accounts don't surface either). Do a direct
+check (`instagram.com/muraqqa`, `tiktok.com/@muraqqa`, `youtube.com/@muraqqa` — a 404 means
+free) before registering. If any is taken, drop to the fallback on *all three* rather than
+mismatch the name across platforms.
 
 ## Email
 
@@ -43,7 +48,7 @@ New Gmail, separate from personal — decided, confirmed available:
 ```
 muraqqa.films@gmail.com
 ```
-Fallbacks if ever needed: `muraqqa.studio@gmail.com`, `hello.muraqqa@gmail.com`.
+Fallbacks if ever needed: `hello.muraqqa@gmail.com`, `muraqqa.history@gmail.com`.
 Set the personal address as recovery, not as the account itself.
 
 ## Accounts
@@ -98,6 +103,57 @@ circle — used for the profile picture across platforms, where a single Urdu gl
 reads at any size. The banner instead uses the same Latin ransom-note "MURAQQA" lockup every
 video's title card uses, with a red stamp tagline underneath: **"Paper-cut history."** (open to
 a better tagline — this is a first pass).
+
+## Profiles
+
+Ready-to-paste setup for all three accounts. Handle is `@muraqqa` everywhere; if taken on a
+given platform, use `@muraqqa.films` / `@muraqqafilms` there (see Handles above) — don't mix
+`muraqqa` on one platform and a fallback on another.
+
+**Instagram**
+- Username: `muraqqa` (fallback `muraqqa.films`)
+- Name field: `Muraqqa | Paper-cut history`
+- Category: Video Creator
+- Bio:
+  ```
+  Paper-cut history ✂️📜
+  مرقع — stories cut from paper, EN + UR
+  New video every week
+  ```
+- Profile photo: `brand/out/icon.png`
+- Link: YouTube channel URL for now
+- Contact email: muraqqa.films@gmail.com
+
+**TikTok**
+- Username: `@muraqqa` (fallback `@muraqqa.films` / `@muraqqafilms`)
+- Name: Muraqqa
+- Bio (80-char limit): `Paper-cut history ✂️📜 | مرقع | EN + UR | new video weekly`
+- Profile photo: `brand/out/icon.png`
+- Category: Education / History
+- Link: YouTube channel
+
+**YouTube**
+- Channel name: Muraqqa
+- Handle: `@muraqqa` (fallback `@muraqqafilms`)
+- Profile picture: `brand/out/icon.png`
+- Banner: `brand/out/banner.png`
+- Account type: Brand Account (see Accounts above)
+- Description (About tab):
+  ```
+  Muraqqa (مرقع) — an album of cut-and-pasted paintings and calligraphy, bound with
+  decorated borders. Four centuries before video, that was already paper collage.
+
+  Short explainers on places, passes and people along the historic Silk Road and South
+  Asia — told in stop-motion paper-collage animation, researched from primary sources,
+  with every photo's licence credited on screen. In English and Urdu.
+
+  New video every week.
+
+  Business: muraqqa.films@gmail.com
+  ```
+- Channel keywords (settings, not public): history, South Asia, Pakistan, Silk Road, paper
+  collage animation, stop motion, explainer, documentary shorts, Urdu history
+- Default video category: Education
 
 ## Open decisions
 
