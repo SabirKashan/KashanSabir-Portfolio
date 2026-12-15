@@ -5,12 +5,7 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
 
 ## In progress
 
-- **Badshahi Mosque, Lahore** — `scripted`, awaiting approval. Picked 2026-12-15 from a
-  scouted top 10 (39 free Commons images, 2,500-word article). Angle: not the size but what
-  it was used as. Stable, barracks and gun platform under the Sikhs, garrison under the
-  British, handed back in 1856, and repaired in 2008 with sandstone from the original Mughal
-  source near Jaipur. Ties back to Faisal Mosque through King Faisal praying here in 1974.
-  Script and fact-check in `runs/badshahi-mosque/01-script.md`.
+(nothing right now)
 
 ## Scouted, not started
 
@@ -31,6 +26,16 @@ Hooks are from memory and get fact-checked against the article at script time.
   Takht-i-Bahi, Khewra Salt Mine, Karakoram Highway.
 
 ## Rendered, ready to post
+
+- **Badshahi Mosque, Lahore** — `rendered` 2026-12-15. Angle: not the size but what it was
+  used as (stable, barracks, gun platform under the Sikhs, garrison under the British, handed
+  back 1856, 2008 repair still using Jaipur sandstone). ElevenLabs voices as for Khyber (Emma /
+  Elaaf, `eleven_multilingual_v2`, one take per phrase, about 720 credits) through `--vo-dir`.
+  Four cuts: EN 9x16/16x9 at 61.33s, UR 9x16/16x9 at 62.53s, single-language captions each.
+  Commons search was overloaded and then rate-limited the container for about an hour; once
+  it answered, 26 images came back and 6 were dropped by hand as off-topic or misleading
+  (two Faisal Mosque photos on the King Faisal line, Uzbek mosque, Venice pavilion, British
+  Museum, a Buddhist shrine), leaving 20 in `runs/badshahi-mosque/CREDITS.txt`. Not yet posted.
 
 - **Khyber Pass** — `rendered`, made in this pipeline (first topic voiced with ElevenLabs
   instead of Kokoro). Voiceover generated phrase-by-phrase, one take each, no retries: Emma
