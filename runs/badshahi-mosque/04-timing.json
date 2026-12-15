@@ -1,0 +1,94 @@
+{
+  "slug": "badshahi-mosque",
+  "variant": "",
+  "source": "clips",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/badshahi-mosque/03-voice.wav",
+  "duration": 57.336,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "In **1671**, Emperor **Aurangzeb** ordered a mosque facing the Lahore Fort.",
+      "plain": "In 1671, Emperor Aurangzeb ordered a mosque facing the Lahore Fort.",
+      "start": 0,
+      "end": 5.48
+    },
+    {
+      "index": 1,
+      "text": "It took just **two years** to build.",
+      "plain": "It took just two years to build.",
+      "start": 5.66,
+      "end": 7.703
+    },
+    {
+      "index": 2,
+      "text": "For over **three hundred years**, it was the largest mosque in the world.",
+      "plain": "For over three hundred years, it was the largest mosque in the world.",
+      "start": 7.883,
+      "end": 11.97
+    },
+    {
+      "index": 3,
+      "text": "Its courtyard alone can hold **100,000** worshippers.",
+      "plain": "Its courtyard alone can hold 100,000 worshippers.",
+      "start": 12.15,
+      "end": 15.494
+    },
+    {
+      "index": 4,
+      "text": "Then in **1799**, Ranjit Singh's **Sikh** army took Lahore.",
+      "plain": "Then in 1799, Ranjit Singh's Sikh army took Lahore.",
+      "start": 15.674,
+      "end": 20.178
+    },
+    {
+      "index": 5,
+      "text": "The courtyard became a **stable**. The prayer cells became **barracks**.",
+      "plain": "The courtyard became a stable. The prayer cells became barracks.",
+      "start": 20.358,
+      "end": 24.259
+    },
+    {
+      "index": 6,
+      "text": "In **1841**, guns on its **minarets** shelled the fort across the square.",
+      "plain": "In 1841, guns on its minarets shelled the fort across the square.",
+      "start": 24.439,
+      "end": 28.944
+    },
+    {
+      "index": 7,
+      "text": "The **British** kept it as a garrison, and only handed it back in **1856**.",
+      "plain": "The British kept it as a garrison, and only handed it back in 1856.",
+      "start": 29.124,
+      "end": 33.861
+    },
+    {
+      "index": 8,
+      "text": "In **1919**, after the **Amritsar** massacre, Sikhs, Hindus and Muslims protested here together.",
+      "plain": "In 1919, after the Amritsar massacre, Sikhs, Hindus and Muslims protested here together.",
+      "start": 34.041,
+      "end": 41.332
+    },
+    {
+      "index": 9,
+      "text": "In **1974**, thirty-nine heads of state prayed here, among them **King Faisal**.",
+      "plain": "In 1974, thirty-nine heads of state prayed here, among them King Faisal.",
+      "start": 41.512,
+      "end": 47.224
+    },
+    {
+      "index": 10,
+      "text": "Repaired in **2008**, it still used sandstone from the original Mughal source, near **Jaipur**.",
+      "plain": "Repaired in 2008, it still used sandstone from the original Mughal source, near Jaipur.",
+      "start": 47.404,
+      "end": 53.627
+    },
+    {
+      "index": 11,
+      "text": "A stable, a barracks, a gun platform. And still a **mosque**.",
+      "plain": "A stable, a barracks, a gun platform. And still a mosque.",
+      "start": 53.807,
+      "end": 57.336
+    }
+  ]
+}

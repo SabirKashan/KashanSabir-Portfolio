@@ -55,7 +55,15 @@ async function searchCommons(term, limit = 25) {
     // Only standard thumbnail widths are served; anything else returns HTTP 400.
     prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime', iiurlwidth: String(THUMB_WIDTH),
   });
-  const d = await fetchJson(url);
+  // An overloaded Commons answers HTTP 200 with an error body. Without this check every
+  // term reads as "no free images" and the run quietly ships with nothing.
+  let d;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    d = await fetchJson(url);
+    if (!d?.error) break;
+    await new Promise((r) => setTimeout(r, 5000 * (attempt + 1)));
+  }
+  if (d?.error) log.warn(`commons search "${term}": ${d.error.code || 'error'}`);
   return d?.query?.pages ?? [];
 }
 
