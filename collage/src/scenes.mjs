@@ -43,27 +43,27 @@ function squareH(tokens, aspect, w) {
  * `frame` is the cut: 'wide' sits the subject in the page, 'close' fills it. Cutting
  * between the two on the same subject is what makes a hard cut read as a new shot.
  */
-function fitPhoto(tokens, aspect, isTitle, titleLines, r, frame, subs) {
+function fitPhoto(tokens, aspect, isTitle, titleLines, r, frame, subs, imgAspect) {
   const band = captionBand(tokens, aspect, subs);
-  const bottom = band.top - 0.035;
+  const bottom = band.top - 0.045;
   const top = aspect === '16x9'
-    ? (isTitle ? 0.30 : 0.10)
-    : (isTitle ? 0.10 + titleLines * 0.095 + 0.07 : 0.095);
+    ? (isTitle ? 0.30 : 0.08)
+    : (isTitle ? 0.10 + titleLines * 0.095 + 0.07 : 0.08);
   const availH = Math.max(0.18, bottom - top);
   const close = frame === 'close' && !isTitle;
+  const d = tokens.canvas.aspects[aspect];
 
-  /* The two framings are different shapes, not just different sizes. A tall scrap crops a
-     landscape source hard on the sides — which is how a close shot ends up showing empty
-     sky instead of its subject — so the close shot is a wide scrap that barely crops. */
-  const ratio = close ? 0.80 : 1.18;                    // height / width
-  const maxW = close ? (aspect === '16x9' ? 0.48 : 0.72)
-                     : (aspect === '16x9' ? 0.42 : 0.66);
-  let h = availH * (isTitle ? 0.80 : 0.99);
-  let w = h / ratio;
-  if (w > maxW) { w = maxW; h = w * ratio; }
-  w *= 0.96 + (r ? r() * 0.06 : 0.02);
-  h = w * ratio;
-  if (h > availH * 0.99) { h = availH * 0.99; w = h / ratio; }
+  /* The scrap takes the photograph's own shape, clamped so a panorama or a tall statue
+     still reads as a print. A fixed scrap shape cropped every landscape photo to a sliver
+     in 9:16 and every portrait one to a band in 16:9. Width and height here are fractions
+     of the frame, so the pixel shape is converted through the canvas size. */
+  const px = Math.min(1.40, Math.max(0.62, imgAspect || 0.75));      // height / width, pixels
+  const ratio = px * d.w / d.h;                                       // height / width, fractions
+  const maxW = aspect === '16x9' ? 0.64 : 0.88;
+  const fillH = isTitle ? 0.86 : (close ? 1.0 : 0.92);
+  let w = maxW * (close ? 1.0 : 0.94);
+  let h = w * ratio;
+  if (h > availH * fillH) { h = availH * fillH; w = h / ratio; }
   return { at: { x: 0.5, y: top + availH / 2 }, size: { w, h } };
 }
 
@@ -341,13 +341,16 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, flagImag
     const side = i % 2 === 0 ? -1 : 1;
 
     // --- background decoration (behind everything) ---
-    const cw = 0.80 + jit(r, 0.08);
+    /* Centred behind the photo and nudged to one side, so a crescent of colour shows
+       past one edge. Sized to stay inside the frame: an off-canvas circle read as a mistake. */
+    const cw = 0.72;
+    const band9 = captionBand(tokens, '9x16', subs), band16 = captionBand(tokens, '16x9', subs);
     layers.push({
       type: 'circle', id: `c${i}`, z: 2, color: accent, ...arrive('pop', 0.02),
-      at: { x: 0.5 + side * (0.20 + jit(r, 0.05)), y: 0.44 + jit(r, 0.05) },
+      at: { x: 0.5 + side * 0.12, y: (0.08 + band9.top - 0.045) / 2 },
       size: { w: cw, h: squareH(tokens, '9x16', cw) },
-      at16x9: { x: 0.5 + side * 0.22, y: 0.46 },
-      size16x9: { w: 0.46, h: squareH(tokens, '16x9', 0.46) },
+      at16x9: { x: 0.5 + side * 0.16, y: (0.08 + band16.top - 0.045) / 2 },
+      size16x9: { w: 0.40, h: squareH(tokens, '16x9', 0.40) },
     });
 
     // Two decorations that trade places mid-shot: the first leaves as the second lands,
@@ -402,16 +405,18 @@ export function composeScenes({ slug, title, subtitle, phrases, assets, flagImag
     // --- the photo ---
     if (asset) {
       const titleLines = isTitle ? splitTitle(title).length : 0;
-      const f9 = fitPhoto(tokens, '9x16', isTitle, titleLines, r, frame, subs);
-      const f16 = fitPhoto(tokens, '16x9', isTitle, titleLines, null, frame, subs);
+      const imgAspect = asset.width && asset.height ? asset.height / asset.width : null;
+      const f9 = fitPhoto(tokens, '9x16', isTitle, titleLines, r, frame, subs, imgAspect);
+      const f16 = fitPhoto(tokens, '16x9', isTitle, titleLines, null, frame, subs, imgAspect);
       layers.push({
         type: 'photo', id: `p${i}`, z: 10, src: webPath(asset.localCutout || asset.local),
         mask: asset.cutout === 'auto' ? 'none' : 'torn',
-        rot: jit(r, 3.5), ...arrive(pick(r, ['drop', 'slideL', 'slideR']), 0.12),
+        rot: jit(r, 1.2), ...arrive(pick(r, ['drop', 'slideL', 'slideR']), 0.12),
         // the close shot crops in; both framings sit the crop on the subject, not the centre
-        zoom: frame === 'close' && !isTitle ? 1.55 : 1, focus: 'auto',
-        at: { x: 0.5 + jit(r, 0.04), y: f9.at.y }, size: f9.size,
-        at16x9: { x: 0.5 + jit(r, 0.05), y: f16.at.y }, size16x9: f16.size,
+        zoom: frame === 'close' && !isTitle ? 1.35 : 1, focus: 'auto',
+        // centred on the page in both aspects: the frame is the composition, not a jitter
+        at: { x: 0.5, y: f9.at.y }, size: f9.size,
+        at16x9: { x: 0.5, y: f16.at.y }, size16x9: f16.size,
       });
       // stick it over a corner of the photo, where real masking tape would go
       const corner = r() < 0.5 ? -1 : 1;
