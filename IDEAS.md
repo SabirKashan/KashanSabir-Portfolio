@@ -11,7 +11,6 @@ Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `a
 
 Scouted 2026-12-15 with `collage scout`; all strong on both article depth and free images.
 Hooks are from memory and get fact-checked against the article at script time.
-- **Mehrgarh** — far older than Mohenjo-daro; early evidence of drilled teeth.
 - **Zamzama ("Kim's Gun")** — "whoever holds Zamzama holds Punjab". Watch-for: the Zamzam
   well will pollute image search, needs exclude terms.
 - **Ranikot Fort** — "Great Wall of Sindh", builder and date unknown.
@@ -26,6 +25,12 @@ Hooks are from memory and get fact-checked against the article at script time.
 
 ## Rendered, ready to post
 
+- **Mehrgarh** — `rendered` 2026-12-16. Angle: re-dated in 2025 (tooth-enamel radiocarbon moved
+  its start from about 8000 BC to about 5200 BC), with the 2006 drilled-teeth story as the setup.
+  ElevenLabs Emma (v2) / Elaaf (eleven_v3, chosen after Harappa's Urdu sounded machine-read),
+  one continuous take per language cut at the pauses, Urdu numbers sent as words, 987 credits.
+  Four cuts: EN 9x16/16x9 at 63.2s, UR 9x16/16x9 at 78.3s, single-language captions. Search
+  brought many off-topic images; 13 dropped by hand, 13 added from Category:Mehrgarh, 23 kept.
 - **Harappa** — `rendered` 2026-12-15. Angle: what happened after it was found (mounds in
   good condition in 1856, dug up for railway ballast within a few years, about 100 miles of
   the Lahore to Multan line by Cunningham's estimate; 2005 amusement-park plan dropped).
