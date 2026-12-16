@@ -3,6 +3,10 @@
 Backlog of topics for Muraqqa. Status markers: `candidate` → `scripted` → `assets` →
 `rendered`. Add a line whenever a topic comes up; nothing here commits to making it.
 
+The user keeps a plain-text copy on their Mac: `~/Documents/Muraqqa/Ideas.txt`. Keep it in
+step with this file: every new idea goes into both, and a made video moves to "MADE" there.
+New ideas the user types under "NEW IDEAS" in that file should be brought back here.
+
 ## In progress
 
 (nothing right now)
