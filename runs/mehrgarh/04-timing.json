@@ -1,0 +1,94 @@
+{
+  "slug": "mehrgarh",
+  "variant": "",
+  "source": "clips",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/mehrgarh/03-voice.wav",
+  "duration": 59.201,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "Near the Bolan Pass in Balochistan lies **Mehrgarh**, one of the earliest farming sites in South Asia.",
+      "plain": "Near the Bolan Pass in Balochistan lies Mehrgarh, one of the earliest farming sites in South Asia.",
+      "start": 0,
+      "end": 5.939
+    },
+    {
+      "index": 1,
+      "text": "French archaeologists Jean-François and Catherine Jarrige found it in **1974**.",
+      "plain": "French archaeologists Jean-François and Catherine Jarrige found it in 1974.",
+      "start": 6.119,
+      "end": 12.476
+    },
+    {
+      "index": 2,
+      "text": "Its first farmers grew **wheat** and barley, and herded sheep, goats and cattle.",
+      "plain": "Its first farmers grew wheat and barley, and herded sheep, goats and cattle.",
+      "start": 12.656,
+      "end": 17.576
+    },
+    {
+      "index": 3,
+      "text": "They lived in mud brick houses and stored their grain in **granaries**.",
+      "plain": "They lived in mud brick houses and stored their grain in granaries.",
+      "start": 17.756,
+      "end": 21.756
+    },
+    {
+      "index": 4,
+      "text": "**Lapis lazuli** reached them from as far away as Badakhshan.",
+      "plain": "Lapis lazuli reached them from as far away as Badakhshan.",
+      "start": 21.936,
+      "end": 25.956
+    },
+    {
+      "index": 5,
+      "text": "Later, it made the earliest known **pottery** in Pakistan.",
+      "plain": "Later, it made the earliest known pottery in Pakistan.",
+      "start": 26.136,
+      "end": 29.768
+    },
+    {
+      "index": 6,
+      "text": "In **2006**, the journal Nature reported drilled teeth from nine adults here.",
+      "plain": "In 2006, the journal Nature reported drilled teeth from nine adults here.",
+      "start": 29.948,
+      "end": 35.682
+    },
+    {
+      "index": 7,
+      "text": "It was called the oldest evidence of drilling a living person's **teeth**.",
+      "plain": "It was called the oldest evidence of drilling a living person's teeth.",
+      "start": 35.862,
+      "end": 39.64
+    },
+    {
+      "index": 8,
+      "text": "For decades, Mehrgarh was dated to around **8000 BC**.",
+      "plain": "For decades, Mehrgarh was dated to around 8000 BC.",
+      "start": 39.82,
+      "end": 43.707
+    },
+    {
+      "index": 9,
+      "text": "Then in **2025**, new radiocarbon dates from tooth enamel moved its start to about 5200 BC.",
+      "plain": "Then in 2025, new radiocarbon dates from tooth enamel moved its start to about 5200 BC.",
+      "start": 43.887,
+      "end": 51.543
+    },
+    {
+      "index": 10,
+      "text": "That is nearly **three thousand** years younger.",
+      "plain": "That is nearly three thousand years younger.",
+      "start": 51.723,
+      "end": 54.473
+    },
+    {
+      "index": 11,
+      "text": "Still among South Asia's first farmers. Just **younger** than we thought.",
+      "plain": "Still among South Asia's first farmers. Just younger than we thought.",
+      "start": 54.653,
+      "end": 59.201
+    }
+  ]
+}
