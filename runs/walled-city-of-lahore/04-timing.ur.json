@@ -1,0 +1,94 @@
+{
+  "slug": "walled-city-of-lahore",
+  "variant": "ur",
+  "source": "clips",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/walled-city-of-lahore/03-voice.ur.wav",
+  "duration": 76.976,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "Androon Lahore, the **Walled City**, is the old heart of Lahore.",
+      "plain": "Androon Lahore, the Walled City, is the old heart of Lahore.",
+      "start": 0,
+      "end": 4.705
+    },
+    {
+      "index": 1,
+      "text": "In **1584**, Emperor Akbar moved his capital here and rebuilt its walls.",
+      "plain": "In 1584, Emperor Akbar moved his capital here and rebuilt its walls.",
+      "start": 4.885,
+      "end": 13.375
+    },
+    {
+      "index": 2,
+      "text": "Its gates date from around this time. There were **thirteen** of them.",
+      "plain": "Its gates date from around this time. There were thirteen of them.",
+      "start": 13.555,
+      "end": 19.115
+    },
+    {
+      "index": 3,
+      "text": "Inside, the Mughals built the **Wazir Khan Mosque**, the most ornately decorated of their mosques.",
+      "plain": "Inside, the Mughals built the Wazir Khan Mosque, the most ornately decorated of their mosques.",
+      "start": 19.295,
+      "end": 25.889
+    },
+    {
+      "index": 4,
+      "text": "In **1812**, under Ranjit Singh, the Sikhs added a second circuit of walls.",
+      "plain": "In 1812, under Ranjit Singh, the Sikhs added a second circuit of walls.",
+      "start": 26.069,
+      "end": 32.179
+    },
+    {
+      "index": 5,
+      "text": "Then came **1857**. The British destroyed the walls, and all but one of the **gates**.",
+      "plain": "Then came 1857. The British destroyed the walls, and all but one of the gates.",
+      "start": 32.359,
+      "end": 39.158
+    },
+    {
+      "index": 6,
+      "text": "Only some were rebuilt. Delhi Gate and **Lohari Gate** got an elaborate style.",
+      "plain": "Only some were rebuilt. Delhi Gate and Lohari Gate got an elaborate style.",
+      "start": 39.338,
+      "end": 45.877
+    },
+    {
+      "index": 7,
+      "text": "Shah Alami Gate was rebuilt too, then destroyed again in the **riots** of Partition.",
+      "plain": "Shah Alami Gate was rebuilt too, then destroyed again in the riots of Partition.",
+      "start": 46.057,
+      "end": 52.003
+    },
+    {
+      "index": 8,
+      "text": "Today, about **200,000** people live inside, on 256 hectares.",
+      "plain": "Today, about 200,000 people live inside, on 256 hectares.",
+      "start": 52.183,
+      "end": 56.875
+    },
+    {
+      "index": 9,
+      "text": "In **2012**, work began to restore the **Royal Passage**, from Delhi Gate to Wazir Khan Mosque.",
+      "plain": "In 2012, work began to restore the Royal Passage, from Delhi Gate to Wazir Khan Mosque.",
+      "start": 57.055,
+      "end": 64.935
+    },
+    {
+      "index": 10,
+      "text": "Illegal shops came down, and the tangled **power lines** went underground.",
+      "plain": "Illegal shops came down, and the tangled power lines went underground.",
+      "start": 65.115,
+      "end": 71.3
+    },
+    {
+      "index": 11,
+      "text": "Thirteen gates. One survived. And the city inside is still **lived in**.",
+      "plain": "Thirteen gates. One survived. And the city inside is still lived in.",
+      "start": 71.48,
+      "end": 76.976
+    }
+  ]
+}
