@@ -9,7 +9,9 @@ New ideas the user types under "NEW IDEAS" in that file should be brought back h
 
 ## In progress
 
-(nothing right now)
+- **Takht-i-Bahi** — `scripted` 2026-12-16, waiting for script approval. Angle: survival; the
+  Huns destroyed most of Gandhara's monasteries, this one was damaged but stayed in use until
+  the 7th century. UNESCO: "exceptionally well-preserved".
 
 ## Scouted, not started
 
@@ -25,7 +27,7 @@ Hooks are from memory and get fact-checked against the article at script time.
 - **Hiran Minar** — Jahangir's tower for his pet antelope.
 - Also strong: Lahore Fort, Tomb of Jahangir, Derawar Fort, Wazir Khan Mosque (overlaps
   Androon Lahore). Not yet scoutable (Commons search was overloaded): Taxila, Rohtas Fort,
-  Takht-i-Bahi, Khewra Salt Mine, Karakoram Highway.
+  Khewra Salt Mine, Karakoram Highway.
 
 ## Rendered, ready to post
 
