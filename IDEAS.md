@@ -9,9 +9,7 @@ New ideas the user types under "NEW IDEAS" in that file should be brought back h
 
 ## In progress
 
-- **Takht-i-Bahi** — `scripted` 2026-12-16, waiting for script approval. Angle: survival; the
-  Huns destroyed most of Gandhara's monasteries, this one was damaged but stayed in use until
-  the 7th century. UNESCO: "exceptionally well-preserved".
+(nothing right now)
 
 ## Scouted, not started
 
@@ -31,6 +29,12 @@ Hooks are from memory and get fact-checked against the article at script time.
 
 ## Rendered, ready to post
 
+- **Takht-i-Bahi** — `rendered` 2026-12-16. Angle: survival; the Huns destroyed most of
+  Gandhara's monasteries, this one was damaged but stayed in use until the 7th century; UNESCO:
+  "exceptionally well-preserved". ElevenLabs Emma (v2) / Elaaf (eleven_v3), one take per
+  language, 1,054 credits; the last three Urdu lines cut by hand (pauses at full stops inside
+  lines). Four cuts: EN 9x16/16x9 at 67.9s, UR 9x16/16x9 at 82.2s, single-language captions.
+  19 photos kept, 6 off-topic dropped; Commons category not browsed (rate-limited).
 - **Androon Lahore (Walled City of Lahore)** — `rendered` 2026-12-16. Angle: the thirteen gates
   (Akbar's walls from 1584, pulled down by the British after 1857 with all gates but one, a few
   rebuilt; Shah Alami lost again in the Partition riots; Royal Trail restoration from 2012).
