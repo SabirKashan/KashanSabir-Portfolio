@@ -1,0 +1,43 @@
+MURAQQA IDEA: Mehrgarh
+Status: rendered, ready to post (2026-12-16). EN 63.2s, UR 78.3s, 9:16 and 16:9. Not yet posted.
+
+Brief
+/collage Mehrgarh. A Vox-style paper-collage explainer, English and Urdu, 9:16 and 16:9.
+
+Angle
+Mehrgarh, near the Bolan Pass in Balochistan, was famous for decades as South Asia's first
+farming village, dated to around 8000 BC. In 2025, new radiocarbon dates on tooth enamel
+moved its start to about 5200 BC. It is still one of the earliest farming sites in South
+Asia, just nearly three thousand years younger than the textbooks said. The 2006 drilled
+teeth story (Nature) leads into the twist, because teeth are what re-dated the site.
+
+Source
+Wikipedia, "Mehrgarh" (CC BY-SA 4.0). Every claim is checked against it in the fact-check
+table in runs/mehrgarh/01-script.md.
+
+Script (English, 12 phrases, 138 words)
+1. Near the Bolan Pass in Balochistan lies Mehrgarh, one of the earliest farming sites in South Asia.
+2. French archaeologists Jean-François and Catherine Jarrige found it in 1974.
+3. Its first farmers grew wheat and barley, and herded sheep, goats and cattle.
+4. They lived in mud brick houses and stored their grain in granaries.
+5. Lapis lazuli reached them from as far away as Badakhshan.
+6. Later, it made the earliest known pottery in Pakistan.
+7. In 2006, the journal Nature reported drilled teeth from nine adults here.
+8. It was called the oldest evidence of drilling a living person's teeth.
+9. For decades, Mehrgarh was dated to around 8000 BC.
+10. Then in 2025, new radiocarbon dates from tooth enamel moved its start to about 5200 BC.
+11. That is nearly three thousand years younger.
+12. Still among South Asia's first farmers. Just younger than we thought.
+
+Voice
+ElevenLabs, one take per language, each read as one continuous take and cut at the pauses.
+English: Emma (f1K8uOKtx0TAmtXBiLqx), eleven_multilingual_v2.
+Urdu: Elaaf, Documentary & Narrator (zrZlxsY1nfEVjan39rYm), eleven_v3 (chosen for this
+video to make the Urdu sound less machine-read). Numbers sent as Urdu words.
+
+Captions
+English captions on the English cut only, Urdu captions on the Urdu cut only.
+
+Photos
+Public domain and CC only, mostly from Wikimedia Commons' Mehrgarh category. Hand-checked:
+off-topic pictures (European granaries, mountains named "Molar Tooth", a map) removed.
