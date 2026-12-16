@@ -29,6 +29,14 @@ Hooks are from memory and get fact-checked against the article at script time.
 
 ## Rendered, ready to post
 
+- **Androon Lahore (Walled City of Lahore)** — `rendered` 2026-12-16. Angle: the thirteen gates
+  (Akbar's walls from 1584, pulled down by the British after 1857 with all gates but one, a few
+  rebuilt; Shah Alami lost again in the Partition riots; Royal Trail restoration from 2012).
+  ElevenLabs Emma (v2) / Elaaf (eleven_v3), one take per language cut at the pauses, 1,020
+  credits. Four cuts: EN 9x16/16x9 at 72.2s, UR 9x16/16x9 at 81.0s, single-language captions.
+  First video with the centred photo layout. 13 off-topic images dropped by hand (Kowloon
+  Walled City, a roller coaster, other royal passages, Multan's Lohari Gate), 5 added from
+  Category:Wazir Khan Mosque, 23 kept.
 - **Mehrgarh** — `rendered` 2026-12-16. Angle: re-dated in 2025 (tooth-enamel radiocarbon moved
   its start from about 8000 BC to about 5200 BC), with the 2006 drilled-teeth story as the setup.
   ElevenLabs Emma (v2) / Elaaf (eleven_v3, chosen after Harappa's Urdu sounded machine-read),
@@ -91,10 +99,7 @@ Hooks are from memory and get fact-checked against the article at script time.
 
 ## Written, not started
 
-- **Androon Lahore (Walled City of Lahore)** — prompt written in chat. Coverage is uneven
-  across the thirteen gates; Wazir Khan Mosque and the Shahi Hammam are well documented
-  thanks to the Aga Khan restoration, several gates are not. Rule in the prompt: cut a gate
-  from the script rather than illustrate it generically.
+(nothing right now)
 
 ## Made elsewhere
 
