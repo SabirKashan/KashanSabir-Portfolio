@@ -1,0 +1,94 @@
+{
+  "slug": "takht-i-bahi",
+  "variant": "",
+  "source": "clips",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/takht-i-bahi/03-voice.wav",
+  "duration": 63.868,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "On a hilltop near Mardan stands **Takht-i-Bahi**, a Buddhist monastery nearly two thousand years old.",
+      "plain": "On a hilltop near Mardan stands Takht-i-Bahi, a Buddhist monastery nearly two thousand years old.",
+      "start": 0,
+      "end": 6.163
+    },
+    {
+      "index": 1,
+      "text": "Its name may mean \"throne of the **water spring**\", for two springs on the hill.",
+      "plain": "Its name may mean \"throne of the water spring\", for two springs on the hill.",
+      "start": 6.343,
+      "end": 10.531
+    },
+    {
+      "index": 2,
+      "text": "It was founded in the early first century, when this land was **Gandhara**.",
+      "plain": "It was founded in the early first century, when this land was Gandhara.",
+      "start": 10.711,
+      "end": 14.771
+    },
+    {
+      "index": 3,
+      "text": "An inscription found here names **Gondophares**, an Indo-Parthian king.",
+      "plain": "An inscription found here names Gondophares, an Indo-Parthian king.",
+      "start": 14.951,
+      "end": 19.747
+    },
+    {
+      "index": 4,
+      "text": "Then came the **Kushan** kings, and for four centuries the monks kept building.",
+      "plain": "Then came the Kushan kings, and for four centuries the monks kept building.",
+      "start": 19.927,
+      "end": 24.335
+    },
+    {
+      "index": 5,
+      "text": "A **Stupa Court**, rows of monks' cells, assembly halls and a dining area.",
+      "plain": "A Stupa Court, rows of monks' cells, assembly halls and a dining area.",
+      "start": 24.515,
+      "end": 29.91
+    },
+    {
+      "index": 6,
+      "text": "And small, dark cells with low openings, perhaps for **meditation**.",
+      "plain": "And small, dark cells with low openings, perhaps for meditation.",
+      "start": 30.09,
+      "end": 33.963
+    },
+    {
+      "index": 7,
+      "text": "A stair step from here, now in the **British Museum**, shows devotees in Greek-style dress.",
+      "plain": "A stair step from here, now in the British Museum, shows devotees in Greek-style dress.",
+      "start": 34.143,
+      "end": 39.637
+    },
+    {
+      "index": 8,
+      "text": "In the fifth century the **Huns** came, and destroyed most of Gandhara's monasteries.",
+      "plain": "In the fifth century the Huns came, and destroyed most of Gandhara's monasteries.",
+      "start": 39.817,
+      "end": 44.371
+    },
+    {
+      "index": 9,
+      "text": "Takht-i-Bahi was damaged too. But it stayed in use until the **seventh century**.",
+      "plain": "Takht-i-Bahi was damaged too. But it stayed in use until the seventh century.",
+      "start": 44.551,
+      "end": 50.576
+    },
+    {
+      "index": 10,
+      "text": "In **1836** a French officer recorded the ruins. Digging began in 1864.",
+      "plain": "In 1836 a French officer recorded the ruins. Digging began in 1864.",
+      "start": 50.756,
+      "end": 57.473
+    },
+    {
+      "index": 11,
+      "text": "In **1980** UNESCO made it a World Heritage Site: \"exceptionally **well-preserved**\".",
+      "plain": "In 1980 UNESCO made it a World Heritage Site: \"exceptionally well-preserved\".",
+      "start": 57.653,
+      "end": 63.868
+    }
+  ]
+}
