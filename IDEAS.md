@@ -9,7 +9,9 @@ New ideas the user types under "NEW IDEAS" in that file should be brought back h
 
 ## In progress
 
-(nothing right now)
+- **Muraqqa, the name (brand video)** — `scripted` 2026-12-17, waiting for script approval.
+  What a muraqqa was (old pages cut out, trimmed, pasted into a new album with new borders),
+  ending on Chughtai's 1928 revival and the channel speaking for itself.
 
 ## Scouted, not started
 
