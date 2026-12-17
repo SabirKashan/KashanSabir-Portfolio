@@ -9,9 +9,7 @@ New ideas the user types under "NEW IDEAS" in that file should be brought back h
 
 ## In progress
 
-- **Muraqqa, the name (brand video)** — `scripted` 2026-12-17, waiting for script approval.
-  What a muraqqa was (old pages cut out, trimmed, pasted into a new album with new borders),
-  ending on Chughtai's 1928 revival and the channel speaking for itself.
+_Nothing in progress._
 
 ## Scouted, not started
 
@@ -30,6 +28,14 @@ Hooks are from memory and get fact-checked against the article at script time.
   Khewra Salt Mine, Karakoram Highway.
 
 ## Rendered, ready to post
+
+- **Muraqqa, the name (brand video)** — `rendered` 2026-12-17. What a muraqqa was (Arabic
+  "patched"; pages cut from old books, trimmed, re-bordered, verse set facing image), the
+  album's spread across Persia, the Ottomans and Mughal India, ending on Chughtai's 1928
+  Muraqqa-i Chughtai. ElevenLabs Emma (v2) / Elaaf (eleven_v3), one take per language, about
+  1,131 credits, both takes split cleanly. Four cuts: EN 9x16/16x9 at 74.5s, UR 9x16/16x9 at
+  88.3s, single-language captions. 18 album pages kept, all PD/CC0; no free Chughtai image,
+  so calligraphy pages sit on the 1928 line. Suggested as the pinned post on every profile.
 
 - **Takht-i-Bahi** — `rendered` 2026-12-16. Angle: survival; the Huns destroyed most of
   Gandhara's monasteries, this one was damaged but stayed in use until the 7th century; UNESCO:
