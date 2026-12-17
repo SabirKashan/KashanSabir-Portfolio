@@ -1,0 +1,94 @@
+{
+  "slug": "muraqqa",
+  "variant": "",
+  "source": "clips",
+  "gap": 0.18,
+  "audio": "/home/user/KashanSabir-Portfolio/runs/muraqqa/03-voice.wav",
+  "duration": 70.527,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "**Muraqqa** is an Arabic word. It means \"**patched**\".",
+      "plain": "Muraqqa is an Arabic word. It means \"patched\".",
+      "start": 0,
+      "end": 3.301
+    },
+    {
+      "index": 1,
+      "text": "In the Islamic world, it named an **album**: calligraphy and paintings, gathered from different times and places.",
+      "plain": "In the Islamic world, it named an album: calligraphy and paintings, gathered from different times and places.",
+      "start": 3.481,
+      "end": 10.957
+    },
+    {
+      "index": 2,
+      "text": "The first albums held only **calligraphy**. Then, in early fifteenth-century Herat, painting moved in.",
+      "plain": "The first albums held only calligraphy. Then, in early fifteenth-century Herat, painting moved in.",
+      "start": 11.137,
+      "end": 18.368
+    },
+    {
+      "index": 3,
+      "text": "Old books were broken up, and their finest pages **cut out** for albums.",
+      "plain": "Old books were broken up, and their finest pages cut out for albums.",
+      "start": 18.548,
+      "end": 23.026
+    },
+    {
+      "index": 4,
+      "text": "Each piece was **trimmed**, mounted on a standard page, and given a new border.",
+      "plain": "Each piece was trimmed, mounted on a standard page, and given a new border.",
+      "start": 23.206,
+      "end": 28.093
+    },
+    {
+      "index": 5,
+      "text": "Verse was set to face an image, and the **compiler**'s art was in the matching.",
+      "plain": "Verse was set to face an image, and the compiler's art was in the matching.",
+      "start": 28.273,
+      "end": 32.931
+    },
+    {
+      "index": 6,
+      "text": "By the late sixteenth century, the album ruled painting in **Persia**, the Ottoman Empire and Mughal India.",
+      "plain": "By the late sixteenth century, the album ruled painting in Persia, the Ottoman Empire and Mughal India.",
+      "start": 33.111,
+      "end": 39.82
+    },
+    {
+      "index": 7,
+      "text": "In Istanbul, artists even cut coloured **paper**, and pasted it together into pictures.",
+      "plain": "In Istanbul, artists even cut coloured paper, and pasted it together into pictures.",
+      "start": 40,
+      "end": 45.937
+    },
+    {
+      "index": 8,
+      "text": "Akbar kept an album of his courtiers' **portraits**, and looked at it when discussing appointments.",
+      "plain": "Akbar kept an album of his courtiers' portraits, and looked at it when discussing appointments.",
+      "start": 46.117,
+      "end": 51.735
+    },
+    {
+      "index": 9,
+      "text": "Albums were split up again. Many pages of the **Shah Jahan Album** are now in New York.",
+      "plain": "Albums were split up again. Many pages of the Shah Jahan Album are now in New York.",
+      "start": 51.915,
+      "end": 57.754
+    },
+    {
+      "index": 10,
+      "text": "In **1928**, the painter Abdur Rahman Chughtai revived the form, with Muraqqa-i Chughtai.",
+      "plain": "In 1928, the painter Abdur Rahman Chughtai revived the form, with Muraqqa-i Chughtai.",
+      "start": 57.934,
+      "end": 64.893
+    },
+    {
+      "index": 11,
+      "text": "Pieces from different times, cut, pasted, and made to sit together. That is **Muraqqa**.",
+      "plain": "Pieces from different times, cut, pasted, and made to sit together. That is Muraqqa.",
+      "start": 65.073,
+      "end": 70.527
+    }
+  ]
+}
