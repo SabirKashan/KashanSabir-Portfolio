@@ -1,0 +1,621 @@
+{
+  "slug": "muraqqa",
+  "fetchedAt": "2026-12-17T07:26:49.487Z",
+  "allowlist": [
+    "CC0-1.0",
+    "Public domain",
+    "CC BY-SA",
+    "CC BY"
+  ],
+  "countries": [
+    "Iran",
+    "India"
+  ],
+  "chosen": [
+    {
+      "title": "Muraqqa-e Golshan (Page 139).jpg",
+      "pageid": 97298090,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Muraqqa-e_Golshan_(Page_139).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Muraqqa-e_Golshan_%28Page_139%29.jpg/1280px-Muraqqa-e_Golshan_%28Page_139%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Muraqqa-e_Golshan_%28Page_139%29.jpg",
+      "width": 1280,
+      "height": 1895,
+      "mime": "image/jpeg",
+      "author": "Unknown artist Unknown artist",
+      "credit": "‏‫شاهکارهای نگارگری ایران . ترجمهٔ کلود کرباسی، ماری پرهیزگاری، پیام پریشان‌زاده. تهران‏‫: وزارت فرهنگ و ارشاد اسلامی، مؤسسه توسعه هنرهای تجسمی‏‫: موزه هنرهای معاصر تهران‏‫، ۱۳۸۹. ISBN 978-600-91382-2-7",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Iran muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/02-Muraqqa-e_Golshan_Page_139_.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Muraqqa-e Golshan (Page 150).jpg",
+      "pageid": 97298179,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Muraqqa-e_Golshan_(Page_150).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Muraqqa-e_Golshan_%28Page_150%29.jpg/1280px-Muraqqa-e_Golshan_%28Page_150%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Muraqqa-e_Golshan_%28Page_150%29.jpg",
+      "width": 1280,
+      "height": 1965,
+      "mime": "image/jpeg",
+      "author": "Unknown artist Unknown artist",
+      "credit": "‏‫شاهکارهای نگارگری ایران . ترجمهٔ کلود کرباسی، ماری پرهیزگاری، پیام پریشان‌زاده. تهران‏‫: وزارت فرهنگ و ارشاد اسلامی، مؤسسه توسعه هنرهای تجسمی‏‫: موزه هنرهای معاصر تهران‏‫، ۱۳۸۹. ISBN 978-600-91382-2-7",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Iran muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/03-Muraqqa-e_Golshan_Page_150_.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Muraqqa-e Golshan (Page 151).jpg",
+      "pageid": 97298259,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Muraqqa-e_Golshan_(Page_151).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Muraqqa-e_Golshan_%28Page_151%29.jpg/1280px-Muraqqa-e_Golshan_%28Page_151%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Muraqqa-e_Golshan_%28Page_151%29.jpg",
+      "width": 1280,
+      "height": 1897,
+      "mime": "image/jpeg",
+      "author": "Abd al-Samad",
+      "credit": "‏‫شاهکارهای نگارگری ایران . ترجمهٔ کلود کرباسی، ماری پرهیزگاری، پیام پریشان‌زاده. تهران‏‫: وزارت فرهنگ و ارشاد اسلامی، مؤسسه توسعه هنرهای تجسمی‏‫: موزه هنرهای معاصر تهران‏‫، ۱۳۸۹. ISBN 978-600-91382-2-7",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Iran muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/04-Muraqqa-e_Golshan_Page_151_.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Nader Shah Afshar and his court, India or Iran, 18th century.jpg",
+      "pageid": 110083559,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Nader_Shah_Afshar_and_his_court,_India_or_Iran,_18th_century.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Nader_Shah_Afshar_and_his_court%2C_India_or_Iran%2C_18th_century.jpg/1280px-Nader_Shah_Afshar_and_his_court%2C_India_or_Iran%2C_18th_century.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Nader_Shah_Afshar_and_his_court%2C_India_or_Iran%2C_18th_century.jpg",
+      "width": 1280,
+      "height": 1787,
+      "mime": "image/jpeg",
+      "author": "Christies.com",
+      "credit": "https://www.christies.com/lot/lot-5550995",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Ottoman Empire India muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/05-Nader_Shah_Afshar_and_his_court_India_or_Iran_18.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Illustration of the life of Shah Jahan entering his palace in Burhanpur. A Page of the Royal Padshahnamah from the St Petersbourg Muraqqa’ (Millon & Associés, 3 Dec. 2019, lot 366).jpg",
+      "pageid": 117564279,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Illustration_of_the_life_of_Shah_Jahan_entering_his_palace_in_Burhanpur._A_Page_of_the_Royal_Padshahnamah_from_the_St_Petersbourg_Muraqqa%E2%80%99_(Millon_%26_Associ%C3%A9s,_3_Dec._2019,_lot_366).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Illustration_of_the_life_of_Shah_Jahan_entering_his_palace_in_Burhanpur._A_Page_of_the_Royal_Padshahnamah_from_the_St_Petersbourg_Muraqqa%E2%80%99_%28Millon_%26_Associ%C3%A9s%2C_3_Dec._2019%2C_lot_366%29.jpg/1280px-thumbnail.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Illustration_of_the_life_of_Shah_Jahan_entering_his_palace_in_Burhanpur._A_Page_of_the_Royal_Padshahnamah_from_the_St_Petersbourg_Muraqqa%E2%80%99_%28Millon_%26_Associ%C3%A9s%2C_3_Dec._2019%2C_lot_366%29.jpg",
+      "width": 1280,
+      "height": 1920,
+      "mime": "image/jpeg",
+      "author": "'Abid",
+      "credit": "https://isabelle-imbert.com/work/royal-padshahnamah-stpetersbourg-muraqqa-millon-3-dec-2019/",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Mughal India India muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/08-Illustration_of_the_life_of_Shah_Jahan_entering_.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Leaf from the Muraqqa Gulshan (NAMA 48-12.1v).jpg",
+      "pageid": 117665869,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Leaf_from_the_Muraqqa_Gulshan_(NAMA_48-12.1v).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Leaf_from_the_Muraqqa_Gulshan_%28NAMA_48-12.1v%29.jpg/1280px-Leaf_from_the_Muraqqa_Gulshan_%28NAMA_48-12.1v%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Leaf_from_the_Muraqqa_Gulshan_%28NAMA_48-12.1v%29.jpg",
+      "width": 1280,
+      "height": 2023,
+      "mime": "image/jpeg",
+      "author": "Aqa Reza Heravi",
+      "credit": "Google Arts & Culture — leaf-from-the-muraqqa-gulshan-salim-quli/gAH3KWLvQcDHzg",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Mughal India India muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/09-Leaf_from_the_Muraqqa_Gulshan_NAMA_48-12.1v_.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Muraqqa' (album) Of Portraits And Calligraphies Qajar, 19th century CE, Aga Khan Museum.jpg",
+      "pageid": 30686976,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Muraqqa%27_(album)_Of_Portraits_And_Calligraphies_Qajar,_19th_century_CE,_Aga_Khan_Museum.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Muraqqa%27_%28album%29_Of_Portraits_And_Calligraphies_Qajar%2C_19th_century_CE%2C_Aga_Khan_Museum.jpg/1280px-Muraqqa%27_%28album%29_Of_Portraits_And_Calligraphies_Qajar%2C_19th_century_CE%2C_Aga_Khan_Museum.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Muraqqa%27_%28album%29_Of_Portraits_And_Calligraphies_Qajar%2C_19th_century_CE%2C_Aga_Khan_Museum.jpg",
+      "width": 1280,
+      "height": 811,
+      "mime": "image/jpeg",
+      "author": "Anonymous Unknown author",
+      "credit": "http://www.akdn.org/museum/detail.asp?artifactid=945",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/10-Muraqqa_album_Of_Portraits_And_Calligraphies_Qaj.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Abbas II of Persia and the Mughal ambassador.jpeg",
+      "pageid": 18286007,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Abbas_II_of_Persia_and_the_Mughal_ambassador.jpeg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Abbas_II_of_Persia_and_the_Mughal_ambassador.jpeg/1280px-Abbas_II_of_Persia_and_the_Mughal_ambassador.jpeg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Abbas_II_of_Persia_and_the_Mughal_ambassador.jpeg",
+      "width": 1280,
+      "height": 945,
+      "mime": "image/jpeg",
+      "author": "Abolhassan Mostofi Ghaffari",
+      "credit": "http://www.akdn.org/museum/detail.asp?artifactid=1640 http://www.artarena.force9.co.uk/zandqajar.htm",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Persia",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/13-Abbas_II_of_Persia_and_the_Mughal_ambassador.jpe.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Prince Salim at a Hunt (recto), Calligraphy (verso), Folio from a Shikarnama (Hunting Album) LACMA M.83.137.jpg",
+      "pageid": 27262735,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Prince_Salim_at_a_Hunt_(recto),_Calligraphy_(verso),_Folio_from_a_Shikarnama_(Hunting_Album)_LACMA_M.83.137.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Prince_Salim_at_a_Hunt_%28recto%29%2C_Calligraphy_%28verso%29%2C_Folio_from_a_Shikarnama_%28Hunting_Album%29_LACMA_M.83.137.jpg/1280px-Prince_Salim_at_a_Hunt_%28recto%29%2C_Calligraphy_%28verso%29%2C_Folio_from_a_Shikarnama_%28Hunting_Album%29_LACMA_M.83.137.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Prince_Salim_at_a_Hunt_%28recto%29%2C_Calligraphy_%28verso%29%2C_Folio_from_a_Shikarnama_%28Hunting_Album%29_LACMA_M.83.137.jpg",
+      "width": 1280,
+      "height": 2021,
+      "mime": "image/jpeg",
+      "author": "Muhammad Nasir al-Munshi (India or Iran)",
+      "credit": "Image: http://collections.lacma.org/sites/default/files/remote_images/piction/ma-31968836-O3.jpg Gallery: http://collections.lacma.org/node/247632 archive copy at the Wayback Machine",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Salim Album",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/17-Prince_Salim_at_a_Hunt_recto_Calligraphy_verso_F.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "\"Spotted Forktail\", Folio from the Shah Jahan Album MET 181883.jpg",
+      "pageid": 60917873,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:%22Spotted_Forktail%22,_Folio_from_the_Shah_Jahan_Album_MET_181883.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/%22Spotted_Forktail%22%2C_Folio_from_the_Shah_Jahan_Album_MET_181883.jpg/1280px-%22Spotted_Forktail%22%2C_Folio_from_the_Shah_Jahan_Album_MET_181883.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/%22Spotted_Forktail%22%2C_Folio_from_the_Shah_Jahan_Album_MET_181883.jpg",
+      "width": 1280,
+      "height": 1832,
+      "mime": "image/jpeg",
+      "author": "Mir Ali Heravi",
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy",
+      "license": "CC0-1.0",
+      "licenseName": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attributionRequired": false,
+      "matchedTerm": "Kevorkian Album",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/18-_Spotted_Forktail_Folio_from_the_Shah_Jahan_Albu.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Bilqis, Queen of Sheba, painting, album, Safavid dynasty, Iran.jpg",
+      "pageid": 168516441,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Bilqis,_Queen_of_Sheba,_painting,_album,_Safavid_dynasty,_Iran.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Bilqis%2C_Queen_of_Sheba%2C_painting%2C_album%2C_Safavid_dynasty%2C_Iran.jpg/1280px-Bilqis%2C_Queen_of_Sheba%2C_painting%2C_album%2C_Safavid_dynasty%2C_Iran.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Bilqis%2C_Queen_of_Sheba%2C_painting%2C_album%2C_Safavid_dynasty%2C_Iran.jpg",
+      "width": 1280,
+      "height": 748,
+      "mime": "image/jpeg",
+      "author": "Unknown author Unknown author",
+      "credit": "https://www.britishmuseum.org/collection/image/30134001",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Safavid album",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/21-Bilqis_Queen_of_Sheba_painting_album_Safavid_dyn.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Nastaliq Calligraphy Album (MS 35342) p. 15–16, signed Muhammad Saleh, dated 1105 AH.jpg",
+      "pageid": 174373023,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Nastaliq_Calligraphy_Album_(MS_35342)_p._15%E2%80%9316,_signed_Muhammad_Saleh,_dated_1105_AH.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Nastaliq_Calligraphy_Album_%28MS_35342%29_p._15%E2%80%9316%2C_signed_Muhammad_Saleh%2C_dated_1105_AH.jpg/1280px-Nastaliq_Calligraphy_Album_%28MS_35342%29_p._15%E2%80%9316%2C_signed_Muhammad_Saleh%2C_dated_1105_AH.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Nastaliq_Calligraphy_Album_%28MS_35342%29_p._15%E2%80%9316%2C_signed_Muhammad_Saleh%2C_dated_1105_AH.jpg",
+      "width": 1280,
+      "height": 994,
+      "mime": "image/jpeg",
+      "author": "Mohammad Saleh Esfahani",
+      "credit": "https://digital.soas.ac.uk/LOAA005789/00002/citation",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "nastaliq calligraphy album",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/22-Nastaliq_Calligraphy_Album_MS_35342_p._15_16_sig.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Papercut from a Poetry Album.jpg",
+      "pageid": 133746446,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Papercut_from_a_Poetry_Album.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Papercut_from_a_Poetry_Album.jpg/1280px-Papercut_from_a_Poetry_Album.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Papercut_from_a_Poetry_Album.jpg",
+      "width": 1280,
+      "height": 1837,
+      "mime": "image/jpeg",
+      "author": "Fahri Bursavi",
+      "credit": "https://risdmuseum.org/art-design/collection/papercut-poetry-album-17500",
+      "license": "CC0-1.0",
+      "licenseName": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attributionRequired": false,
+      "matchedTerm": "Ottoman cut paper",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/24-Papercut_from_a_Poetry_Album.jpg.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Arabic calligraphy by Ahmad Neyrizi, Muraqqa-e 6021 (04).jpg",
+      "pageid": 97321256,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Arabic_calligraphy_by_Ahmad_Neyrizi,_Muraqqa-e_6021_(04).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Arabic_calligraphy_by_Ahmad_Neyrizi%2C_Muraqqa-e_6021_%2804%29.jpg/1280px-Arabic_calligraphy_by_Ahmad_Neyrizi%2C_Muraqqa-e_6021_%2804%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Arabic_calligraphy_by_Ahmad_Neyrizi%2C_Muraqqa-e_6021_%2804%29.jpg",
+      "width": 1280,
+      "height": 1927,
+      "mime": "image/jpeg",
+      "author": "Ahmad Neyrizi",
+      "credit": "http://malekmuseum.org/exhibition/19/%09نمایشگاه-تصاویر-مرقع-۶۰۲۱-#1",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Muraqqa",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/26-Arabic_calligraphy_by_Ahmad_Neyrizi_Muraqqa-e_60.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Album leaf from a Muraqqa by Hafiz Osman (MIK I. 1985.11.4).jpg",
+      "pageid": 111273968,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Album_leaf_from_a_Muraqqa_by_Hafiz_Osman_(MIK_I._1985.11.4).jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Album_leaf_from_a_Muraqqa_by_Hafiz_Osman_%28MIK_I._1985.11.4%29.jpg/1280px-Album_leaf_from_a_Muraqqa_by_Hafiz_Osman_%28MIK_I._1985.11.4%29.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Album_leaf_from_a_Muraqqa_by_Hafiz_Osman_%28MIK_I._1985.11.4%29.jpg",
+      "width": 1280,
+      "height": 850,
+      "mime": "image/jpeg",
+      "author": "Hafız Osman",
+      "credit": "https://archive.org/details/fnn06/fnn433/page/n25/mode/1up",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Muraqqa album",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/31-Album_leaf_from_a_Muraqqa_by_Hafiz_Osman_MIK_I._.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "\"Dancing Dervishes\", Folio from the Shah Jahan Album MET 181886.jpg",
+      "pageid": 60918013,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:%22Dancing_Dervishes%22,_Folio_from_the_Shah_Jahan_Album_MET_181886.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%22Dancing_Dervishes%22%2C_Folio_from_the_Shah_Jahan_Album_MET_181886.jpg/1280px-%22Dancing_Dervishes%22%2C_Folio_from_the_Shah_Jahan_Album_MET_181886.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/%22Dancing_Dervishes%22%2C_Folio_from_the_Shah_Jahan_Album_MET_181886.jpg",
+      "width": 1280,
+      "height": 1859,
+      "mime": "image/jpeg",
+      "author": "Mir Ali Heravi",
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy",
+      "license": "CC0-1.0",
+      "licenseName": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attributionRequired": false,
+      "matchedTerm": "Kevorkian Album",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/33-_Dancing_Dervishes_Folio_from_the_Shah_Jahan_Alb.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Mughal - Album Page with Two Sheikhs and Calligraphic Specimens - 1919.947 - Art Institute of Chicago.jpg",
+      "pageid": 77747687,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Mughal_-_Album_Page_with_Two_Sheikhs_and_Calligraphic_Specimens_-_1919.947_-_Art_Institute_of_Chicago.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Mughal_-_Album_Page_with_Two_Sheikhs_and_Calligraphic_Specimens_-_1919.947_-_Art_Institute_of_Chicago.jpg/1280px-Mughal_-_Album_Page_with_Two_Sheikhs_and_Calligraphic_Specimens_-_1919.947_-_Art_Institute_of_Chicago.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Mughal_-_Album_Page_with_Two_Sheikhs_and_Calligraphic_Specimens_-_1919.947_-_Art_Institute_of_Chicago.jpg",
+      "width": 1280,
+      "height": 1870,
+      "mime": "image/jpeg",
+      "author": "anonymous",
+      "credit": "https://www.artic.edu/artworks/76874",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Mughal album page",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/34-Mughal_-_Album_Page_with_Two_Sheikhs_and_Calligr.jpg",
+      "cutout": "torn"
+    },
+    {
+      "title": "Preface written by Dust Muhammad, 1544-45. From the Bahram mirza album, Safavid Iran. Topkapı Palace museum library, ms. H. 2154, fol. 9b.jpg",
+      "pageid": 170225705,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Preface_written_by_Dust_Muhammad,_1544-45._From_the_Bahram_mirza_album,_Safavid_Iran._Topkap%C4%B1_Palace_museum_library,_ms._H._2154,_fol._9b.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Preface_written_by_Dust_Muhammad%2C_1544-45._From_the_Bahram_mirza_album%2C_Safavid_Iran._Topkap%C4%B1_Palace_museum_library%2C_ms._H._2154%2C_fol._9b.jpg/1280px-Preface_written_by_Dust_Muhammad%2C_1544-45._From_the_Bahram_mirza_album%2C_Safavid_Iran._Topkap%C4%B1_Palace_museum_library%2C_ms._H._2154%2C_fol._9b.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Preface_written_by_Dust_Muhammad%2C_1544-45._From_the_Bahram_mirza_album%2C_Safavid_Iran._Topkap%C4%B1_Palace_museum_library%2C_ms._H._2154%2C_fol._9b.jpg",
+      "width": 1280,
+      "height": 1910,
+      "mime": "image/jpeg",
+      "author": "Circa 1540",
+      "credit": "[1]",
+      "license": "Public domain",
+      "licenseName": "Public domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "matchedTerm": "Safavid album",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/36-Preface_written_by_Dust_Muhammad_1544-45._From_t.jpg",
+      "cutout": "torn"
+    }
+  ],
+  "flags": [],
+  "rejected": [
+    {
+      "title": "Learning Arabic calligraphy.jpg",
+      "pageid": 1155331,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Learning_Arabic_calligraphy.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Learning_Arabic_calligraphy.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Learning_Arabic_calligraphy.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Aieman Khimji",
+      "credit": "https://www.flickr.com/photos/aieman/214986349/ Digitally edited for quality by uploader; no copyright is claimed for these changes.",
+      "license": "CC BY",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionRequired": true,
+      "matchedTerm": "calligraphy",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/11-Learning_Arabic_calligraphy.jpg.jpg",
+      "cutout": "torn",
+      "reason": "off-topic (manual review)"
+    },
+    {
+      "title": "Compiler gen.jpg",
+      "pageid": 64570253,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Compiler_gen.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Compiler_gen.jpg/1280px-Compiler_gen.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Compiler_gen.jpg",
+      "width": 1280,
+      "height": 264,
+      "mime": "image/jpeg",
+      "author": "سید ایمان حسینی زوارکی",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionRequired": true,
+      "matchedTerm": "compiler",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/12-Compiler_gen.jpg.jpg",
+      "cutout": "torn",
+      "reason": "off-topic (manual review)"
+    },
+    {
+      "title": "Portraits of Canaletto and Visentini Met DP885444.jpg",
+      "pageid": 90226727,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Portraits_of_Canaletto_and_Visentini_Met_DP885444.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Portraits_of_Canaletto_and_Visentini_Met_DP885444.jpg/1280px-Portraits_of_Canaletto_and_Visentini_Met_DP885444.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Portraits_of_Canaletto_and_Visentini_Met_DP885444.jpg",
+      "width": 1280,
+      "height": 825,
+      "mime": "image/jpeg",
+      "author": "Template:Antonio Maria Visentini",
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy",
+      "license": "CC0-1.0",
+      "licenseName": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attributionRequired": false,
+      "matchedTerm": "portraits",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/14-Portraits_of_Canaletto_and_Visentini_Met_DP88544.jpg",
+      "cutout": "torn",
+      "reason": "off-topic (manual review)"
+    },
+    {
+      "title": "Calligraphy word.jpg",
+      "pageid": 13335518,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Calligraphy_word.jpg",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Calligraphy_word.jpg/1280px-Calligraphy_word.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Calligraphy_word.jpg",
+      "width": 1280,
+      "height": 853,
+      "mime": "image/jpeg",
+      "author": "Contemporary museum of calligraphy",
+      "credit": "Contemporary museum of calligraphy",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "calligraphy",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/27-Calligraphy_word.jpg.jpg",
+      "cutout": "torn",
+      "reason": "off-topic (manual review)"
+    },
+    {
+      "title": "Casaletto Ceredano (CR) - frazione Persia - panorama.jpg",
+      "pageid": 28175263,
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Casaletto_Ceredano_(CR)_-_frazione_Persia_-_panorama.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Casaletto_Ceredano_%28CR%29_-_frazione_Persia_-_panorama.jpg",
+      "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Casaletto_Ceredano_%28CR%29_-_frazione_Persia_-_panorama.jpg",
+      "width": 1280,
+      "height": 960,
+      "mime": "image/jpeg",
+      "author": "Arbalete",
+      "credit": "Own work",
+      "license": "CC BY-SA",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "matchedTerm": "Persia",
+      "local": "/home/user/KashanSabir-Portfolio/runs/muraqqa/assets/raw/29-Casaletto_Ceredano_CR_-_frazione_Persia_-_panora.jpg",
+      "cutout": "torn",
+      "reason": "off-topic (manual review)"
+    },
+    {
+      "title": "Calligraphy of Ishii Shiro.jpg",
+      "reason": "too small (576px)"
+    },
+    {
+      "title": "Compiler.png",
+      "reason": "too small (261px)"
+    },
+    {
+      "title": "Compiler design IPL.png",
+      "reason": "too small (539px)"
+    },
+    {
+      "title": "Compiler Explorer - Editor Eingabefelder.png",
+      "reason": "too small (637px)"
+    },
+    {
+      "title": "IAMap-doton-Persia.PNG",
+      "reason": "too small (300px)"
+    },
+    {
+      "title": "Persia Campbell 1931.png",
+      "reason": "too small (352px)"
+    },
+    {
+      "title": "NIE 1905 Map of Persia, Afghanistan and Baluchistan.png",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Qajar Persia Flag.jpg",
+      "reason": "looks like a map/logo/diagram"
+    },
+    {
+      "title": "Jacques d'Agar. Self portrait.jpg",
+      "reason": "too small (508px)"
+    },
+    {
+      "title": "Self-portrait of Filippo Abbiati (1640-1715).jpg",
+      "reason": "too small (587px)"
+    },
+    {
+      "title": "Portrait, 1913.jpg",
+      "reason": "too small (550px)"
+    },
+    {
+      "title": "Portrait Christian Bolt.jpg",
+      "reason": "too small (607px)"
+    },
+    {
+      "title": "Portrait of a Youth, Folio from The Salim Album LACMA M.81.8.12.jpg",
+      "reason": "too small (398px)"
+    },
+    {
+      "title": "Jesuit Missionary, Salim Album, Louvre.jpg",
+      "reason": "too small (585px)"
+    },
+    {
+      "title": "Album Page with a Portrait of Namdar Khan 0.jpg",
+      "reason": "too small (514px)"
+    },
+    {
+      "title": "Jesuit Missionary, Salim Album, Louvre.jpg",
+      "reason": "too small (585px)"
+    },
+    {
+      "title": "Safavid royal bodyguard1.jpg",
+      "reason": "too small (369px)"
+    },
+    {
+      "title": "An Illustrated and Illuminated Album Page; A Portrait of a Princess, Persia, Safavid, dated 1528 AD.jpg",
+      "reason": "too small (375px)"
+    },
+    {
+      "title": "A decree issued by Shah Sultan Husayn, Safavid Iran, dated May-June 1700 AD.jpg",
+      "reason": "too small (424px)"
+    },
+    {
+      "title": "A European lady, signed 'Ali Quli Jabbadar, Safavid Qazvin, dated 1664-65.jpg",
+      "reason": "too small (428px)"
+    },
+    {
+      "title": "A double-sided page depicting a Persian nobleman wearing an elaborate late Safavid turban, from a dispersed album of Deccani rulers and noblemen, Deccan, Golconda, circa 1680.jpg",
+      "reason": "too small (393px)"
+    },
+    {
+      "title": "Shah Ismail I Safavid, Behzad (portrait detail).jpg",
+      "reason": "too small (634px)"
+    },
+    {
+      "title": "Fahreddin Pasha.jpg",
+      "reason": "too small (141px)"
+    },
+    {
+      "title": "Fahri Belen (1892-1975).jpg",
+      "reason": "too small (199px)"
+    },
+    {
+      "title": "Mehmet Fahri Engin.jpg",
+      "reason": "too small (548px)"
+    },
+    {
+      "title": "Paper Cut-Out Calligraphy LACMA M.84.224.5.jpg",
+      "reason": "too small (611px)"
+    },
+    {
+      "title": "Fahri Hamzah official.jpg",
+      "reason": "too small (394px)"
+    },
+    {
+      "title": "Fahri Korutürk 1950's.jpg",
+      "reason": "too small (533px)"
+    },
+    {
+      "title": "A European lady, signed 'Ali Quli Jabbadar, Safavid Qazvin, dated 1664-65.jpg",
+      "reason": "too small (428px)"
+    },
+    {
+      "title": "Nader Shah Afshar and his court, India or Iran, 18th century (cropped).jpg",
+      "reason": "too small (572px)"
+    },
+    {
+      "title": "Nader Shah Afshar and his court, India or Iran, 18th century (cropped 2) (cropped).jpg",
+      "reason": "too small (571px)"
+    },
+    {
+      "title": "Maharaja suraj mal.png",
+      "reason": "too small (632px)"
+    },
+    {
+      "title": "Portrait of Adel Shah.jpg",
+      "reason": "too small (325px)"
+    },
+    {
+      "title": "Self-Portrait of Farrukh Beg (cropped).jpg",
+      "reason": "too small (572px)"
+    },
+    {
+      "title": "Nader Shah Afshar and his court, India or Iran, 18th century (cropped).jpg",
+      "reason": "too small (572px)"
+    },
+    {
+      "title": "Painting of Timur with a captured Mahmud Shah II, from a 'muraqqa' series, by a Delhite Mughal artist, compiled by Hakim Ahsanullah Khan, ca.1853–54.jpg",
+      "reason": "too small (559px)"
+    },
+    {
+      "title": "Nader Shah Afshar and his court, India or Iran, 18th century (cropped 2) (cropped).jpg",
+      "reason": "too small (571px)"
+    },
+    {
+      "title": "Containing Mustafa Kütahi's calligraphies - Murakka (calligraphic album)-editted-4 A Q.jpg",
+      "reason": "title matches nothing in \"Muraqqa\""
+    },
+    {
+      "title": "Calligraphic album containing calligraphies ascribed to Şeyh Hamdullah.jpg",
+      "reason": "title matches nothing in \"Muraqqa\""
+    },
+    {
+      "title": "Persian calligraphy from an Ottoman album (CBL T 439.7v).jpg",
+      "reason": "title matches nothing in \"Muraqqa\""
+    }
+  ]
+}
