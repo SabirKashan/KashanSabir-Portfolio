@@ -141,6 +141,7 @@ The database keeps the rules about people and results, so no page or script can 
 
 - The browser never talks to Supabase. The server does, always as the visitor, so row level security applies to
   everything.
+- Phase 1 stores no files. A result file is read, its rows are saved, and the file itself is not kept.
 - The dates of the weekly runs need no scheduled job. Opening a list of runs adds the dates that are missing.
 - A runner under 18 is counted in "people are coming", but their name is not shown to other runners.
 - Pages about one person ask search engines to stay away.

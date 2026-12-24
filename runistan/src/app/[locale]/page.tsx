@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BestTimeCard } from "@/components/best-time";
 import { AppLink } from "@/components/link";
@@ -8,6 +9,7 @@ import { ResultSearch } from "@/components/result-search";
 import { RunCard } from "@/components/run-card";
 import { Empty } from "@/components/text";
 import { site } from "@/config/site";
+import { isLocale } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
 import { cityName, listCities, type City } from "@/lib/data/places";
 import { listRaces } from "@/lib/data/races";
@@ -27,7 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function HomePage() {
+export default async function HomePage({ params }: PageProps<"/[locale]">) {
+  // An address that looks like a file, such as /old-logo.png, skips the proxy and arrives here as a language.
+  if (!isLocale((await params).locale)) notFound();
+
   const t = await getTranslate();
   const now = new Date();
   const today = dayOf(now);

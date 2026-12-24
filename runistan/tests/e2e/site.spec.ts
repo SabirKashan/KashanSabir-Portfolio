@@ -54,6 +54,12 @@ test("the language switch opens the same page, and the choice is kept", async ({
   await expect(page).toHaveURL("/runs");
 });
 
+test("an address that looks like a file is not a page", async ({ request }) => {
+  for (const at of ["/old-logo.png", "/.env", "/wp-login.php", "/ur/old-logo.png"]) {
+    expect((await request.get(at)).status(), at).toBe(404);
+  }
+});
+
 test("the calendar file holds the race day", async ({ page }) => {
   await page.goto("/races/lahore-marathon-2027");
   const file = await page.request.get("/calendar/lahore-marathon-2027.ics");
