@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* The colours of the brand. "soft" and "line" are the same navy, mixed with the page. */
+@theme {
+  --color-*: initial;
+  --color-page: #e9eff5;
+  --color-card: #ffffff;
+  --color-ink: #0b1f4b;
+  --color-soft: #43537a;
+  --color-line: #b9c6d8;
+  --color-main: #ffb000;
+  --color-bar: #6f80a5;
+  --color-good: #1a7a4d;
+  --color-bad: #c6362c;
+
+  --font-*: initial;
+  --font-body: var(--font-barlow), system-ui, sans-serif;
+  --font-number: var(--font-condensed), "Arial Narrow", system-ui, sans-serif;
+
+  /* Sizes without a line height of their own, because Urdu needs a much taller line than English. */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  --radius-*: initial;
+  --radius-card: 10px;
+  --radius-button: 8px;
+}
+
+/* Urdu letters come from Noto Nastaliq Urdu. That file has no Latin letters or digits, so those still
+   come from Barlow. */
+html[lang="ur"] {
+  --font-body: var(--font-nastaliq), var(--font-barlow), serif;
+  --font-number: var(--font-nastaliq), var(--font-condensed), serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block: 1rem 6rem;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-number);
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* Nastaliq is tall and slants down, so it needs more room between the lines. */
+  html[lang="ur"] {
+    line-height: 2.1;
+  }
+  html[lang="ur"] :is(h1, h2, h3) {
+    line-height: 1.9;
+  }
+  /* An English name on an Urdu page. */
+  html[lang="ur"] [lang="en"] {
+    --font-body: var(--font-barlow), system-ui, sans-serif;
+    --font-number: var(--font-condensed), "Arial Narrow", system-ui, sans-serif;
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+  html[lang="ur"] :is(h1, h2, h3, .bib-number, .font-number) [lang="en"] {
+    font-family: var(--font-number);
+  }
+  /* A long English name in a heading does not need the tall lines of Urdu. */
+  html[lang="ur"] :is(h1, h2, h3) [lang="en"] {
+    display: inline-block;
+    line-height: 1.15;
+    text-align: right;
+  }
+  /* An Urdu name on an English page. Only a page with such a name loads the Urdu font. */
+  html[lang="en"] [lang="ur"] {
+    font-family: var(--font-nastaliq), serif;
+    font-weight: 400;
+    line-height: 1.9;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  main:focus {
+    outline: none;
+  }
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* The race bib: a white card with a small pin hole in each corner. */
+  .bib {
+    --pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Ccircle cx='5' cy='5' r='4.5' fill='%23e9eff5' stroke='%23b9c6d8'/%3E%3C/svg%3E");
+    position: relative;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+    background-image: var(--pin), var(--pin), var(--pin), var(--pin);
+    background-position:
+      left 8px top 8px,
+      right 8px top 8px,
+      left 8px bottom 8px,
+      right 8px bottom 8px;
+    background-repeat: no-repeat;
+  }
+
+  /* The number that matters most is the largest thing on a bib. */
+  .bib-number {
+    font-family: var(--font-number);
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  .bib-unit {
+    font-size: 0.5em;
+    letter-spacing: 0;
+  }
+  /* In Urdu a time has a word on both sides, and it still has to fit on one line of a small phone. */
+  html[lang="ur"] .bib-number {
+    font-size: 4.25rem;
+  }
+  html[lang="ur"] .bib-unit {
+    font-size: 0.4em;
+    line-height: 2.2;
+  }
+  /* The place of the line depends on the font, so it has to be the font of the digits. */
+  .bib-struck {
+    font-family: var(--font-condensed), sans-serif;
+    text-decoration-thickness: 0.06em;
+  }
+
+  /* A month in words, for a race without a confirmed date. */
+  .bib-month {
+    font-size: 3.5rem;
+  }
+  html[lang="ur"] .bib-month {
+    font-size: 2.25rem;
+    line-height: 2;
+  }
+  html[lang="ur"] .bib-month .bib-unit {
+    font-size: 0.8em;
+  }
+
+  /* The strip at the bottom of a bib that a runner tears off. */
+  .bib-strip {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--color-line);
+  }
+
+  /* The link in the title makes the whole bib a link. */
+  .bib-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+  .bib-link:focus-visible {
+    outline: none;
+  }
+  .bib:has(.bib-link:focus-visible) {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-button);
+    background: var(--color-card);
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+  }
+  .button:hover {
+    background: var(--color-page);
+  }
+  /* The one action that matters most on a screen. */
+  .button-main {
+    border-color: var(--color-main);
+    background: var(--color-main);
+  }
+  .button-main:hover {
+    border-color: var(--color-ink);
+    background: var(--color-main);
+  }
+  .button-bad {
+    border-color: var(--color-bad);
+    color: var(--color-bad);
+  }
+  html[lang="ur"] .button {
+    line-height: 1.8;
+    padding-block: 0.25rem;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--color-soft);
+    border-radius: var(--radius-button);
+    background: var(--color-card);
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  textarea.field {
+    min-height: 6rem;
+  }
+  select.field {
+    appearance: none;
+    padding-inline-end: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230b1f4b' stroke-width='2.5'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+  }
+  html[dir="rtl"] select.field {
+    background-position: left 0.75rem center;
+  }
+  html[lang="ur"] select.field {
+    line-height: 1.8;
+  }
+
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  /* A link on a line of its own is as tall as a finger needs. */
+  .link-row {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--color-soft);
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  html[lang="ur"] .tag {
+    line-height: 2;
+    padding-block: 0;
+  }
+
+  /* Small facts with a dot between them. Every fact has a dot in front of it. At the start of a line that
+     dot lies outside the list, where it is cut off. */
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: -1.25rem;
+    clip-path: inset(-0.5rem -0.5rem -0.5rem 1.25rem);
+  }
+  html[dir="rtl"] .dots {
+    clip-path: inset(-0.5rem 1.25rem -0.5rem -0.5rem);
+  }
+  .dots > li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+  }
+  .dots > li::before {
+    content: "\00b7" / "";
+    position: absolute;
+    inset-inline-start: 0.5rem;
+    color: var(--color-soft);
+  }
+
+  /* The word "اردو" on an English page has its own tiny font file. */
+  html[lang="en"] .language {
+    font-family: var(--font-urdu-label), serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 2;
+  }
+
+  .skip {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: -5rem;
+    z-index: 20;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+
+  /* Shows that a page is on its way after a tap on a link. */
+  .link-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    height: 4px;
+    background: var(--color-ink);
+    transform-origin: left;
+    animation: link-bar 8s cubic-bezier(0.1, 0.7, 0.1, 1) 0.15s both;
+  }
+  html[dir="rtl"] .link-bar {
+    transform-origin: right;
+  }
+}
+
+@keyframes link-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

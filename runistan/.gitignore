@@ -1,0 +1,15 @@
+/node_modules
+/.next/
+/out/
+/test-results/
+/playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+
+# Keys and addresses of one computer. .env.example shows which ones exist.
+.env*
+!.env.example
+
+.DS_Store
+*.log
+.vercel
