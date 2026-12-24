@@ -8,8 +8,10 @@ test("the best hour is suggested, and an hour above the limit never is", async (
   await page.goto("/best-time/islamabad");
   await expect(page.getByText(/^Run at 3 PM( tomorrow)?\.$/)).toBeVisible();
   await expect(page.getByText("The air is cleanest then.")).toBeVisible();
-  const lastHourOfTheNight = page.getByRole("listitem").filter({ hasText: /^5 AM/ });
-  await expect(lastHourOfTheNight).toContainText("Do not run outside");
+  const hour = (label: string) => page.getByRole("listitem").filter({ hasText: new RegExp(`^${label}`) });
+  await expect(hour("5 AM")).toContainText("Do not run outside");
+  await expect(hour("8 AM")).toContainText("Rain 70%");
+  await expect(hour("9 AM")).not.toContainText("Rain");
   await expect(page.getByText("General guide, not medical advice.")).toBeVisible();
   for (const prayer of prayers) await expect(page.getByRole("listitem").filter({ hasText: prayer })).toBeVisible();
 });

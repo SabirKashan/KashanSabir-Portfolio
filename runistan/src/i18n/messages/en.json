@@ -416,6 +416,7 @@
     "updatedOld": "This data is from {time} on {date}. We cannot get newer data right now.",
     "disclaimer": "Based on weather model data, not a sensor on your street. General guide, not medical advice.",
     "credit": "Weather data by Open-Meteo.com",
+    "airCredit": "Air data by atmosphere.copernicus.eu",
     "cities": "Other cities",
     "howTitle": "How we choose",
     "how": "Each hour starts with 100 points. Dirty air, heat, cold, rain and the dark take points off. We never suggest an hour with an AQI above 200 or one that feels like 38°C or more.",

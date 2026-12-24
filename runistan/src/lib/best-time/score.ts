@@ -5,6 +5,7 @@ import { aqiFromPm25 } from "./aqi";
 export interface ForecastHour {
   start: Date;
   feelsLike: number | null;
+  /** The chance of rain between the start and the end of this hour, in percent. */
   rainChance: number | null;
   isDay: boolean;
   pm25: number | null;

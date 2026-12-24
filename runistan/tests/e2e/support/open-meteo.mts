@@ -28,6 +28,7 @@ createServer((request, response) => {
   const hours = time.map(pakistanHour);
   const all: Record<string, number[]> = {
     apparent_temperature: hours.map((hour) => 17 - Math.abs(hour - 14)),
+    // Like the real service: the value of 9 AM is the chance of rain from 8 to 9 AM.
     precipitation_probability: hours.map((hour) => (hour === 9 ? 70 : 5)),
     is_day: hours.map((hour) => (hour >= 7 && hour < 17 ? 1 : 0)),
     pm2_5: hours.map(air[city]),

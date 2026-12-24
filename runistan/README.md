@@ -63,8 +63,10 @@ The admin area is at `/admin`. Everyone else gets "page not found" there.
    within five minutes. Google asks for a privacy policy page before it opens the sign-in to everyone.
 4. **Environment.** Set the values from `.env.example` on your host. Never put the secret key of Supabase there: the
    app does not need it.
-5. **Weather.** The free plan of Open-Meteo is for testing only. For the real site, take a paid plan and set the two
-   addresses and the key that `.env.example` names.
+5. **Weather.** The free plan of Open-Meteo is for testing and for non-commercial use. It counts the calls of each
+   internet address, so on a host that shares its address with others (Vercel or Render, for example) strangers can
+   use it up. The page then says that there is no data. For the real site, take a paid plan. The Standard plan
+   includes both services that the app needs. Set the two addresses and the key that `.env.example` names.
 6. **Build and start:**
 
    ```bash

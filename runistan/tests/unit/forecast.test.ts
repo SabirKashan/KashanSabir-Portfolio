@@ -46,6 +46,16 @@ describe("the forecast", () => {
     expect(airUrl.searchParams.get("apikey")).toBe("test-key");
   });
 
+  it("gives each hour its own rain chance, which Open-Meteo reports at the end of the hour", async () => {
+    const rain = time.map((_, i) => (i === 10 ? 70 : 5));
+    answer = (url) => Response.json(url.includes("air-quality") ? air : { hourly: { ...weather.hourly, precipitation_probability: rain } });
+    const { hours } = (await source()(islamabad))!;
+    // The value of 10:00 is about the hour from 9:00 to 10:00.
+    expect(hours[9]).toMatchObject({ start: new Date("2027-01-10T09:00:00Z"), rainChance: 70 });
+    expect(hours[10].rainChance).toBe(5);
+    expect(hours.at(-1)!.rainChance).toBeNull();
+  });
+
   it("is kept for one hour for each city", async () => {
     const get = source();
     await get(islamabad);

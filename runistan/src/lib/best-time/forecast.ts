@@ -68,12 +68,14 @@ async function load(place: Place, options: ForecastOptions, fetchedAt: Date): Pr
   ]);
 
   const pm25 = new Map(air.time.map((time, i) => [time, air.values.pm2_5[i]]));
+  const rain = new Map(weather.time.map((time, i) => [time, weather.values.precipitation_probability[i]]));
   return {
     fetchedAt,
     hours: weather.time.map((time, i) => ({
       start: new Date(time * 1000),
       feelsLike: weather.values.apparent_temperature[i],
-      rainChance: weather.values.precipitation_probability[i],
+      // Open-Meteo gives the rain chance of the hour before. Rain from 3 to 4 PM is in the value of 4 PM.
+      rainChance: rain.get(time + 3600) ?? null,
       isDay: weather.values.is_day[i] === 1,
       pm25: pm25.get(time) ?? null,
     })),

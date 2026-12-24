@@ -55,12 +55,17 @@ export default async function BestTimePage({ params }: PageProps<"/[locale]/best
       <div className="mt-1 text-sm text-soft">
         {plan.fetchedAt && <p>{updatedText(t, plan.fetchedAt, now)}</p>}
         <p>{t("bestTime.prayerNote")}</p>
-        <OutLink href="https://open-meteo.com/" className="link link-row">
-          {t("bestTime.credit")}
-        </OutLink>
+        <p className="flex flex-wrap gap-x-6">
+          <OutLink href="https://open-meteo.com/" className="link link-row">
+            {t("bestTime.credit")}
+          </OutLink>
+          <OutLink href="https://atmosphere.copernicus.eu/" className="link link-row">
+            {t("bestTime.airCredit")}
+          </OutLink>
+        </p>
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="mt-2 flex flex-wrap gap-3">
         <AppLink href="/runs" className="button button-main">
           {t("bestTime.seeRuns")}
         </AppLink>
