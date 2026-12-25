@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import pg from "pg";
 import { afterAll, afterEach, beforeAll, beforeEach } from "vitest";
 
@@ -36,7 +37,7 @@ async function connect(): Promise<Driver> {
     };
   }
 
-  const lite = await PGlite.create({ extensions: { pg_trgm } });
+  const lite = await PGlite.create({ extensions: { pg_trgm, pgcrypto } });
   await lite.exec(readFileSync(path.join(__dirname, "supabase-stub.sql"), "utf8"));
   const migrations = path.join(supabaseDir, "migrations");
   for (const file of readdirSync(migrations).sort()) {

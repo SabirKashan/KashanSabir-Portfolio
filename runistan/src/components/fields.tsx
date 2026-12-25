@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { getTranslate } from "@/i18n/server";
 import { SendButton } from "./action-form";
-import { PhotoInput } from "./photo-field";
+import { PhotoInput, ScreenshotInput } from "./photo-field";
 
 const looks = { plain: "button", main: "button button-main", bad: "button button-bad" };
 
@@ -60,6 +60,17 @@ export function PhotoField({ label, hint, optional, form, ...input }: Labelled &
     <div>
       <Label id={idOf(field)} label={label} hint={hint} optional={optional} />
       <PhotoInput id={idOf(field)} aria-describedby={describe(field)} required={!optional} {...input} />
+    </div>
+  );
+}
+
+/** The screenshot of a run, which also fills in the numbers of the form. */
+export function ScreenshotField({ label, hint, optional, form, ...input }: Labelled & ComponentProps<typeof ScreenshotInput>) {
+  const field = { name: input.name, label, hint, optional, form };
+  return (
+    <div>
+      <Label id={idOf(field)} label={label} hint={hint} optional={optional} />
+      <ScreenshotInput id={idOf(field)} aria-describedby={describe(field)} required={!optional} {...input} />
     </div>
   );
 }

@@ -15,11 +15,10 @@ interface Wish {
 }
 
 /**
- * Draws a picture that someone sent again, and gives it as text for the database. That makes it small,
- * and it leaves out everything else a photo can hold, such as the place where it was taken. Null means
+ * Draws a picture that someone sent again. That makes it small, and it leaves out everything else a photo can hold, such as the place where it was taken. Null means
  * that this is not a picture we can read.
  */
-export async function readPicture(value: FormDataEntryValue | null, { format, longest, maxBytes }: Wish): Promise<string | null> {
+export async function readPicture(value: FormDataEntryValue | null, { format, longest, maxBytes }: Wish): Promise<Buffer | null> {
   if (!(value instanceof File) || value.size === 0) return null;
   const data = Buffer.from(await value.arrayBuffer());
   if (!kinds.some((kind) => kind.every((byte, i) => data[i] === byte))) return null;
@@ -36,8 +35,11 @@ export async function readPicture(value: FormDataEntryValue | null, { format, lo
     }
     draw.drawImage(image, 0, 0, canvas.width, canvas.height);
     const small = format === "jpeg" ? await canvas.encode("jpeg", 80) : await canvas.encode("png");
-    return small.length > maxBytes ? null : `\\x${small.toString("hex")}`;
+    return small.length > maxBytes ? null : small;
   } catch {
     return null;
   }
 }
+
+/** The way the database takes bytes. */
+export const asBytea = (picture: Buffer) => `\\x${picture.toString("hex")}`;

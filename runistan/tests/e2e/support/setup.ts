@@ -8,6 +8,9 @@ loadEnvFile(".env.local");
 
 export const appUrl = "http://localhost:3100";
 export const weatherUrl = "http://127.0.0.1:3998";
+export const readerUrl = "http://127.0.0.1:3997";
+/** Signs readings in the tests only. The live secret is another one. */
+export const readerSecret = "only-for-the-browser-tests-on-this-computer";
 export const mailUrl = process.env.E2E_MAIL_URL ?? "http://127.0.0.1:54324";
 export const databaseUrl = process.env.E2E_DATABASE_URL ?? "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
 export const supabaseUrl = process.env.SUPABASE_URL ?? "";

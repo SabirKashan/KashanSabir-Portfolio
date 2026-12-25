@@ -1,5 +1,5 @@
 import { defineConfig } from "@playwright/test";
-import { appUrl, weatherUrl } from "./tests/e2e/support/setup";
+import { appUrl, readerSecret, readerUrl, weatherUrl } from "./tests/e2e/support/setup";
 
 /** The browser tests use the built app and the local Supabase. The README says how to run them. */
 export default defineConfig({
@@ -27,9 +27,21 @@ export default defineConfig({
       env: { PORT: new URL(weatherUrl).port },
     },
     {
+      command: "node tests/e2e/support/claude.mts",
+      url: readerUrl,
+      env: { PORT: new URL(readerUrl).port },
+    },
+    {
       command: `npx next start -p ${new URL(appUrl).port}`,
       url: `${appUrl}/robots.txt`,
-      env: { SITE_URL: appUrl, OPEN_METEO_FORECAST_URL: weatherUrl, OPEN_METEO_AIR_QUALITY_URL: weatherUrl },
+      env: {
+        SITE_URL: appUrl,
+        OPEN_METEO_FORECAST_URL: weatherUrl,
+        OPEN_METEO_AIR_QUALITY_URL: weatherUrl,
+        ANTHROPIC_BASE_URL: readerUrl,
+        ANTHROPIC_API_KEY: "test",
+        READER_SECRET: readerSecret,
+      },
     },
   ],
 });

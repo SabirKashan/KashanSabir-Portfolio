@@ -1,12 +1,18 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { env } from "@/config/env";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
+import { getUser } from "@/lib/auth";
 import { goalTypes } from "@/lib/data/challenges";
 import { FormProblem, readForm } from "@/lib/form-reader";
 import type { FormState } from "@/lib/forms";
-import { readPicture } from "@/lib/pictures/upload";
-import { parseDuration } from "@/lib/results/duration";
+import { signReading } from "@/lib/pictures/proof";
+import { canRead, readScreenshot } from "@/lib/pictures/reader";
+import { asBytea, readPicture } from "@/lib/pictures/upload";
+import { formatDuration, parseDuration } from "@/lib/results/duration";
+import { getDb } from "@/lib/supabase/server";
+import { dayOf } from "@/lib/time";
 import { done, explain, failed, forAdmin, forUser, outcome } from "./shared";
 
 const path = (locale: unknown, rest: string) => localePath(isLocale(locale) ? locale : defaultLocale, rest);
@@ -26,6 +32,39 @@ export async function leaveChallenge(locale: Locale, challengeId: string, _: For
   });
 }
 
+const readRunPicture = (data: FormData) => readPicture(data.get("screenshot"), { format: "jpeg", longest: 1400, maxBytes: 1_400_000 });
+
+/** What the reader saw, as text for the fields of the form. An empty text means that it is not in the picture. */
+export interface RunReading {
+  day: string;
+  km: string;
+  time: string;
+  /** Goes back with the run, and proves to the database that nobody changed the numbers. */
+  proof: string;
+}
+
+/** Reads a screenshot before the runner sends it. Null means that the runner types the numbers. */
+export async function readRun(challengeId: string, data: FormData): Promise<RunReading | null> {
+  const user = await getUser();
+  if (!user || !canRead()) return null;
+  const picture = await readRunPicture(data);
+  if (!picture) return null;
+  const db = await getDb();
+  const { data: allowed, error } = await db.rpc("start_reading", { p_challenge_id: challengeId });
+  if (error) console.error("The database did not start a reading:", error.message);
+  if (!allowed) return null;
+
+  const reading = await readScreenshot(picture, dayOf(new Date()));
+  if (!reading) return null;
+  const { day, km, seconds, sure } = reading;
+  return {
+    day: day ?? "",
+    km: km?.toString() ?? "",
+    time: seconds ? formatDuration(seconds) : "",
+    proof: sure && day && km && seconds ? signReading(env.readerSecret!, user.id, challengeId, { day, km, seconds }, picture) : "",
+  };
+}
+
 /** A run with its screenshot. The database decides if a person has to look at it. */
 export async function logRun(locale: Locale, challengeId: string, _: FormState, data: FormData): Promise<FormState> {
   return forUser(locale, async ({ t, db }) => {
@@ -35,16 +74,17 @@ export async function logRun(locale: Locale, challengeId: string, _: FormState, 
     if (km === null) throw new FormProblem(t("form.error.required", { field: t("challenge.km") }));
     const seconds = parseDuration(form.needed("time", t("challenge.time"), 12));
     if (!seconds) return failed(t("form.error.duration"));
-    const image = await readPicture(data.get("screenshot"), { format: "jpeg", longest: 1400, maxBytes: 1_400_000 });
+    const image = await readRunPicture(data);
     if (!image) return failed(t("form.error.picture"));
-    const { error } = await db.rpc("log_challenge_run", {
+    const { data: status, error } = await db.rpc("log_challenge_run", {
       p_challenge_id: challengeId,
       p_day: day,
       p_km: km,
       p_seconds: seconds,
-      p_image: image,
+      p_image: asBytea(image),
+      p_proof: form.text("proof", "", 64) ?? undefined,
     });
-    return error ? explain(t, error) : done(t("challenge.sent"));
+    return error ? explain(t, error) : done(t(status === "approved" ? "challenge.sentCounts" : "challenge.sent"));
   });
 }
 
@@ -92,7 +132,7 @@ export async function saveChallenge(locale: Locale, challenge: { id: string; slu
     // A challenge is closed for changes after its draw.
     if (!saved.length) return failed(t("form.error.alreadyDrawn"));
     if (logo) {
-      const kept = await db.from("challenge_logos").upsert({ challenge_id: saved[0].id, image: logo });
+      const kept = await db.from("challenge_logos").upsert({ challenge_id: saved[0].id, image: asBytea(logo) });
       if (kept.error) return explain(t, kept.error);
     }
     slug = saved[0].slug;

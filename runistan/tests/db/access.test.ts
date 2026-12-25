@@ -102,6 +102,7 @@ describe("row level security", () => {
         "run_lucky_draw",
         "save_my_club",
         "set_club_leader",
+        "start_reading",
         "list_people_coming",
         "list_run_requests",
         "save_race",

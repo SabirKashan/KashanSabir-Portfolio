@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { drawWinners, isSameSeed } from "@/lib/draw";
+import { signReading, type RunNumbers } from "@/lib/pictures/proof";
 import { as, createClaim, createDistance, createRace, createResult, createUser, one, sql, withDatabase } from "./harness";
 
 withDatabase();
@@ -67,6 +68,73 @@ describe("a challenge run goes to manual review", () => {
     await expect(as(a, () => sql("insert into public.challenge_runs (challenge_id, user_id, run_day, km, seconds, status) values ($1, $2, now(), 9, 9, 'approved')", [challenge, a]))).rejects.toThrow(/permission denied/);
     await expect(as(a, () => sql("update public.challenge_runs set status = 'approved'"))).rejects.toThrow(/permission denied/);
     await expect(as(a, () => sql("select public.decide_challenge_run((select id from public.challenge_runs limit 1), true)"))).rejects.toThrow(/admin_only/);
+  });
+});
+
+describe("a run that the screenshot reader signed", () => {
+  const secret = "a-secret-that-only-the-tests-know-1234";
+  const setKey = () => sql("insert into private.reader_key (secret) values ($1) on conflict (id) do update set secret = excluded.secret", [secret]);
+  const send = (challenge: string, user: string, { day, km, seconds }: RunNumbers, image: string, proof: string | null) =>
+    as(user, () => one<{ status: string }>("select public.log_challenge_run($1, $2::date, $3, $4, convert_to($5, 'UTF8'), $6) as status", [challenge, day, km, seconds, image, proof]));
+  const today = async () => (await one<{ day: string }>("select private.today()::text as day")).day;
+
+  it("counts at once, and only with the same person, challenge, numbers and picture", async () => {
+    await setKey();
+    const [challenge, other] = [await createChallenge(), await createChallenge()];
+    const [user, thief] = [await createUser(), await createUser()];
+    for (const who of [user, thief]) for (const where of [challenge, other]) await join(where, who);
+    const run = { day: await today(), km: 6.2, seconds: 2470 };
+    const sign = (image: string) => signReading(secret, user, challenge, run, Buffer.from(image));
+    const tries: [string, string, string, Partial<RunNumbers>, string | undefined][] = [
+      ["approved", challenge, user, {}, undefined],
+      ["pending", challenge, user, { km: 6.21 }, undefined],
+      ["pending", challenge, user, { seconds: 2469 }, undefined],
+      ["pending", challenge, user, { day: "2026-12-24" }, undefined],
+      ["pending", challenge, user, {}, "another picture"],
+      ["pending", other, user, {}, undefined],
+      ["pending", challenge, thief, {}, undefined],
+    ];
+    for (const [status, where, who, change, signed] of tries) {
+      const image = picture();
+      expect(await send(where, who, { ...run, ...change }, image, sign(signed ?? image)), JSON.stringify([where, who, change])).toEqual({ status });
+      await sql("update public.challenge_runs set created_at = now() - interval '2 days'");
+    }
+    for (const proof of [null, "", "true"]) expect(await send(challenge, user, run, picture(), proof)).toEqual({ status: "pending" });
+  });
+
+  it("still goes to a person when another rule has a doubt, and when this database has no key", async () => {
+    await setKey();
+    const challenge = await createChallenge();
+    const user = await createUser();
+    await join(challenge, user);
+    const fast = { day: await today(), km: 10, seconds: 1200 };
+    const image = picture();
+    const proof = signReading(secret, user, challenge, fast, Buffer.from(image));
+    await send(challenge, user, fast, image, proof);
+    expect(await lastRun(user)).toEqual({ status: "pending", reasons: ["too_fast"] });
+    await sql("delete from private.reader_key");
+    await sql("delete from public.challenge_runs");
+    await send(challenge, user, fast, image, proof);
+    expect((await lastRun(user)).reasons).toContain("not_sure");
+  });
+
+  it("starts for members only, 10 times a day for each person and 300 times for everyone", async () => {
+    await sql("delete from private.picture_reads");
+    const challenge = await createChallenge();
+    const [user, second, stranger] = [await createUser(), await createUser(), await createUser()];
+    await join(challenge, user);
+    await join(challenge, second);
+    const start = async (who: string) => (await as(who, () => one<{ ok: boolean }>("select public.start_reading($1) as ok", [challenge]))).ok;
+    expect(await start(stranger)).toBe(false);
+    for (let i = 0; i < 10; i++) expect(await start(user)).toBe(true);
+    expect(await start(user)).toBe(false);
+    await sql("update private.picture_reads set day = day - 1");
+    expect(await start(user)).toBe(true);
+    await sql("update private.picture_reads set count = 299");
+    expect(await start(second)).toBe(true);
+    expect(await start(second)).toBe(false);
+    await expect(as(null, () => sql("select public.start_reading($1)", [challenge]))).rejects.toThrow(/permission denied/);
+    await expect(as(user, () => sql("select * from private.reader_key"))).rejects.toThrow(/permission denied/);
   });
 });
 

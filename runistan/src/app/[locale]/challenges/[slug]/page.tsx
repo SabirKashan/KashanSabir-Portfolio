@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { ChallengeBib, goalText } from "@/components/challenge-card";
-import { CheckField, PhotoField, Submit, TextField } from "@/components/fields";
+import { CheckField, PhotoField, ScreenshotField, Submit, TextField } from "@/components/fields";
 import { AppLink } from "@/components/link";
 import { BackField, Page, Section } from "@/components/page";
 import { WhatsAppButton } from "@/components/share";
 import { ShareCardPicture } from "@/components/share-card-picture";
 import { Empty, Fact, Facts, Name, Notice, Words } from "@/components/text";
 import { getTranslate } from "@/i18n/server";
-import { joinChallenge, leaveChallenge, logRun, takeRunBack } from "@/lib/actions/challenges";
+import { joinChallenge, leaveChallenge, logRun, readRun, takeRunBack } from "@/lib/actions/challenges";
 import { getUser } from "@/lib/auth";
 import {
   countJoined,
@@ -25,6 +25,7 @@ import { cityName, listCities } from "@/lib/data/places";
 import { drawWinners, isSameSeed } from "@/lib/draw";
 import { formatDay, formatKm } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
+import { canRead } from "@/lib/pictures/reader";
 import { formatDuration } from "@/lib/results/duration";
 import { addDays, dayOf } from "@/lib/time";
 
@@ -102,13 +103,28 @@ export default async function ChallengePage({ params }: PageProps<"/[locale]/cha
       {canLog && (
         <Section title={t("challenge.logTitle")}>
           <ActionForm action={logRun.bind(null, t.locale, challenge.id)} className="space-y-5">
-            <PhotoField name="screenshot" label={t("challenge.screenshot")} hint={t("challenge.screenshotHint")} />
+            {canRead() ? (
+              <ScreenshotField
+                name="screenshot"
+                label={t("challenge.screenshot")}
+                hint={`${t("challenge.screenshotHint")} ${t("challenge.readBy")}`}
+                reader={readRun.bind(null, challenge.id)}
+                texts={{
+                  reading: t("challenge.reading"),
+                  readDone: t("challenge.readDone"),
+                  readPart: t("challenge.readPart"),
+                  readNone: t("challenge.readNone"),
+                }}
+              />
+            ) : (
+              <PhotoField name="screenshot" label={t("challenge.screenshot")} hint={t("challenge.screenshotHint")} />
+            )}
             <TextField type="date" name="day" label={t("run.newDate")} defaultValue={today} max={today} />
             <div className="grid grid-cols-2 gap-3">
               <TextField name="km" label={t("challenge.km")} inputMode="decimal" dir="ltr" maxLength={6} />
               <TextField name="time" label={t("challenge.time")} dir="ltr" maxLength={8} />
             </div>
-            <p className="text-soft">{t("challenge.checkNote")}</p>
+            <p className="text-soft">{t(canRead() ? "challenge.checkNoteRead" : "challenge.checkNote")}</p>
             <Submit look="main" className="w-full">
               {t("challenge.send")}
             </Submit>

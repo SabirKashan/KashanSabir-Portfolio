@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { claim, createChallenge, createRace, createResult, createSeason, one, runChallenge, sql, unique } from "./support/db";
 import { signIn, signInElsewhere } from "./support/people";
 import { pngSize } from "./support/png";
+import { readerSecret } from "./support/setup";
 
 test("a runner sends a screenshot, the admin says yes, and the medal is there", async ({ page, browser }) => {
   test.slow();
@@ -22,6 +23,10 @@ test("a runner sends a screenshot, the admin says yes, and the medal is there", 
   await page.getByRole("button", { name: "Send this run" }).click();
   await expect(page.getByText("We cannot read this picture.", { exact: false })).toBeVisible();
   await file.setInputFiles({ name: "run.png", mimeType: "image/png", buffer: await page.screenshot() });
+  // The numbers come from the picture. The runner corrects them, so a person checks this run.
+  await expect(page.getByLabel("Distance in km")).toHaveValue("7.35");
+  await page.getByLabel("Distance in km").fill("6.2");
+  await page.getByLabel("Running time").fill("41:10");
   await page.getByRole("button", { name: "Send this run" }).click();
   await expect(page.getByText("Thank you. Your run waits for a check.")).toBeVisible();
   await expect(page.getByText("Waiting for a check", { exact: true })).toBeVisible();
@@ -50,6 +55,64 @@ test("a runner sends a screenshot, the admin says yes, and the medal is there", 
   await visitor.goto(`/report/${token}`);
   await expect(visitor.getByRole("main")).toContainText("Finishers");
   await expect(visitor.getByRole("main")).not.toContainText(runner.name);
+});
+
+test("a clear screenshot fills in the form, and the run counts at once when nobody changes it", async ({ page }) => {
+  await sql("insert into private.reader_key (secret) values ($1) on conflict (id) do update set secret = excluded.secret", [readerSecret]);
+  const challenge = await createChallenge({ value: 50 });
+  await signIn(page);
+  await page.goto(`/challenges/${challenge.slug}`);
+  await page.getByRole("button", { name: "Join this challenge" }).click();
+  const file = page.getByLabel("Screenshot from your running app");
+  const [km, time, day] = ["Distance in km", "Running time", "Date"].map((label) => page.getByLabel(label));
+  const send = page.getByRole("button", { name: "Send this run" });
+  // Another picture each time, because the app remembers every picture that it has seen.
+  const screenshot = async (width: number, height: number) => {
+    const url = await page.evaluate(([w, h]) => {
+      const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
+      const draw = canvas.getContext("2d")!;
+      for (let i = 0; i < 40; i++) {
+        draw.fillStyle = `hsl(${Math.random() * 360} 80% 50%)`;
+        draw.fillRect(Math.random() * w, Math.random() * h, 60, 60);
+      }
+      return canvas.toDataURL("image/png");
+    }, [width, height]);
+    return { name: "run.png", mimeType: "image/png", buffer: Buffer.from(url.split(",")[1], "base64") };
+  };
+
+  // The service is down: the form works as it does without a reader.
+  await file.setInputFiles(await screenshot(300, 300));
+  await expect(page.getByText("We could not read this screenshot.", { exact: false })).toBeVisible();
+  await expect(km).toHaveValue("");
+
+  // No date in the picture: the runner fills in the rest, and a person checks it.
+  await day.fill("");
+  await file.setInputFiles(await screenshot(300, 500));
+  await expect(page.getByText("We could not read everything.", { exact: false })).toBeVisible();
+  await expect(km).toHaveValue("7.35");
+  await expect(day).toHaveValue("");
+
+  // The runner changes a number.
+  await file.setInputFiles(await screenshot(340, 300));
+  await expect(page.getByText("We filled in the numbers", { exact: false })).toBeVisible();
+  await expect(time).toHaveValue("45:10");
+  await expect(day).not.toHaveValue("");
+  await km.fill("9.35");
+  await send.click();
+  await expect(page.getByText("Thank you. Your run waits for a check.")).toBeVisible();
+
+  const clear = await screenshot(340, 290);
+  await file.setInputFiles(clear);
+  await expect(km).toHaveValue("7.35");
+  await send.click();
+  await expect(page.getByText("Thank you. Your run counts.")).toBeVisible();
+  await expect(page.getByText("You have 7.4 km of 50 km")).toBeVisible();
+
+  // The same picture again never counts by itself.
+  await file.setInputFiles(clear);
+  await expect(page.getByText("We filled in the numbers", { exact: false })).toBeVisible();
+  await send.click();
+  await expect(page.getByText("Thank you. Your run waits for a check.")).toBeVisible();
 });
 
 test("the admin makes a challenge with a logo, and it stays a draft until the box is ticked", async ({ page }) => {

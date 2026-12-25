@@ -6,8 +6,9 @@ of your race results on one page. Nobody has to install anything or sign in to l
 Clubs register and look after their own page, members, co-leaders and weekly runs. Brands run challenges with a
 leaderboard, a medal and a lucky draw that anyone can check. Companies enter teams in a league.
 
-Two parts of phase 2 wait for an account that costs money: reading a screenshot with a vision model (until then the
-admin checks every run by hand), and paying for T-shirts through Safepay. Phase 3 (mobile app) is not built.
+Two parts of phase 2 wait for an account that costs money. Reading a screenshot with a vision model is built and needs a
+key (until then the admin checks every run by hand). Paying for T-shirts through Safepay is not built. Phase 3 (mobile
+app) is not built.
 
 Built with Next.js, TypeScript, Tailwind CSS and Supabase. It runs on any Node host.
 
@@ -119,11 +120,26 @@ At a run, a leader opens "Show the QR code". Runners scan it with their camera. 
 ## Challenges
 
 1. Add the challenge in the admin area and send the report address to the brand. The report has numbers only.
-2. Runners send a screenshot with the distance, the date and the time. Compare them under "Challenge runs".
+2. Runners send a screenshot with the distance, the date and the time. Compare them under "Challenge runs". With the
+   reader below, only the runs in doubt wait there.
 3. From the fourth day after the end, when no run waits, press "Run the lucky draw". It can happen once.
 
 The secret seed of the draw is made together with the challenge. Its SHA-256 is public from the start, and the seed
 itself after the draw, so nobody can choose the winners. Set the first day of Ramadan again when the moon is seen.
+
+### Read the screenshots with Claude
+
+The reader fills in the form from the screenshot, and the runner checks the numbers. A run counts at once when the reader
+was sure, the runner changed nothing, and the date, the image and the pace give no doubt.
+
+1. Make an account at https://platform.claude.com, buy a small amount of credit and set a monthly limit there.
+2. Make a secret with `openssl rand -hex 32`. Set it as `READER_SECRET` on your host, and in the database:
+   `insert into private.reader_key (secret) values ('...') on conflict (id) do update set secret = excluded.secret;`
+3. Make an API key, set it as `ANTHROPIC_API_KEY` on your host, and publish again.
+
+The server signs what the reader saw, and the database checks the signature, so nobody can say "the reader was sure" by
+hand. The limits for each day (10 readings for a person, 300 for everyone) are in `start_reading()`. The model is in
+`src/config/running.ts`. It keeps what it gets for up to 30 days, and the privacy page says so when the reader is on.
 
 ## Tests
 
@@ -158,6 +174,7 @@ The database keeps the rules about people and results, so no page or script can 
 | A user changes only their own rows | `supabase/migrations/20261224000004_access.sql` | `tests/db/access.test.ts` |
 | A leader manages only their own club, and a club keeps at least one leader | `20261225000001_club_accounts.sql` | `tests/db/clubs.test.ts`, `tests/e2e/clubs.spec.ts` |
 | A challenge run goes to a person when the date, image, pace or reading is in doubt | `private.save_challenge_run()` | `tests/db/challenges.test.ts` |
+| Only the server can say that a reading was sure | `private.is_signed_reading()` | `tests/db/challenges.test.ts` |
 | The lucky draw is fair and can be checked | `run_lucky_draw()`, `src/lib/draw.ts` | `tests/db/challenges.test.ts`, `tests/e2e/challenges.spec.ts` |
 | AQI from PM2.5 | `src/lib/best-time/aqi.ts` | `tests/unit/aqi.test.ts` |
 | Hard limits come before the score | `src/lib/best-time/score.ts` | `tests/unit/score.test.ts` |

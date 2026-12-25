@@ -781,7 +781,7 @@ isOneToOne: false
         isSetofReturn: true
       } },
 "log_challenge_run":
-{ Args: { "p_challenge_id": string,"p_day": string,"p_image": string,"p_km": number,"p_seconds": number }; Returns: string
+{ Args: { "p_challenge_id": string,"p_day": string,"p_image": string,"p_km": number,"p_proof"?: string,"p_seconds": number }; Returns: string
                            },
 "register_club":
 { Args: { "p_club": Json }; Returns: string
@@ -805,6 +805,9 @@ isOneToOne: false
       } },
 "set_club_leader":
 { Args: { "p_club_id": string,"p_is_leader": boolean,"p_user_id": string }; Returns: undefined
+                           },
+"start_reading":
+{ Args: { "p_challenge_id": string }; Returns: boolean
                            }
           }
           Enums: {

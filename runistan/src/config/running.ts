@@ -99,3 +99,9 @@ export const ramadan = {
     beforeSehri: { startsFrom: "sehri", minutesAfter: -75, lasts: 25 },
   },
 } as const;
+
+/** Reads the screenshots of challenge runs. The limits for each day are in the database, in start_reading(). */
+export const screenshotReader = {
+  model: "claude-opus-5-6",
+  timeoutMs: 20_000,
+} as const;

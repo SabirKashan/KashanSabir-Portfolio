@@ -774,7 +774,7 @@
       "outside_dates": "Outside the dates",
       "same_image": "Same picture as before",
       "too_fast": "Faster than 3:00 per km",
-      "not_sure": "Nobody has read the picture yet"
+      "not_sure": "The picture was not clear, or the runner changed a number"
     },
     "challenge": {
       "add": "Add a challenge",
@@ -949,11 +949,18 @@
     "logTitle": "Add a run",
     "screenshot": "Screenshot from your running app",
     "screenshotHint": "It must show the distance, the date and the time.",
+    "reading": "Reading your screenshot…",
+    "readDone": "We filled in the numbers from your screenshot. Check them before you send.",
+    "readPart": "We could not read everything. Fill in what is missing and check the rest.",
+    "readNone": "We could not read this screenshot. Fill in the numbers yourself.",
+    "readBy": "A computer program, Claude from Anthropic, reads the numbers for you.",
     "km": "Distance in km",
     "time": "Running time",
     "checkNote": "A person compares these numbers with your screenshot. After that the run counts.",
+    "checkNoteRead": "Your run counts at once when the numbers are clear and you leave them as we read them. If not, a person checks it.",
     "send": "Send this run",
     "sent": "Thank you. Your run waits for a check.",
+    "sentCounts": "Thank you. Your run counts.",
     "myRuns": "My runs",
     "runLine": "{km} in {time}",
     "status": {
@@ -1072,6 +1079,8 @@
     "see": "Your page is private until you make it public. People under 18 cannot make it public. Other people who come to the same run see your name. Club leaders see the names of their members. Nobody else sees your email. Official race results are public, and anyone can ask us to hide a result.",
     "challengeTitle": "Screenshots in a challenge",
     "challenge": "Only you and the admin see a screenshot. We take out hidden details such as the place, delete it 30 days after the challenge ends, and never train a computer model with it. The brand gets numbers only.",
+    "readerTitle": "Reading a screenshot",
+    "reader": "When you choose a screenshot in a challenge, we send it to Anthropic, an AI company. Its program Claude reads the distance, the date and the time. We do not send your name or email with it, but the picture can show them. Anthropic does not train its models with it and normally deletes it within 30 days.",
     "partnersTitle": "Companies that help us",
     "partners": "Supabase stores the data in France. Vercel runs the website. Google helps you sign in, only if you choose it, and gives us your name and email. Open-Meteo gives us the weather and learns nothing about you.",
     "cookiesTitle": "Cookies",

@@ -54,7 +54,7 @@ async function checkPage(page: Page, path: string, { lang, dir, prefix }: Langua
   expect(found.wide, "no sideways scrolling").toBe(0);
   expect(found.small, "every button and field is at least 48 px tall").toEqual([]);
   expect(found.mainButtons, "one main action on a screen").toBeLessThanOrEqual(1);
-  if (lang === "ur") expect(found.english.filter((word) => !["AQI", "CSV", "PNG", "JPEG", "WebP", "SHA", "Supabase", "Vercel", "Open", "Meteo"].includes(word)), "English on an Urdu page").toEqual([]);
+  if (lang === "ur") expect(found.english.filter((word) => !["AQI", "CSV", "PNG", "JPEG", "WebP", "SHA", "Supabase", "Vercel", "Open", "Meteo", "Anthropic", "Claude"].includes(word)), "English on an Urdu page").toEqual([]);
 
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ html }) => html).join(" | ")}`)).toEqual([]);
