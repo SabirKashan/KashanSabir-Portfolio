@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Submit, TextArea } from "@/components/fields";
+import { Crest, Lanes } from "@/components/icons";
 import { AppLink, OutLink } from "@/components/link";
 import { Page, Section } from "@/components/page";
 import { RunTime } from "@/components/run-card";
 import { WhatsAppButton } from "@/components/share";
 import { StructuredData } from "@/components/structured-data";
-import { Empty, Name, Words } from "@/components/text";
+import { Empty, Name, Notice, Words } from "@/components/text";
 import { site } from "@/config/site";
 import { localePath } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
-import { claimClub, takeBackClubClaim } from "@/lib/actions/clubs";
+import { claimClub, joinClub, leaveClub, takeBackClubClaim } from "@/lib/actions/clubs";
 import { getUser } from "@/lib/auth";
 import { cityName, getClub, listCities, type Club } from "@/lib/data/places";
-import { getMyClubStatus } from "@/lib/data/club-claims";
+import { countMembers, getMyClubStatus, getMyMembership } from "@/lib/data/club-claims";
 import { listRuns, type Run } from "@/lib/data/runs";
 import { formatDayFromNow, formatTime, weekdayName } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
@@ -46,6 +47,7 @@ export default async function ClubPage({ params }: PageProps<"/[locale]/clubs/[s
     listRuns(now, new Date(now.getTime() + FOUR_WEEKS), slug),
   ]);
   if (!club) notFound();
+  const members = await countMembers(club.id);
 
   const path = `/clubs/${slug}`;
   const cityRow = cities.find(({ id }) => id === club.city_id)!;
@@ -60,24 +62,39 @@ export default async function ClubPage({ params }: PageProps<"/[locale]/clubs/[s
   return (
     <Page path={path}>
       <StructuredData data={clubData(club, cityRow.name, site.url + localePath(t.locale, path))} />
-      <AppLink href="/clubs" className="link link-row">
-        {t("clubs.backToAll")}
-      </AppLink>
+      <div className="field-of-play">
+        <Lanes />
+        <AppLink href="/clubs" className="link link-row">
+          {t("clubs.backToAll")}
+        </AppLink>
+        <div className="mt-3 flex items-center gap-4">
+          <Crest name={club.name} />
+          <h1 className="min-w-0 text-4xl">
+            <Name>{club.name}</Name>
+          </h1>
+        </div>
+        <ul className="dots mt-3 text-mist">
+          <li>{city}</li>
+          {members > 0 && <li>{t("club.members", { count: members })}</li>}
+        </ul>
+        <p className="mt-3 flex flex-wrap gap-2">
+          <span className="tag border-mist">{t(club.verified ? "clubs.verified" : "clubs.notVerified")}</span>
+          {club.women_only && <span className="tag border-mist">{t("clubs.womenOnly")}</span>}
+        </p>
+        {!club.verified && <p className="mt-2 text-sm text-mist">{t("clubs.notVerifiedLong")}</p>}
+      </div>
 
-      <h1 className="text-4xl">
-        <Name>{club.name}</Name>
-      </h1>
-      <p className="mt-1 text-soft">{city}</p>
-      <p className="mt-2 flex flex-wrap gap-2">
-        <span className="tag">{t(club.verified ? "clubs.verified" : "clubs.notVerified")}</span>
-        {club.women_only && <span className="tag">{t("clubs.womenOnly")}</span>}
-      </p>
-      {!club.verified && <p className="mt-2 text-sm text-soft">{t("clubs.notVerifiedLong")}</p>}
+      {club.status !== "approved" && (
+        <div className="mb-5">
+          <Notice>{t("club.notPublic")}</Notice>
+        </div>
+      )}
+      <Membership club={club} path={path} />
 
       <Section title={t("clubs.nextRun")}>
         {next ? (
           <article className="bib">
-            <p className="mb-2 font-semibold">{formatDayFromNow(t, dayOf(new Date(next.starts_at)), dayOf(now))}</p>
+            <p className="bib-band">{formatDayFromNow(t, dayOf(new Date(next.starts_at)), dayOf(now))}</p>
             <RunTime run={next} />
             <h3 className="mt-3 text-2xl">
               <Name>{next.title}</Name>
@@ -157,6 +174,38 @@ async function WeeklyRuns({ runs }: { runs: Run[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Leaders go to their own pages. Everyone else can ask to be a member. */
+async function Membership({ club, path }: { club: Club; path: string }) {
+  const t = await getTranslate();
+  const user = await getUser();
+  const [status, member] = user ? await Promise.all([getMyClubStatus(club.id, user.id), getMyMembership(club.id, user.id)]) : [null, null];
+  if (status === "leader") {
+    return (
+      <AppLink href={`${path}/manage`} className="button w-full">
+        {t("manage.title")}
+      </AppLink>
+    );
+  }
+  if (!user) {
+    return (
+      <AppLink href={`/sign-in?next=${encodeURIComponent(path)}`} className="button w-full">
+        {t("club.join")}
+      </AppLink>
+    );
+  }
+  return (
+    <>
+      <p role="status" className={member ? "mb-3 text-lg font-semibold" : ""}>
+        {member && t(member === "member" ? "club.youAreIn" : "run.youAreWaiting")}
+      </p>
+      <ActionForm action={(member ? leaveClub : joinClub).bind(null, t.locale, club.id)}>
+        <Submit className="w-full">{t(member === "member" ? "club.leave" : member ? "run.takeBack" : "club.join")}</Submit>
+      </ActionForm>
+      {!member && <p className="mt-2 text-sm text-soft">{t("club.joinNote")}</p>}
+    </>
   );
 }
 

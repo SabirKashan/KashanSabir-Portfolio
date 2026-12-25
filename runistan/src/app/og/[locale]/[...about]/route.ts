@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { bestTimeGroups } from "@/config/running";
 import { isLocale } from "@/i18n/config";
-import { createTranslate, type Translate } from "@/i18n/translate";
+import { goalText } from "@/components/challenge-card";
+import { createTranslate, formatNumber, type Translate } from "@/i18n/translate";
+import { getChallenge } from "@/lib/data/challenges";
 import { cityName, getClub, listCities } from "@/lib/data/places";
 import { getProfile, listProfileResults } from "@/lib/data/profiles";
 import { getRace } from "@/lib/data/races";
@@ -126,11 +128,40 @@ const things: Record<string, { cache: string; about: About }> = {
   },
 };
 
+things.challenge = {
+  cache: "public, max-age=3600",
+  async about(t, slug) {
+    const challenge = await getChallenge(slug);
+    if (!challenge?.published) return null;
+    return {
+      kind: { text: t("card.challenge") },
+      number: { text: goalText(t, challenge), number: formatNumber(challenge.goal_value) },
+      title: challenge.name,
+      facts: [
+        challenge.brand,
+        t("challenge.dates", { from: formatDay(t, challenge.starts_on, "short"), to: formatDay(t, challenge.ends_on, "plain") }),
+      ],
+    };
+  },
+};
+
+things.ramadan = {
+  cache: "public, max-age=86400",
+  async about(t, slug) {
+    const city = (await listCities()).find((one) => one.slug === slug);
+    if (!city) return null;
+    const name = cityName(t.locale, city);
+    return { kind: { text: t("card.ramadan") }, title: t("ramadan.title", { city: name }), facts: [t("ramadan.description", { city: name })] };
+  },
+};
+
 const lists: Record<string, (t: Translate) => Preview> = {
   home: (t) => ({ title: t("meta.title"), facts: [t("meta.description")] }),
   races: (t) => ({ title: t("races.title"), facts: [t("races.description")] }),
   runs: (t) => ({ title: t("runs.title"), facts: [t("runs.description")] }),
   clubs: (t) => ({ title: t("clubs.title"), facts: [t("clubs.description")] }),
+  challenges: (t) => ({ title: t("nav.challenges"), facts: [t("challenge.description")] }),
+  league: (t) => ({ title: t("nav.league"), facts: [t("league.description")] }),
   results: (t) => ({ title: t("results.title"), facts: [t("results.description")] }),
 };
 

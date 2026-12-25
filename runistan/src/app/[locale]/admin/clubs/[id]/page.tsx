@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { AdminPage, adminMetadata } from "@/components/admin/admin-page";
-import { CheckField, SelectField, Submit, TextArea, TextField } from "@/components/fields";
+import { ClubFields } from "@/components/club-fields";
+import { CheckField, Submit, TextField } from "@/components/fields";
 import { AppLink } from "@/components/link";
 import { getTranslate } from "@/i18n/server";
 import { saveClub } from "@/lib/actions/admin";
 import { requireAdmin } from "@/lib/auth";
-import { cityName, getClub, listCities } from "@/lib/data/places";
+import { getClub, listCities } from "@/lib/data/places";
 
 export const generateMetadata = adminMetadata("admin.clubs");
 
@@ -34,18 +35,8 @@ export default async function AdminClubPage({ params, searchParams }: PageProps<
           optional
           dir="ltr"
         />
-        <SelectField
-          name="city"
-          label={t("admin.club.city")}
-          defaultValue={club?.city_id}
-          options={cities.map((city) => ({ value: city.id, label: cityName(t.locale, city) }))}
-        />
-        <TextArea name="about" label={t("admin.club.about")} defaultValue={club?.about ?? ""} maxLength={1000} optional dir="auto" />
-        <TextField type="url" name="website" label={t("admin.club.website")} defaultValue={club?.website ?? ""} optional dir="ltr" />
-        <TextField type="url" name="instagram" label={t("admin.club.instagram")} defaultValue={club?.instagram ?? ""} optional dir="ltr" />
-        <TextField type="url" name="strava" label={t("admin.club.strava")} defaultValue={club?.strava_club ?? ""} optional dir="ltr" />
+        <ClubFields club={club} cities={cities} />
         <CheckField name="verified" label={t("admin.club.verified")} defaultChecked={club?.verified} />
-        <CheckField name="women" label={t("admin.club.womenOnly")} defaultChecked={club?.women_only} />
         <Submit look="main" className="w-full">
           {t("admin.save")}
         </Submit>

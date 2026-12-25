@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // A host that copies only the files it can trace also needs the fonts for those images.
   outputFileTracingIncludes: {
     "/og/**": ["./assets/fonts/*.ttf"],
+    "/medal/**": ["./assets/fonts/*.ttf"],
     "/share/**": ["./assets/fonts/*.ttf"],
   },
   experimental: {

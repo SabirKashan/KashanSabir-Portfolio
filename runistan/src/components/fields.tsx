@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { getTranslate } from "@/i18n/server";
 import { SendButton } from "./action-form";
+import { PhotoInput } from "./photo-field";
 
 const looks = { plain: "button", main: "button button-main", bad: "button button-bad" };
 
@@ -49,6 +50,16 @@ export function TextField({ label, hint, optional, form, ...input }: Labelled & 
     <div>
       <Label id={idOf(field)} label={label} hint={hint} optional={optional} />
       <input id={idOf(field)} aria-describedby={describe(field)} required={!optional} className="field" {...input} />
+    </div>
+  );
+}
+
+export function PhotoField({ label, hint, optional, form, ...input }: Labelled & ComponentProps<"input">) {
+  const field = { name: input.name, label, hint, optional, form };
+  return (
+    <div>
+      <Label id={idOf(field)} label={label} hint={hint} optional={optional} />
+      <PhotoInput id={idOf(field)} aria-describedby={describe(field)} required={!optional} {...input} />
     </div>
   );
 }

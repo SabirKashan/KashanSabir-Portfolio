@@ -8,7 +8,7 @@ test("home shows the next race and today's runs on a small phone", async ({ page
   const race = await createRace({ daysAgo: -1 });
   const run = await createWeeklyRun((await createClub()).id);
   await page.goto("/");
-  const next = page.locator("section").filter({ hasText: "Next race" }).locator("article");
+  const next = page.getByRole("region", { name: "Next race" }).locator("article");
   await expect(next).toContainText(race.name);
   await expect(next).toContainText("1 day to go");
   await expect(page.locator("section").filter({ hasText: "Runs today and tomorrow" }).getByRole("link", { name: run.title })).toBeVisible();

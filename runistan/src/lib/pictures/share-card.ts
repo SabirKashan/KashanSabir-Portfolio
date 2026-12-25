@@ -62,7 +62,7 @@ export function drawShareCard(locale: Locale, card: ShareCard): Promise<Uint8Arr
 }
 
 /** The lanes of a running track, behind the bib. */
-function drawTrack({ draw, width, height }: Picture) {
+export function drawTrack({ draw, width, height }: Picture) {
   draw.save();
   draw.strokeStyle = laneColour;
   draw.lineWidth = 8;

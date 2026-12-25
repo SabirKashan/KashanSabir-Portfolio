@@ -1,6 +1,7 @@
 import { getTranslate } from "@/i18n/server";
 import type { Run } from "@/lib/data/runs";
 import { clockParts, formatKm, formatTime } from "@/lib/format";
+import { RunTypeIcon } from "./icons";
 import { AppLink } from "./link";
 import { Big, Name } from "./text";
 
@@ -38,13 +39,18 @@ export async function RunCard({ run, now }: { run: Run; now: Date }) {
   const t = await getTranslate();
   return (
     <article className="bib">
-      <p className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="me-auto font-semibold text-soft">
+      <p className="bib-band">
+        <span className="me-auto">
           <Name>{run.club_name}</Name>
         </span>
         <RunTags run={run} now={now} />
       </p>
-      <RunTime run={run} />
+      <div className="flex items-end justify-between gap-1">
+        <RunTime run={run} />
+        <span className="hidden text-bar min-[22rem]:block rtl:hidden min-[27rem]:rtl:block">
+          <RunTypeIcon type={run.run_type} />
+        </span>
+      </div>
       <h3 className="mt-3 text-2xl">
         <AppLink href={`/runs/${run.id}`} className="bib-link">
           <Name>{run.title}</Name>

@@ -12,7 +12,21 @@ const resultColumns = `
 ` as const;
 const personColumns = `handle, display_name, is_public` as const;
 
-type Queue = "result_claims" | "race_reviews" | "club_claims" | "hide_requests";
+type Queue = "result_claims" | "race_reviews" | "club_claims" | "hide_requests" | "clubs" | "challenge_runs" | "teams";
+
+/** Clubs that people registered: the ones that wait, and the ones that were rejected. */
+export async function listClubRequests() {
+  const db = await getDb();
+  const columns = `
+    id, slug, name, about, website, instagram, strava_club, status, created_at,
+    leaders:club_leaders (person:profiles (${personColumns}))
+  ` as const;
+  const [waiting, decided] = await Promise.all([
+    rows(db.from("clubs").select(columns).eq("status", "pending").order("created_at")),
+    rows(db.from("clubs").select(columns).eq("status", "rejected").order("created_at", { ascending: false }).limit(DECIDED_SHOWN)),
+  ]);
+  return { waiting, decided };
+}
 
 /** How many things wait for a decision. */
 export async function countWaiting(table: Queue): Promise<number> {

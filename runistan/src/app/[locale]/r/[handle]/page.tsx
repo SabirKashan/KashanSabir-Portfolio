@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Lanes } from "@/components/icons";
 import { AppLink } from "@/components/link";
 import { Page, Section } from "@/components/page";
 import { ResultCard } from "@/components/result-card";
@@ -11,6 +12,7 @@ import { site } from "@/config/site";
 import { getTranslate } from "@/i18n/server";
 import { getMyProfile, getUser } from "@/lib/auth";
 import { cityName, listCities } from "@/lib/data/places";
+import { listMyClubs } from "@/lib/data/club-claims";
 import { getProfile, listProfileResults, type Profile } from "@/lib/data/profiles";
 import { listMyWaitingResults, type Result } from "@/lib/data/results";
 import { pageMetadata } from "@/lib/metadata";
@@ -47,12 +49,12 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/r/[ha
 
   return (
     <Page nav={profile.is_me ? "me" : undefined} path={`/r/${handle}`}>
-      {profile.is_me && <OwnerBar isPublic={profile.is_public} />}
-
-      <h1 className="text-4xl">
-        <Name>{name}</Name>
-      </h1>
-      <ul className="dots mt-1">
+      <div className="field-of-play">
+        <Lanes />
+        <h1 className="text-5xl">
+          <Name>{name}</Name>
+        </h1>
+        <ul className="dots mt-2 text-mist">
         {city && <li>{cityName(t.locale, city)}</li>}
         {profile.club_slug && (
           <li>
@@ -61,7 +63,9 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/r/[ha
             </AppLink>
           </li>
         )}
-      </ul>
+        </ul>
+      </div>
+      {profile.is_me && <OwnerBar isPublic={profile.is_public} />}
 
       <section className="bib mt-5">
         <p className="bib-number [&_.bib-unit]:text-2xl">
@@ -117,6 +121,7 @@ const listWaiting = async () => {
 /** Only the runner sees this: whether the page is private, and the way to the settings. */
 async function OwnerBar({ isPublic }: { isPublic: boolean }) {
   const [t, me] = await Promise.all([getTranslate(), getMyProfile()]);
+  const clubs = me ? await listMyClubs(me.user_id) : [];
   return (
     <div className="mb-5">
       {!isPublic && (
@@ -130,6 +135,14 @@ async function OwnerBar({ isPublic }: { isPublic: boolean }) {
             {t(isPublic ? "profile.settings" : "profile.makePublic")}
           </AppLink>
         </li>
+        {clubs.map((club) => (
+          <li key={club.slug}>
+            <AppLink href={`/clubs/${club.slug}/manage`} className="link link-row">
+              {`${t("manage.title")}: `}
+              <Name>{club.name}</Name>
+            </AppLink>
+          </li>
+        ))}
         {me?.role === "admin" && (
           <li>
             <AppLink href="/admin" className="link link-row">

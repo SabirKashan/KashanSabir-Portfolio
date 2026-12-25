@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BestTimeAdvice, BestTimeStrip, HourList, StripLegend } from "@/components/best-time";
 import { AppLink, OutLink } from "@/components/link";
-import { Page, Section } from "@/components/page";
+import { Page, PageTitle, Section } from "@/components/page";
 import { WhatsAppButton } from "@/components/share";
 import { bestTime } from "@/config/running";
 import { getTranslate } from "@/i18n/server";
@@ -39,9 +39,8 @@ export default async function BestTimePage({ params }: PageProps<"/[locale]/best
 
   return (
     <Page path={path}>
-      <h1 className="text-3xl">{t("bestTime.title", { city: name })}</h1>
-
-      <article className="bib mt-5">
+      <PageTitle>{t("bestTime.title", { city: name })}</PageTitle>
+      <article className="bib">
         <BestTimeAdvice plan={plan} now={now} />
         {plan.fetchedAt === null && <p className="mt-2">{t("bestTime.noDataText")}</p>}
         <div className="bib-strip">

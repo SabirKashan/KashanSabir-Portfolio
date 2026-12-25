@@ -124,10 +124,71 @@ export async function createResult(race: TestRace, { name = `Finisher ${unique()
 export const claim = (resultId: string, userId: string, status = "approved") =>
   sql("insert into public.result_claims (result_id, user_id, status) values ($1, $2, $3)", [resultId, userId, status]);
 
+interface TestChallenge {
+  /** Days from today. */
+  from?: number;
+  to?: number;
+  value?: number;
+  winners?: number;
+}
+
+export async function createChallenge({ from = -5, to = 5, value = 10, winners = 1 }: TestChallenge = {}) {
+  const mark = unique();
+  return one<{ id: string; slug: string; name: string }>(
+    `insert into public.challenges (slug, name, brand, colour, starts_on, ends_on, goal_type, goal_value, rules, prizes, prize_count, published)
+     values ($1, $2, 'Test Brand', '#1a7a4d', private.today() + $3::integer, private.today() + $4::integer, 'total_km', $5,
+       'Run outside or on a treadmill.', 'One pair of shoes.', $6, true)
+     returning id, slug, name`,
+    [`e2e-challenge-${mark}`, `Test Challenge ${mark}`, from, to, value, winners],
+  );
+}
+
+/** Joins a challenge, with a run that counts. */
+export async function runChallenge(challengeId: string, userId: string, km: number) {
+  await sql("insert into public.challenge_members (challenge_id, user_id) values ($1, $2) on conflict do nothing", [challengeId, userId]);
+  await sql(
+    "insert into public.challenge_runs (challenge_id, user_id, run_day, km, seconds, status) values ($1, $2, private.today(), $3, 3000, 'approved')",
+    [challengeId, userId, km],
+  );
+}
+
+/** A season that is newer than any other, so the page of the league shows it. */
+export async function createSeason(raceIds: string[] = []) {
+  const mark = unique();
+  const season = await one<{ id: string; slug: string; name: string }>(
+    "insert into public.seasons (slug, name, created_at) values ($1, $2, now() + interval '1 day') returning id, slug, name",
+    [`e2e-season-${mark}`, `Test Season ${mark}`],
+  );
+  for (const id of raceIds) await sql("insert into public.season_races (season_id, race_id) values ($1, $2)", [season.id, id]);
+  return season;
+}
+
 /** Deletes everything that these tests have ever made, also after a run that broke off. */
 export async function deleteTestData() {
   await sql("delete from auth.users where email like 'e2e-%@example.test'");
   await sql("delete from public.results where race_id in (select id from public.races where slug like 'e2e-%')");
   await sql("delete from public.races where slug like 'e2e-%'");
   await sql("delete from public.clubs where slug like 'e2e-%'");
+  await sql("delete from public.challenges where slug like 'e2e-%'");
+  await sql("delete from public.seasons where slug like 'e2e-%'");
+}
+
+/** Runs the lucky draw as an admin. Who may do it has its own test. */
+export async function drawLots(challengeId: string) {
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    const email = `e2e-${unique()}@example.test`;
+    const { rows } = await client.query("insert into auth.users (id, email) values (gen_random_uuid(), $1) returning id", [email]);
+    await client.query("update public.profiles set role = 'admin' where user_id = $1", [rows[0].id]);
+    await client.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: rows[0].id, role: "authenticated" })]);
+    await client.query("select public.run_lucky_draw($1)", [challengeId]);
+    await client.query("update public.profiles set role = 'runner' where user_id = $1", [rows[0].id]);
+    await client.query("commit");
+  } catch (error) {
+    await client.query("rollback");
+    throw error;
+  } finally {
+    client.release();
+  }
 }

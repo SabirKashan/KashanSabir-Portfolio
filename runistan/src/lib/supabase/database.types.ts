@@ -5,7 +5,205 @@ export type Database = {
   
   "public": {
           Tables: {
-            "cities": {
+            "attendances": {
+                  Row: {
+                    "created_at": string,"session_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"session_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"session_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "attendances_session_id_fkey"
+      columns: ["session_id"]
+isOneToOne: false
+      referencedRelation: "run_sessions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attendances_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"challenge_logos": {
+                  Row: {
+                    "challenge_id": string,"image": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_id": string,"image": string
+                  }
+                  Update: {
+                    "challenge_id"?: string,"image"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_logos_challenge_id_fkey"
+      columns: ["challenge_id"]
+isOneToOne: true
+      referencedRelation: "challenges"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"challenge_members": {
+                  Row: {
+                    "challenge_id": string,"created_at": string,"ticket": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_id": string,"created_at"?: string,"ticket"?: string,"user_id": string
+                  }
+                  Update: {
+                    "challenge_id"?: string,"created_at"?: string,"ticket"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_members_challenge_id_fkey"
+      columns: ["challenge_id"]
+isOneToOne: false
+      referencedRelation: "challenges"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "challenge_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"challenge_reports": {
+                  Row: {
+                    "challenge_id": string,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_id": string,"token"?: string
+                  }
+                  Update: {
+                    "challenge_id"?: string,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_reports_challenge_id_fkey"
+      columns: ["challenge_id"]
+isOneToOne: true
+      referencedRelation: "challenges"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"challenge_runs": {
+                  Row: {
+                    "challenge_id": string,"created_at": string,"id": string,"km": number,"reasons": (string)[],"run_day": string,"seconds": number,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_id": string,"created_at"?: string,"id"?: string,"km": number,"reasons"?: (string)[],"run_day": string,"seconds": number,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "challenge_id"?: string,"created_at"?: string,"id"?: string,"km"?: number,"reasons"?: (string)[],"run_day"?: string,"seconds"?: number,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_runs_challenge_id_user_id_fkey"
+      columns: ["challenge_id","user_id"]
+isOneToOne: false
+      referencedRelation: "challenge_members"
+      referencedColumns: ["challenge_id","user_id"]
+    }
+                  ]
+                },"challenge_screenshots": {
+                  Row: {
+                    "image": string,"run_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "image": string,"run_id": string
+                  }
+                  Update: {
+                    "image"?: string,"run_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_screenshots_run_id_fkey"
+      columns: ["run_id"]
+isOneToOne: true
+      referencedRelation: "challenge_runs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"challenge_tickets": {
+                  Row: {
+                    "challenge_id": string,"ticket": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_id": string,"ticket": string
+                  }
+                  Update: {
+                    "challenge_id"?: string,"ticket"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_tickets_challenge_id_fkey"
+      columns: ["challenge_id"]
+isOneToOne: false
+      referencedRelation: "challenges"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"challenge_winners": {
+                  Row: {
+                    "challenge_id": string,"place": number,"ticket": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_id": string,"place": number,"ticket": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "challenge_id"?: string,"place"?: number,"ticket"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_winners_challenge_id_fkey"
+      columns: ["challenge_id"]
+isOneToOne: false
+      referencedRelation: "challenges"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "challenge_winners_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"challenges": {
+                  Row: {
+                    "brand": string,"city_id": string | null,"colour": string,"created_at": string,"drawn_at": string | null,"ends_on": string,"goal_type": string,"goal_value": number,"id": string,"name": string,"prize_count": number,"prizes": string | null,"published": boolean,"rules": string | null,"seed": string | null,"seed_hash": string | null,"slug": string,"starts_on": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "brand": string,"city_id"?: string | null,"colour"?: string,"created_at"?: string,"drawn_at"?: string | null,"ends_on": string,"goal_type": string,"goal_value": number,"id"?: string,"name": string,"prize_count"?: number,"prizes"?: string | null,"published"?: boolean,"rules"?: string | null,"seed"?: string | null,"seed_hash"?: string | null,"slug": string,"starts_on": string
+                  }
+                  Update: {
+                    "brand"?: string,"city_id"?: string | null,"colour"?: string,"created_at"?: string,"drawn_at"?: string | null,"ends_on"?: string,"goal_type"?: string,"goal_value"?: number,"id"?: string,"name"?: string,"prize_count"?: number,"prizes"?: string | null,"published"?: boolean,"rules"?: string | null,"seed"?: string | null,"seed_hash"?: string | null,"slug"?: string,"starts_on"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenges_city_id_fkey"
+      columns: ["city_id"]
+isOneToOne: false
+      referencedRelation: "cities"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"cities": {
                   Row: {
                     "id": string,"lat": number,"lng": number,"name": string,"name_ur": string,"slug": string
                   }
@@ -71,16 +269,42 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
-                },"clubs": {
+                },"club_members": {
                   Row: {
-                    "about": string | null,"city_id": string,"created_at": string,"id": string,"instagram": string | null,"name": string,"slug": string,"strava_club": string | null,"verified": boolean,"website": string | null,"women_only": boolean
+                    "club_id": string,"created_at": string,"status": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "about"?: string | null,"city_id": string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name": string,"slug": string,"strava_club"?: string | null,"verified"?: boolean,"website"?: string | null,"women_only"?: boolean
+                    "club_id": string,"created_at"?: string,"status"?: string,"user_id": string
                   }
                   Update: {
-                    "about"?: string | null,"city_id"?: string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name"?: string,"slug"?: string,"strava_club"?: string | null,"verified"?: boolean,"website"?: string | null,"women_only"?: boolean
+                    "club_id"?: string,"created_at"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "club_members_club_id_fkey"
+      columns: ["club_id"]
+isOneToOne: false
+      referencedRelation: "clubs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "club_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"clubs": {
+                  Row: {
+                    "about": string | null,"city_id": string,"created_at": string,"id": string,"instagram": string | null,"name": string,"slug": string,"status": string,"strava_club": string | null,"verified": boolean,"website": string | null,"women_only": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "about"?: string | null,"city_id": string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name": string,"slug": string,"status"?: string,"strava_club"?: string | null,"verified"?: boolean,"website"?: string | null,"women_only"?: boolean
+                  }
+                  Update: {
+                    "about"?: string | null,"city_id"?: string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name"?: string,"slug"?: string,"status"?: string,"strava_club"?: string | null,"verified"?: boolean,"website"?: string | null,"women_only"?: boolean
                   }
                   Relationships: [
                     {
@@ -301,6 +525,92 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"season_races": {
+                  Row: {
+                    "race_id": string,"season_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "race_id": string,"season_id": string
+                  }
+                  Update: {
+                    "race_id"?: string,"season_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "season_races_race_id_fkey"
+      columns: ["race_id"]
+isOneToOne: false
+      referencedRelation: "races"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "season_races_season_id_fkey"
+      columns: ["season_id"]
+isOneToOne: false
+      referencedRelation: "seasons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"seasons": {
+                  Row: {
+                    "created_at": string,"id": string,"name": string,"open": boolean,"slug": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"name": string,"open"?: boolean,"slug": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"name"?: string,"open"?: boolean,"slug"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"team_members": {
+                  Row: {
+                    "created_at": string,"season_id": string,"team_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"season_id": string,"team_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"season_id"?: string,"team_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "team_members_team_id_season_id_fkey"
+      columns: ["team_id","season_id"]
+isOneToOne: false
+      referencedRelation: "teams"
+      referencedColumns: ["id","season_id"]
+    },{
+      foreignKeyName: "team_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"teams": {
+                  Row: {
+                    "company": string,"created_at": string,"id": string,"name": string,"season_id": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company": string,"created_at"?: string,"id"?: string,"name": string,"season_id": string,"status"?: string
+                  }
+                  Update: {
+                    "company"?: string,"created_at"?: string,"id"?: string,"name"?: string,"season_id"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teams_season_id_fkey"
+      columns: ["season_id"]
+isOneToOne: false
+      referencedRelation: "seasons"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"weekly_runs": {
                   Row: {
                     "active": boolean,"area": string,"club_id": string,"created_at": string,"distance_km": number | null,"id": string,"level": string | null,"map_url": string | null,"meeting_point": string,"pace_max": number | null,"pace_min": number | null,"run_type": string,"start_time": string,"time_is_approximate": boolean,"title": string,"weekday": number,"women_only": boolean
@@ -330,11 +640,39 @@ isOneToOne: false
             "can_review_race":
 { Args: { "p_race_id": string }; Returns: boolean
                            },
+"check_in":
+{ Args: { "p_code": string,"p_session_id": string }; Returns: undefined
+                           },
+"count_challenge_members":
+{ Args: { "p_challenge_id": string }; Returns: number
+                           },
+"count_club_members":
+{ Args: { "p_club_id": string }; Returns: number
+                           },
+"create_team":
+{ Args: { "p_company": string,"p_name": string,"p_season_id": string }; Returns: string
+                           },
+"decide_challenge_run":
+{ Args: { "p_approve": boolean,"p_run_id": string }; Returns: undefined
+                           },
 "decide_review":
 { Args: { "p_approve": boolean,"p_review_id": string }; Returns: undefined
                            },
 "delete_my_account":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"get_attendance_code":
+{ Args: { "p_session_id": string }; Returns: string
+                           },
+"get_challenge_report":
+{ Args: { "p_token": string }; Returns: {
+              "brand": string,"ends_on": string,"finishers": number,"name": string,"people_active": number,"people_joined": number,"starts_on": string,"total_km": number
+            }[]
+                           },
+"get_my_challenge_score":
+{ Args: { "p_challenge_id": string }; Returns: {
+              "reached": boolean,"score": number,"ticket": string
+            }[]
                            },
 "get_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -365,9 +703,42 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"get_team_invite":
+{ Args: { "p_code": string }; Returns: {
+              "company": string,"name": string,"people": number,"season_name": string,"season_slug": string
+            }[]
+                           },
+"join_team":
+{ Args: { "p_code": string }; Returns: undefined
+                           },
+"list_attendance":
+{ Args: { "p_session_id": string }; Returns: {
+              "created_at": string,"display_name": string
+            }[]
+                           },
+"list_club_members":
+{ Args: { "p_club_id": string }; Returns: {
+              "came_count": number,"created_at": string,"display_name": string,"handle": string,"is_leader": boolean,"is_me": boolean,"status": string,"user_id": string
+            }[]
+                           },
+"list_leaderboard":
+{ Args: { "p_challenge_id": string }; Returns: {
+              "display_name": string,"handle": string,"is_me": boolean,"place": number,"reached": boolean,"score": number
+            }[]
+                           },
+"list_league":
+{ Args: { "p_season_id": string }; Returns: {
+              "company": string,"finishes": number,"name": string,"people": number,"place": number,"points": number
+            }[]
+                           },
 "list_loaded_results":
 { Args: Record<PropertyKey, never>; Returns: {
               "finishers": number,"race_distance_id": string,"race_id": string
+            }[]
+                           },
+"list_my_team":
+{ Args: { "p_season_id": string }; Returns: {
+              "code": string,"company": string,"is_me": boolean,"member_name": string,"name": string,"status": string
             }[]
                            },
 "list_people_coming":
@@ -409,6 +780,18 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"log_challenge_run":
+{ Args: { "p_challenge_id": string,"p_day": string,"p_image": string,"p_km": number,"p_seconds": number }; Returns: string
+                           },
+"register_club":
+{ Args: { "p_club": Json }; Returns: string
+                           },
+"run_lucky_draw":
+{ Args: { "p_challenge_id": string }; Returns: number
+                           },
+"save_my_club":
+{ Args: { "p_club": Json,"p_club_id": string }; Returns: undefined
+                           },
 "save_race":
 { Args: { "p_distances": Json,"p_race": Json,"p_race_id": string }; Returns: string
                            },
@@ -419,7 +802,10 @@ isOneToOne: false
         to: "result_card"
         isOneToOne: false
         isSetofReturn: true
-      } }
+      } },
+"set_club_leader":
+{ Args: { "p_club_id": string,"p_is_leader": boolean,"p_user_id": string }; Returns: undefined
+                           }
           }
           Enums: {
             [_ in never]: never

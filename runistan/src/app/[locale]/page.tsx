@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BestTimeCard } from "@/components/best-time";
+import { ChallengeIcon, ClubsIcon, Lanes, LeagueIcon, MoonIcon } from "@/components/icons";
 import { AppLink } from "@/components/link";
 import { Page, Section } from "@/components/page";
 import { RaceCard } from "@/components/race-card";
@@ -19,6 +20,13 @@ import { formatDayFromNow } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { nextRace } from "@/lib/races";
 import { addDays, dayOf, startOfDay } from "@/lib/time";
+
+const tiles = [
+  { key: "clubs", href: "/clubs", icon: ClubsIcon },
+  { key: "challenges", href: "/challenges", icon: ChallengeIcon },
+  { key: "league", href: "/league", icon: LeagueIcon },
+  { key: "ramadan", href: `/ramadan/${site.defaultCity}`, icon: MoonIcon },
+] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
@@ -46,10 +54,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <Page nav="home" path="/">
-      <h1 className="text-3xl">{t("home.title")}</h1>
-
-      <section className="mt-6">
-        <h2 className="mb-3 text-2xl">{t("home.nextRace")}</h2>
+      <div className="field-of-play field-tall">
+        <Lanes />
+        <h1 className="text-5xl min-[22rem]:text-6xl rtl:text-4xl">{t("home.title")}</h1>
+        <h2 className="mt-7 mb-3 text-2xl text-mist">{t("home.nextRace")}</h2>
+      </div>
+      <section aria-label={t("home.nextRace")}>
         {race ? (
           <RaceCard race={race} today={today} heading="h3">
             {/* The title is already a link to the race. This button is the same link, for the thumb. */}
@@ -64,6 +74,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           {t("home.allRaces")}
         </AppLink>
       </section>
+
+      <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {tiles.map(({ key, href, icon: Icon }) => (
+          <li key={key}>
+            <AppLink href={href} className="panel flex h-full min-h-28 flex-col justify-between gap-3 p-4 hover:border-ink">
+              <span className="grid size-11 place-items-center rounded-button bg-ink text-card">
+                <Icon />
+              </span>
+              <span className="font-number text-xl leading-tight font-bold rtl:text-lg rtl:leading-loose">{t(`nav.${key}`)}</span>
+            </AppLink>
+          </li>
+        ))}
+      </ul>
 
       <Section title={t("home.runsTitle")}>
         {[today, addDays(today, 1)].map((day) => {
@@ -104,6 +127,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Section title={t("home.findTitle")}>
         <ResultSearch />
       </Section>
+
+      <section className="relative isolate mt-12 overflow-hidden rounded-card bg-ink px-5 py-7 text-card">
+        <Lanes />
+        <h2 className="text-4xl">{t("home.clubTitle")}</h2>
+        <p className="mt-2 mb-5 text-mist">{t("home.clubText")}</p>
+        <AppLink href="/clubs/new" className="button">
+          {t("home.clubButton")}
+        </AppLink>
+      </section>
     </Page>
   );
 }

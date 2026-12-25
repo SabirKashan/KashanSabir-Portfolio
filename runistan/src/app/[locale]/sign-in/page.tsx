@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Submit, TextField } from "@/components/fields";
+import { ClubsIcon, MeIcon } from "@/components/icons";
+import { AppLink } from "@/components/link";
 import { Page, PageTitle } from "@/components/page";
 import { Notice } from "@/components/text";
 import { env } from "@/config/env";
@@ -17,6 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   return pageMetadata(t, { path: "/sign-in", title: t("signIn.title"), description: t("signIn.text"), image: "home", index: false });
 }
+
+/** Someone who signs in for a club goes on to the form that registers it. */
+const CLUB = "/clubs/new";
 
 /** Asks Supabase whether the Google sign-in is set up, so the page never shows a button that fails. */
 async function isGoogleOn(): Promise<boolean> {
@@ -51,6 +56,21 @@ export default async function SignInPage({ searchParams }: PageProps<"/[locale]/
           <Notice tone="good">{t("settings.deleted")}</Notice>
         </div>
       )}
+
+      <nav aria-label={t("signIn.ways")} className="mb-6 grid grid-cols-2 gap-3">
+        {(["runner", "club"] as const).map((way) => (
+          <AppLink
+            key={way}
+            href={way === "club" ? `/sign-in?next=${encodeURIComponent(CLUB)}` : "/sign-in"}
+            aria-current={(next === CLUB) === (way === "club") ? "page" : undefined}
+            className="panel flex flex-col gap-2 border-2 p-4 aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-card"
+          >
+            {way === "club" ? <ClubsIcon /> : <MeIcon />}
+            <span className="font-number text-2xl leading-tight font-bold rtl:text-xl rtl:leading-loose">{t(`signIn.${way}`)}</span>
+            <span className="text-sm">{t(`signIn.${way}Text`)}</span>
+          </AppLink>
+        ))}
+      </nav>
 
       {(await isGoogleOn()) && (
         <>

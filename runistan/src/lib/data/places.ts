@@ -24,6 +24,8 @@ export interface Club {
   strava_club: string | null;
   verified: boolean;
   women_only: boolean;
+  /** Only the leaders and the admin ever see a club that is not approved. */
+  status: string;
 }
 
 export const listCities = cache(async (): Promise<City[]> => {
@@ -33,7 +35,7 @@ export const listCities = cache(async (): Promise<City[]> => {
 
 export const listClubs = cache(async (): Promise<Club[]> => {
   const db = await getDb();
-  return rows(db.from("clubs").select("*").order("name"));
+  return rows(db.from("clubs").select("*").eq("status", "approved").order("name"));
 });
 
 export const getClub = cache(async (slug: string): Promise<Club | null> => {

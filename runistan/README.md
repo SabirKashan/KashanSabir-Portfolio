@@ -3,7 +3,11 @@
 One home for runners in Pakistan: upcoming races, this week's free club runs, the best time to run today, and all
 of your race results on one page. Nobody has to install anything or sign in to look around.
 
-This is phase 1. Phase 2 (challenges and teams) and phase 3 (mobile app) are not built.
+Clubs register and look after their own page, members, co-leaders and weekly runs. Brands run challenges with a
+leaderboard, a medal and a lucky draw that anyone can check. Companies enter teams in a league.
+
+Two parts of phase 2 wait for an account that costs money: reading a screenshot with a vision model (until then the
+admin checks every run by hand), and paying for T-shirts through Safepay. Phase 3 (mobile app) is not built.
 
 Built with Next.js, TypeScript, Tailwind CSS and Supabase. It runs on any Node host.
 
@@ -83,11 +87,11 @@ The admin area is at `/admin`. Everyone else gets "page not found" there.
 
 | What | Where |
 | --- | --- |
-| Name, address, first city | `src/config/site.ts` |
-| Every value behind "Best time to run", the price filter, the import checks | `src/config/running.ts` |
+| Name, address, contact email, first city | `src/config/site.ts` |
+| Every value behind "Best time to run", the price filter, the import checks, and the first day of Ramadan | `src/config/running.ts` |
 | Every visible word | `src/i18n/messages/en.json` and `ur.json` |
 | Colours, fonts and the bib card | `src/app/globals.css`, and `src/lib/pictures/picture.ts` for the images |
-| Races, runs, clubs and results | the admin area |
+| Races, runs, clubs, results, challenges and league seasons | the admin area |
 
 A new city needs one line of SQL. It then shows up in every filter and gets its own "best time" page:
 
@@ -104,6 +108,22 @@ distance, chip_time, gun_time, overall_rank, gender_rank`. Other columns, such a
 The import first shows what it found and lists each bad row with its number. Nothing is saved until you press "Save".
 Load a corrected file again at any time: a bib that is already there gets the new values, and a hidden result stays
 hidden. Results of kids' races are refused.
+
+## Clubs
+
+A club signs in with "I run a club" and fills in one form. It can add weekly runs right away. Everyone sees the club
+after the admin approves it under "New clubs", because anyone could register a club under someone else's name.
+
+At a run, a leader opens "Show the QR code". Runners scan it with their camera. The code changes every 30 seconds.
+
+## Challenges
+
+1. Add the challenge in the admin area and send the report address to the brand. The report has numbers only.
+2. Runners send a screenshot with the distance, the date and the time. Compare them under "Challenge runs".
+3. From the fourth day after the end, when no run waits, press "Run the lucky draw". It can happen once.
+
+The secret seed of the draw is made together with the challenge. Its SHA-256 is public from the start, and the seed
+itself after the draw, so nobody can choose the winners. Set the first day of Ramadan again when the moon is seen.
 
 ## Tests
 
@@ -136,6 +156,9 @@ The database keeps the rules about people and results, so no page or script can 
 | Only finishers review a race, from the day after it | `can_review_race()` | `tests/db/reviews.test.ts` |
 | People under 18 cannot have a public page | constraint `profiles_public_needs_adult` | `tests/db/profiles.test.ts` |
 | A user changes only their own rows | `supabase/migrations/20261224000004_access.sql` | `tests/db/access.test.ts` |
+| A leader manages only their own club, and a club keeps at least one leader | `20261225000001_club_accounts.sql` | `tests/db/clubs.test.ts`, `tests/e2e/clubs.spec.ts` |
+| A challenge run goes to a person when the date, image, pace or reading is in doubt | `private.save_challenge_run()` | `tests/db/challenges.test.ts` |
+| The lucky draw is fair and can be checked | `run_lucky_draw()`, `src/lib/draw.ts` | `tests/db/challenges.test.ts`, `tests/e2e/challenges.spec.ts` |
 | AQI from PM2.5 | `src/lib/best-time/aqi.ts` | `tests/unit/aqi.test.ts` |
 | Hard limits come before the score | `src/lib/best-time/score.ts` | `tests/unit/score.test.ts` |
 
@@ -143,7 +166,8 @@ The database keeps the rules about people and results, so no page or script can 
 
 - The browser never talks to Supabase. The server does, always as the visitor, so row level security applies to
   everything.
-- Phase 1 stores no files. A result file is read, its rows are saved, and the file itself is not kept.
+- A result file is read, its rows are saved, and the file itself is not kept. Logos and screenshots are in the
+  database. Every screenshot is drawn again before it is saved, which removes hidden details such as the place.
 - The dates of the weekly runs need no scheduled job. Opening a list of runs adds the dates that are missing.
 - A runner under 18 is counted in "people are coming", but their name is not shown to other runners.
 - Pages about one person ask search engines to stay away.

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Submit, TextArea, TextField } from "@/components/fields";
 import { AppLink } from "@/components/link";
-import { Page, Section } from "@/components/page";
+import { BackField, Page, Section } from "@/components/page";
 import { FinishTime } from "@/components/result-card";
 import { ShareCard } from "@/components/share-card";
 import { Fact, Facts, Name } from "@/components/text";
@@ -40,16 +40,18 @@ export default async function ResultPage({ params }: PageProps<"/[locale]/result
 
   return (
     <Page nav="results" path={`/results/${id}`}>
-      <AppLink href={`/races/${result.race_slug}#results`} className="link link-row">
-        <Name>{result.race_name}</Name>
-      </AppLink>
+      <BackField>
+        <AppLink href={`/races/${result.race_slug}#results`} className="link link-row">
+          <Name>{result.race_name}</Name>
+        </AppLink>
+      </BackField>
 
       <article className="bib">
-        <p className="mb-2 flex flex-wrap justify-between gap-x-4 font-semibold">
+        <p className="bib-band justify-between">
           <span>
             <Name>{t.data(result.distance_label)}</Name>
           </span>
-          <span className="text-soft">{formatDay(t, result.race_date, "plain")}</span>
+          <span>{formatDay(t, result.race_date, "plain")}</span>
         </p>
         <FinishTime result={result} />
         <h1 className="mt-4 text-3xl">

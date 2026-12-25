@@ -4,9 +4,8 @@ import { redirect } from "next/navigation";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 import type { Translate } from "@/i18n/translate";
 import { isId } from "@/lib/data/query";
-import { levels, runTypes } from "@/lib/data/runs";
 import { FormProblem, readForm } from "@/lib/form-reader";
-import { parsePace } from "@/lib/format";
+import { readClub, readWeeklyRun } from "@/lib/club-forms";
 import type { FormState } from "@/lib/forms";
 import { done, explain, failed, forAdmin, outcome } from "./shared";
 
@@ -33,6 +32,13 @@ export async function decideReview(locale: Locale, reviewId: string, status: Dec
 export async function decideClubClaim(locale: Locale, claimId: string, status: Decision): Promise<FormState> {
   return forAdmin(locale, async ({ t, db }) =>
     outcome(t, await db.from("club_claims").update({ status }).eq("id", claimId).select("id")),
+  );
+}
+
+/** Says yes or no to a club that someone registered. Only an approved club is on the site. */
+export async function decideClub(locale: Locale, clubId: string, status: Decision): Promise<FormState> {
+  return forAdmin(locale, async ({ t, db }) =>
+    outcome(t, await db.from("clubs").update({ status }).eq("id", clubId).select("id")),
   );
 }
 
@@ -130,41 +136,11 @@ export async function deleteRace(locale: Locale, raceId: string, _: FormState, d
 
 // Weekly runs -----------------------------------------------------------------------------------
 
-const oneOf = <T extends string>(list: T[], value: string | null): T | null => list.find((item) => item === value) ?? null;
-
 /** A change goes to every coming date that nobody has changed by hand. The database does that part. */
 export async function saveWeeklyRun(locale: Locale, runId: string | null, _: FormState, data: FormData): Promise<FormState> {
   let newId: string | null = null;
   const state = await forAdmin(locale, async ({ t, db }) => {
-    const form = readForm(t, data);
-    const pace = (name: "paceMin" | "paceMax") => {
-      const text = form.text(name, t(`admin.run.${name}`), 10);
-      const seconds = text && parsePace(text);
-      if (text && (!seconds || seconds < 120 || seconds > 1800)) {
-        throw new FormProblem(t("form.error.number", { field: t(`admin.run.${name}`) }));
-      }
-      return seconds || null;
-    };
-    const [fastest, slowest] = [pace("paceMin"), pace("paceMax")];
-    if (fastest && slowest && fastest > slowest) return failed(t("form.error.paceOrder"));
-
-    const details = {
-      club_id: form.needed("club", t("admin.run.club"), 36),
-      title: form.needed("title", t("admin.run.title"), 80),
-      weekday: form.number("weekday", t("admin.run.weekday"), { min: 1, max: 7, whole: true })!,
-      start_time: form.clock("time"),
-      time_is_approximate: form.ticked("about"),
-      area: form.needed("area", t("admin.run.area"), 80),
-      meeting_point: form.needed("place", t("admin.run.place"), 160),
-      map_url: form.link("map", t("admin.run.map")),
-      distance_km: form.number("km", t("admin.run.km"), { min: 0.1, max: 200 }),
-      pace_min: fastest,
-      pace_max: slowest,
-      level: oneOf(levels, form.text("level", t("admin.run.level"), 20)),
-      run_type: oneOf(runTypes, form.text("type", t("admin.run.type"), 20)) ?? "mixed",
-      women_only: form.ticked("women"),
-      active: form.ticked("active"),
-    };
+    const details = { club_id: readForm(t, data).needed("club", t("admin.run.club"), 36), ...readWeeklyRun(t, data) };
     const result = runId
       ? await db.from("weekly_runs").update(details).eq("id", runId).select("id")
       : await db.from("weekly_runs").insert(details).select("id");
@@ -185,13 +161,8 @@ export async function saveClub(locale: Locale, club: { id: string; slug: string 
     const details = {
       name,
       slug: form.slug("slug", t("admin.club.slug"), name),
-      city_id: form.needed("city", t("admin.club.city"), 36),
-      about: form.text("about", t("admin.club.about"), 1000),
-      website: form.link("website", t("admin.club.website")),
-      instagram: form.link("instagram", t("admin.club.instagram")),
-      strava_club: form.link("strava", t("admin.club.strava")),
+      ...readClub(t, data),
       verified: form.ticked("verified"),
-      women_only: form.ticked("women"),
     };
     const result = club
       ? await db.from("clubs").update(details).eq("id", club.id).select("slug")

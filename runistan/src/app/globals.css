@@ -5,6 +5,9 @@
   --color-*: initial;
   --color-page: #e9eff5;
   --color-card: #ffffff;
+  /* The lanes of a track on navy, and quiet text on navy. */
+  --color-lane: #1d3567;
+  --color-mist: #c3d0e6;
   --color-ink: #0b1f4b;
   --color-soft: #43537a;
   --color-line: #b9c6d8;
@@ -28,6 +31,7 @@
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
+  --text-6xl: 4rem;
 
   --radius-*: initial;
   --radius-card: 10px;
@@ -95,6 +99,14 @@ html[lang="ur"] {
     outline-offset: 3px;
     border-radius: 4px;
   }
+  /* Ink does not show on navy. */
+  :is(header, footer, .field-of-play, .bib-band) :focus-visible {
+    outline-color: var(--color-card);
+  }
+  header nav :focus-visible {
+    outline-color: var(--color-ink);
+    outline-offset: -3px;
+  }
   main:focus {
     outline: none;
   }
@@ -129,6 +141,108 @@ html[lang="ur"] {
       left 8px bottom 8px,
       right 8px bottom 8px;
     background-repeat: no-repeat;
+    box-shadow: 0 1px 0 var(--color-line), 0 14px 22px -18px rgb(11 31 75 / 0.55);
+  }
+  .bib:has(.bib-link) {
+    transition: transform 0.15s ease-out, border-color 0.15s;
+  }
+  .bib:has(.bib-link):hover {
+    transform: translateY(-2px);
+    border-color: var(--color-ink);
+  }
+
+  /* The coloured band across the top of a bib. It has the two upper pin holes. */
+  .bib-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    min-height: 2.75rem;
+    margin: -1.25rem -1.5rem 1.125rem;
+    padding: 0.5rem 1.875rem;
+    border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+    background: var(--pin) left 8px top 8px no-repeat, var(--pin) right 8px top 8px no-repeat, var(--color-ink);
+    color: var(--color-card);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  html[lang="ur"] .bib-band {
+    line-height: 1.9;
+  }
+  .bib-band .tag {
+    border-color: var(--color-mist);
+  }
+
+  /* The navy field at the top of a page. The shadow carries the colour to both edges of the screen
+     without making the page wider. */
+  .field-of-play {
+    position: relative;
+    isolation: isolate;
+    margin-bottom: 1.5rem;
+    padding-block: 1rem 1.75rem;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 100vmax var(--color-ink);
+    clip-path: inset(0 -100vmax);
+    color: var(--color-card);
+  }
+  .lanes {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: -1rem;
+    z-index: -1;
+    height: 100%;
+    width: min(24rem, 90%);
+    pointer-events: none;
+  }
+  html[dir="rtl"] .lanes {
+    transform: scaleX(-1);
+  }
+  /* On Home the first bib lies half on the navy field. */
+  .field-tall {
+    padding-bottom: 6.5rem;
+  }
+  .field-tall + * {
+    position: relative;
+    margin-top: -6.5rem;
+  }
+
+  /* The name of a part of a page, with a line that runs on to the edge. */
+  .heading-line {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .heading-line::after {
+    content: "";
+    flex: 1;
+    min-width: 1rem;
+    height: 6px;
+    border-block: 2px solid var(--color-line);
+  }
+
+  .panel {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+  }
+
+  /* The badge of a club, with its first letters. */
+  .crest {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 3px solid var(--color-card);
+    border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+    outline: 2px solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-card);
+    font-family: var(--font-condensed), sans-serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1;
   }
 
   /* The number that matters most is the largest thing on a bib. */

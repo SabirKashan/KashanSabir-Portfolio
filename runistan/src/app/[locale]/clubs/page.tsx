@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Crest } from "@/components/icons";
 import { AppLink } from "@/components/link";
 import { Page, PageTitle } from "@/components/page";
 import { Empty, Name } from "@/components/text";
@@ -27,7 +28,15 @@ export default async function ClubsPage() {
 
   return (
     <Page path="/clubs" wide>
-      <PageTitle>{t("clubs.title")}</PageTitle>
+      <PageTitle
+        more={
+          <AppLink href="/clubs/new" className="button button-main mt-4">
+            {t("nav.addClub")}
+          </AppLink>
+        }
+      >
+        {t("clubs.title")}
+      </PageTitle>
       {clubs.length === 0 && <Empty>{t("clubs.none")}</Empty>}
       <ul className="grid gap-4 md:grid-cols-2">
         {clubs.map((club) => {
@@ -36,16 +45,19 @@ export default async function ClubsPage() {
           return (
             <li key={club.id}>
               <article className="bib h-full">
-                <p className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="me-auto font-semibold text-soft">{cityName(t.locale, city)}</span>
+                <p className="bib-band">
+                  <span className="me-auto">{cityName(t.locale, city)}</span>
                   <span className="tag">{t(club.verified ? "clubs.verified" : "clubs.notVerified")}</span>
                   {club.women_only && <span className="tag">{t("clubs.womenOnly")}</span>}
                 </p>
-                <h2 className="text-3xl">
-                  <AppLink href={`/clubs/${club.slug}`} className="bib-link">
-                    <Name>{club.name}</Name>
-                  </AppLink>
-                </h2>
+                <div className="flex items-center gap-4">
+                  <Crest name={club.name} />
+                  <h2 className="min-w-0 text-3xl">
+                    <AppLink href={`/clubs/${club.slug}`} className="bib-link">
+                      <Name>{club.name}</Name>
+                    </AppLink>
+                  </h2>
+                </div>
                 <p className="mt-2">
                   {next ? (
                     <>

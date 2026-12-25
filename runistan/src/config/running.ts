@@ -80,3 +80,22 @@ export const pages = {
   results: 50,
   search: 20,
 } as const;
+
+/**
+ * The Ramadan plan. The moon decides when the month really begins, so change firstDay when it is
+ * announced. The page says that the date is expected and not certain.
+ */
+export const ramadan = {
+  firstDay: "2027-02-09",
+  days: 30,
+  /** What to do on each day of the week, counted from the first fast. An empty day is for rest. */
+  week: ["beforeIftar", null, "afterIftar", null, null, "beforeSehri", null],
+  runs: {
+    /** Ends 10 minutes before iftar, so water is close. */
+    beforeIftar: { startsFrom: "iftar", minutesAfter: -30, lasts: 20 },
+    /** Leaves time for a small meal to settle. */
+    afterIftar: { startsFrom: "iftar", minutesAfter: 120, lasts: 30 },
+    /** Leaves 50 minutes to drink and eat before the fast begins. */
+    beforeSehri: { startsFrom: "sehri", minutesAfter: -75, lasts: 25 },
+  },
+} as const;

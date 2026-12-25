@@ -9,12 +9,15 @@ export const generateMetadata = adminMetadata("admin.title");
 
 export default async function AdminHome() {
   await requireAdmin();
-  const [t, claims, reviews, clubClaims, hideRequests] = await Promise.all([
+  const [t, claims, reviews, clubClaims, hideRequests, clubs, challengeRuns, teams] = await Promise.all([
     getTranslate(),
     countWaiting("result_claims"),
     countWaiting("race_reviews"),
     countWaiting("club_claims"),
     countWaiting("hide_requests"),
+    countWaiting("clubs"),
+    countWaiting("challenge_runs"),
+    countWaiting("teams"),
   ]);
   // Requests to hide a result come first, because they are about someone's privacy.
   const waiting = [
@@ -22,11 +25,16 @@ export default async function AdminHome() {
     { href: "/admin/claims", label: t("admin.resultClaims"), count: claims },
     { href: "/admin/reviews", label: t("admin.reviews"), count: reviews },
     { href: "/admin/club-claims", label: t("admin.clubClaims"), count: clubClaims },
+    { href: "/admin/club-requests", label: t("admin.clubRequests"), count: clubs },
+    { href: "/admin/challenge-runs", label: t("admin.challengeRuns"), count: challengeRuns },
+    { href: "/admin/teams", label: t("admin.teams"), count: teams },
   ];
   const manage = [
     { href: "/admin/races", label: t("admin.races") },
     { href: "/admin/runs", label: t("admin.runs") },
     { href: "/admin/clubs", label: t("admin.clubs") },
+    { href: "/admin/challenges", label: t("nav.challenges") },
+    { href: "/admin/league", label: t("nav.league") },
     { href: "/admin/import", label: t("admin.import") },
     { href: "/admin/results", label: t("admin.hideResult") },
   ];

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Submit } from "@/components/fields";
 import { AppLink, OutLink } from "@/components/link";
-import { Page, Section } from "@/components/page";
+import { BackField, Page, Section } from "@/components/page";
 import { RunTags, RunTime } from "@/components/run-card";
 import { RunLeaderTools } from "@/components/run-leader-tools";
 import { WhatsAppButton } from "@/components/share";
@@ -18,6 +18,9 @@ import { formatDay, formatDayFromNow, formatKm, formatPaceRange, formatTime } fr
 import { mapLink } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
 import { dayOf } from "@/lib/time";
+
+/** The button for the QR code is there on the day of the run. */
+const QR_SHOWN = 12 * 60 * 60 * 1000;
 
 const when = (t: Translate, run: Run) => {
   const start = new Date(run.starts_at);
@@ -56,9 +59,11 @@ export default async function RunPage({ params }: PageProps<"/[locale]/runs/[id]
 
   return (
     <Page nav="runs" path={path}>
-      <AppLink href="/runs" className="link link-row">
-        {t("run.backToAll")}
-      </AppLink>
+      <BackField>
+        <AppLink href="/runs" className="link link-row">
+          {t("run.backToAll")}
+        </AppLink>
+      </BackField>
 
       {cancelled && (
         <div className="mb-4" role="alert">
@@ -69,8 +74,8 @@ export default async function RunPage({ params }: PageProps<"/[locale]/runs/[id]
       )}
 
       <article className="bib">
-        <p className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="me-auto font-semibold">{formatDayFromNow(t, dayOf(start), dayOf(now))}</span>
+        <p className="bib-band">
+          <span className="me-auto">{formatDayFromNow(t, dayOf(start), dayOf(now))}</span>
           <RunTags run={run} now={now} />
         </p>
         <RunTime run={run} />
@@ -134,6 +139,11 @@ export default async function RunPage({ params }: PageProps<"/[locale]/runs/[id]
         <WhatsAppButton path={path} text={t("runs.shareText", { title: run.title, club: run.club_name, date: day, time })} />
       </div>
 
+      {run.can_manage && !cancelled && Math.abs(start.getTime() - now.getTime()) < QR_SHOWN && (
+        <AppLink href={`/runs/${id}/qr`} className="button mt-8 w-full">
+          {t("attend.show")}
+        </AppLink>
+      )}
       {run.can_manage && <RunLeaderTools run={run} />}
     </Page>
   );

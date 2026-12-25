@@ -40,5 +40,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Pages and their preview images. Files, sign-in answers and downloads have no language in their address.
-  matcher: ["/((?!_next/|share/|auth/|lang/|calendar/|my-data|.*\\.[\\w]+$).*)"],
+  matcher: ["/((?!_next/|share/|qr/|medal/|logo/|screenshot/|auth/|lang/|calendar/|my-data|.*\\.[\\w]+$).*)"],
 };

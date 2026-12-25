@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AppLink, OutLink } from "@/components/link";
-import { Page, Section } from "@/components/page";
+import { BackField, Page, Section } from "@/components/page";
 import { RaceDate, RaceDay } from "@/components/race-card";
 import { RaceResults } from "@/components/race-results";
 import { Reviews } from "@/components/reviews";
@@ -52,9 +52,11 @@ export default async function RacePage({ params, searchParams }: PageProps<"/[lo
   return (
     <Page nav="races" path={pathWith(path, { distance: distance?.id, page: one(search.page) })}>
       <StructuredData data={raceData(race, site.url + localePath(t.locale, path))} />
-      <AppLink href="/races" className="link link-row">
-        {t("races.backToAll")}
-      </AppLink>
+      <BackField>
+        <AppLink href="/races" className="link link-row">
+          {t("races.backToAll")}
+        </AppLink>
+      </BackField>
 
       <article className="bib">
         <RaceDay race={race} today={today} />

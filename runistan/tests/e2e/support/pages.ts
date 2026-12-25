@@ -1,4 +1,4 @@
-import { claim, createClub, createRace, createResult, createWeeklyRun, join, makeLeader, sessionsOf, sql } from "./db";
+import { claim, drawLots, createChallenge, createClub, createRace, createResult, createWeeklyRun, join, makeLeader, one, runChallenge, sessionsOf, sql } from "./db";
 import { createPerson, type Person } from "./people";
 
 /** Every admin page that needs no id. */
@@ -18,6 +18,13 @@ export const adminPages = [
   "/admin/reviews",
   "/admin/club-claims",
   "/admin/hide-requests",
+  "/admin/club-requests",
+  "/admin/challenges",
+  "/admin/challenges/new",
+  "/admin/challenge-runs",
+  "/admin/league",
+  "/admin/league/new",
+  "/admin/teams",
 ];
 
 /** Data for the pages about one thing: a past race with results and reviews, a run, and a runner. */
@@ -42,7 +49,15 @@ export async function createWorld() {
      values ($1, $2, 5, 4, 3, 4, 5, 'Well marked, but one water point was empty.', 'approved')`,
     [race.id, runner.id],
   );
-  return { race, club, session, cancelled, womenSession, runner, results };
+  const challenge = await createChallenge();
+  await runChallenge(challenge.id, runner.id, 12);
+  const { token } = await one<{ token: string }>("select token from public.challenge_reports where challenge_id = $1", [challenge.id]);
+  // A challenge that is over, with its lucky draw done.
+  const drawn = await createChallenge({ value: 5 });
+  await runChallenge(drawn.id, runner.id, 6);
+  await sql("update public.challenges set starts_on = private.today() - 20, ends_on = private.today() - 10 where id = $1", [drawn.id]);
+  await drawLots(drawn.id);
+  return { challenge, token, drawn, race, club, session, cancelled, womenSession, runner, results };
 }
 
 export type World = Awaited<ReturnType<typeof createWorld>>;
@@ -73,6 +88,14 @@ export const visitorPages: Record<string, (world: World) => string> = {
   "best time with bad air": () => "/best-time/lahore",
   "best time without data": () => "/best-time/karachi",
   "sign in": () => "/sign-in",
+  "sign in for a club": () => "/sign-in?next=/clubs/new",
+  "register a club": () => "/clubs/new",
+  challenges: () => "/challenges",
+  "a challenge": ({ challenge }) => `/challenges/${challenge.slug}`,
+  "a lucky draw": ({ drawn }) => `/challenges/${drawn.slug}`,
+  league: () => "/league",
+  ramadan: () => "/ramadan/islamabad",
+  privacy: () => "/privacy",
 };
 
 /** What a signed-in runner sees who leads the club. */
@@ -85,6 +108,16 @@ export const runnerPages: Record<string, (world: World & { me: Person }) => stri
   "a race to review": ({ race }) => `/races/${race.slug}`,
   "a run of my club": ({ womenSession }) => `/runs/${womenSession.id}`,
   "a run to join": ({ session }) => `/runs/${session.id}`,
+  "the form for a club": () => "/clubs/new",
+  "my club": ({ club }) => `/clubs/${club.slug}/manage`,
+  "my club page to edit": ({ club }) => `/clubs/${club.slug}/manage/edit`,
+  "my members": ({ club }) => `/clubs/${club.slug}/manage/members`,
+  "a new weekly run": ({ club }) => `/clubs/${club.slug}/manage/runs/new`,
+  "the QR code of a run": ({ session }) => `/runs/${session.id}/qr`,
+  "the page after the QR code": ({ session }) => `/runs/${session.id}/here?c=x`,
+  "my challenge": ({ challenge }) => `/challenges/${challenge.slug}`,
+  "the league": () => "/league",
+  "the report for a brand": ({ token }) => `/report/${token}`,
   "a club to claim": () => "/clubs/margalla-trail-runners",
 };
 
@@ -93,4 +126,6 @@ export async function giveRole(world: World, me: Person) {
   await claim(world.results[2].id, me.id);
   await makeLeader(world.club.id, me.id);
   await join(world.womenSession.id, world.runner.id);
+  await runChallenge(world.challenge.id, me.id, 11);
+  await sql("insert into public.club_members (club_id, user_id) values ($1, $2)", [world.club.id, world.runner.id]);
 }

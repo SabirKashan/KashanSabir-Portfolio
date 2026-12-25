@@ -16,7 +16,12 @@
     "admin": "Admin",
     "contact": "Write to us",
     "otherLanguage": "اردو",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "challenges": "Challenges",
+    "league": "Company league",
+    "ramadan": "Ramadan plan",
+    "addClub": "Register your club",
+    "privacy": "Your privacy"
   },
   "time": {
     "full": "{time} {part}",
@@ -107,7 +112,10 @@
   },
   "countdown": {
     "today": "Race day is today",
-    "days": { "one": "{count} day to go", "other": "{count} days to go" }
+    "days": {
+      "one": "{count} day to go",
+      "other": "{count} days to go"
+    }
   },
   "share": {
     "whatsapp": "Share on WhatsApp",
@@ -130,7 +138,10 @@
     "bestTimeCity": "In {city}",
     "seeHours": "See the next 24 hours",
     "loadingHours": "Getting the air and weather data",
-    "findTitle": "Find my results"
+    "findTitle": "Find my results",
+    "clubTitle": "Do you run a club?",
+    "clubText": "Give your club its own page. Add your weekly runs, see who is coming and manage your members. It is free.",
+    "clubButton": "Register your club"
   },
   "races": {
     "title": "Races",
@@ -160,7 +171,10 @@
     "shareText": "{race}, {date}, {city}",
     "resultsTitle": "Results",
     "noResults": "There are no results for this race yet. We add them when the organiser agrees to share them.",
-    "finishers": { "one": "{count} finisher", "other": "{count} finishers" },
+    "finishers": {
+      "one": "{count} finisher",
+      "other": "{count} finishers"
+    },
     "backToAll": "All races"
   },
   "filters": {
@@ -195,7 +209,10 @@
     "cancelled": "Cancelled",
     "changed": "Changed for this date",
     "womenOnly": "Women only",
-    "people": { "one": "{count} person is coming", "other": "{count} people are coming" },
+    "people": {
+      "one": "{count} person is coming",
+      "other": "{count} people are coming"
+    },
     "nobody": "Nobody has said yes yet",
     "shareText": "{title} with {club}, {date}, {time}"
   },
@@ -302,14 +319,26 @@
     "claimSent": "Thank you. The admin will check your request.",
     "claimWaiting": "Your request is waiting for the admin.",
     "youLead": "You lead this club. Open a run to change that date.",
-    "shareText": "{club}, a running club in {city}"
+    "shareText": "{club}, a running club in {city}",
+    "members": {
+      "one": "{count} member",
+      "other": "{count} members"
+    },
+    "join": "Become a member",
+    "joinNote": "The club leaders see your name and how often you came to a run.",
+    "youAreIn": "You are a member of this club",
+    "leave": "Leave this club",
+    "notPublic": "Only you and the admin can see this page now. It is public after the admin approves the club."
   },
   "results": {
     "title": "Results",
     "description": "Find your race results in Pakistan by name or bib number.",
     "label": "Your name or bib number",
     "search": "Search",
-    "found": { "one": "{count} result", "other": "{count} results" },
+    "found": {
+      "one": "{count} result",
+      "other": "{count} results"
+    },
     "foundMany": "More than {count} results",
     "noneFound": "We found no result for {query}. Check the spelling or try your bib number.",
     "noneLoaded": "No race results are loaded yet. We add a race when its organiser agrees to share the results.",
@@ -354,7 +383,10 @@
     "noName": "A runner",
     "privateNote": "Only you can see this page.",
     "makePublic": "Change this in settings",
-    "racesFinished": { "one": "{count} race finished", "other": "{count} races finished" },
+    "racesFinished": {
+      "one": "{count} race finished",
+      "other": "{count} races finished"
+    },
     "bestTimes": "Best times",
     "noBest": "No time yet",
     "resultsTitle": "Race results",
@@ -459,7 +491,12 @@
     "sentText": "We sent a sign-in link to {email}. It works for one hour.",
     "tooMany": "Too many tries. Wait a few minutes and try again.",
     "badLink": "This sign-in link is too old or was used before. Ask for a new one.",
-    "privacy": "Nobody else sees your email. Your page is private until you make it public."
+    "privacy": "Nobody else sees your email. Your page is private until you make it public.",
+    "ways": "Who are you?",
+    "runner": "I am a runner",
+    "runnerText": "Join runs and keep your results.",
+    "club": "I run a club",
+    "clubText": "Register the club and manage it."
   },
   "settings": {
     "title": "Settings",
@@ -527,7 +564,24 @@
       "distanceHasResults": "You cannot remove a distance that has results, or turn it into a kids' race.",
       "raceHasResults": "This race has results, so you cannot delete it.",
       "sameRun": "This club already has a run with this name on this day.",
-      "notAdmin": "Only an admin can do this."
+      "notAdmin": "Only an admin can do this.",
+      "tooManyClubs": "Three of your clubs already wait for the admin.",
+      "lastLeader": "A club needs at least one leader.",
+      "notInChallenge": "Join the challenge first.",
+      "challengeClosed": "This challenge is closed for runs.",
+      "runInFuture": "The date of the run cannot be in the future.",
+      "tooManyRuns": "You can send six runs in 24 hours. Try again tomorrow.",
+      "duration": "Write the time like 25:31 or 1:05:09.",
+      "picture": "We cannot read this picture. Send a PNG, JPEG or WebP picture.",
+      "dayOrder": "The last day must not be before the first day.",
+      "alreadyDrawn": "The lucky draw is done, so this challenge is closed.",
+      "drawTooEarly": "The draw can start on the fourth day after the challenge ends.",
+      "runsWaiting": "Some runs still wait for a check. Decide on them first.",
+      "nobodyFinished": "Nobody reached the goal.",
+      "seasonClosed": "This season is closed for new teams.",
+      "teamFull": "This team already has four people.",
+      "oneTeam": "You are already in a team in this season.",
+      "teamTaken": "This company already has a team with this name."
     }
   },
   "notFound": {
@@ -648,17 +702,32 @@
       "agreed": "The organiser has agreed to share these results",
       "check": "Check the file",
       "nothingSaved": "Nothing is saved yet.",
-      "good": { "one": "{count} result is ready to save", "other": "{count} results are ready to save" },
-      "bad": { "one": "{count} row has an error and will be left out", "other": "{count} rows have errors and will be left out" },
+      "good": {
+        "one": "{count} result is ready to save",
+        "other": "{count} results are ready to save"
+      },
+      "bad": {
+        "one": "{count} row has an error and will be left out",
+        "other": "{count} rows have errors and will be left out"
+      },
       "noErrors": "No row has an error.",
       "ignored": "We do not read or store these columns: {columns}.",
       "row": "Row",
       "problem": "Problem",
       "firstRows": "The first results",
-      "save": { "one": "Save {count} result", "other": "Save {count} results" },
-      "saved": { "one": "{count} result is saved.", "other": "{count} results are saved." },
+      "save": {
+        "one": "Save {count} result",
+        "other": "Save {count} results"
+      },
+      "saved": {
+        "one": "{count} result is saved.",
+        "other": "{count} results are saved."
+      },
       "savedErrors": "These rows were left out:",
-      "moreErrors": { "one": "And {count} more row with an error.", "other": "And {count} more rows with errors." },
+      "moreErrors": {
+        "one": "And {count} more row with an error.",
+        "other": "And {count} more rows with errors."
+      },
       "changed": "The file or the race changed after you checked it. Look at it again before you save.",
       "again": "A bib that is already in this distance gets the new values. A hidden result stays hidden.",
       "seeRace": "See the results",
@@ -693,6 +762,52 @@
         "too_fast": "{value} is too fast for this distance",
         "double_bib": "Bib {value} is already in row {row}"
       }
+    },
+    "clubRequests": "New clubs",
+    "clubRequestsNote": "Check that these people really run this club. Look at the links.",
+    "challengeRuns": "Challenge runs",
+    "challengeRunsNote": "Compare the numbers with the screenshot.",
+    "screenshotAlt": "Screenshot of this run",
+    "screenshotGone": "The screenshot is deleted.",
+    "teams": "New teams",
+    "reason": {
+      "outside_dates": "Outside the dates",
+      "same_image": "Same picture as before",
+      "too_fast": "Faster than 3:00 per km",
+      "not_sure": "Nobody has read the picture yet"
+    },
+    "challenge": {
+      "add": "Add a challenge",
+      "edit": "Edit challenge",
+      "none": "You have not added a challenge yet.",
+      "draftShort": "Draft",
+      "draft": "Without a tick, only the admin sees this challenge.",
+      "published": "Show this challenge on the site",
+      "brand": "Brand",
+      "logo": "Logo",
+      "logoHint": "A PNG, JPEG or WebP picture. Leave it empty to keep the logo.",
+      "colour": "Colour of the brand",
+      "from": "First day",
+      "to": "Last day",
+      "goal": {
+        "total_km": "Total km",
+        "active_days": "Days with a run",
+        "longest_run": "Longest run in km"
+      },
+      "value": "Number to reach",
+      "winners": "Winners in the lucky draw",
+      "winnersHint": "Write 0 for no draw.",
+      "report": "Report for the brand",
+      "reportNote": "Send the address of the report to the brand. Anyone with the address can open it. It has numbers only.",
+      "draw": "Run the lucky draw",
+      "drawNote": "The draw can happen once, from the fourth day after the end, when no run waits for a check.",
+      "drawSure": "Yes, choose the winners now",
+      "drawn": "The draw is done. The winners are on the page of the challenge."
+    },
+    "season": {
+      "add": "Add a season",
+      "edit": "Edit season",
+      "open": "Teams can still join"
     }
   },
   "card": {
@@ -702,7 +817,9 @@
     "weeklyRun": "Weekly run",
     "runningClub": "Running club",
     "runner": "Runner",
-    "bestTime": "Best time to run"
+    "bestTime": "Best time to run",
+    "challenge": "Running challenge",
+    "ramadan": "Ramadan plan"
   },
   "data": {
     "Kids race": "Kids race",
@@ -714,5 +831,252 @@
     "Last runner standing": "Last runner standing",
     "PKR 5,000 from 15 January": "PKR 5,000 from 15 January",
     "Confirm the distance with the organiser": "Confirm the distance with the organiser"
+  },
+  "register": {
+    "title": "Register your club",
+    "text": "A free page for your club, with your weekly runs and your members.",
+    "steps": {
+      "one": "Sign in and tell us about the club.",
+      "two": "Add your weekly runs right away.",
+      "three": "The admin checks the club. Then everyone can see it."
+    },
+    "name": "Name of the club",
+    "noPhone": "Do not write a phone number or an email. Runners reach you through your own website or Instagram.",
+    "send": "Register the club",
+    "signIn": "Sign in to start",
+    "claimInstead": "Is your club already on the list? Open its page and claim it."
+  },
+  "manage": {
+    "title": "Manage the club",
+    "back": "Back to the club office",
+    "seePage": "See the public page",
+    "edit": "Edit the club page",
+    "nameFixed": "The name of an approved club stays the same. Ask the admin to change it.",
+    "pendingTitle": "Waiting for the admin",
+    "pendingText": "You can already add runs. Everyone sees the club after the admin approves it.",
+    "rejectedTitle": "The admin did not approve this club",
+    "rejectedText": "Check the name and the links, and save the club page. Then the admin looks at it again.",
+    "members": "Members",
+    "membersNote": "Only the leaders of the club see this list.",
+    "waiting": {
+      "one": "{count} request waits for you",
+      "other": "{count} requests wait for you"
+    },
+    "requests": "Requests",
+    "inClub": {
+      "one": "{count} member",
+      "other": "{count} members"
+    },
+    "leader": "Leader",
+    "came": {
+      "one": "Came to {count} run",
+      "other": "Came to {count} runs"
+    },
+    "makeLeader": "Make a leader",
+    "takeLead": "Take leader role away",
+    "remove": "Remove from the club",
+    "week": "This week",
+    "weekNote": "Open a date to change or cancel it, or to show the QR code.",
+    "noDates": "There are no runs in the next seven days.",
+    "addRun": "Add a weekly run",
+    "invite": "Invite your runners",
+    "inviteText": "Send the page to your WhatsApp group. Runners tap \"Become a member\" there.",
+    "inviteMessage": "Become a member of {club}"
+  },
+  "attend": {
+    "title": "I am here",
+    "text": "Tap the button to tell the club that you came.",
+    "here": "I am here",
+    "done": "Done. The club knows that you came.",
+    "signIn": "Sign in first. Then scan the code again, because it changes every 30 seconds.",
+    "old": "This code is too old. Scan the one that is on the screen now.",
+    "closed": "The code works from one hour before the run until four hours after its start.",
+    "show": "Show the QR code",
+    "codeTitle": "Who came",
+    "codeText": "Runners scan this code with the camera of their phone.",
+    "codeAlt": "QR code to say that you are here. It changes every 30 seconds.",
+    "people": {
+      "one": "{count} person came",
+      "other": "{count} people came"
+    },
+    "nobody": "Nobody has scanned the code yet.",
+    "reload": "See the newest names"
+  },
+  "challenge": {
+    "description": "Run towards a goal with any running app, send a screenshot and earn a medal.",
+    "none": "There are no challenges yet.",
+    "backToAll": "All challenges",
+    "title": {
+      "on": "On now",
+      "coming": "Coming soon",
+      "over": "Finished"
+    },
+    "on": {
+      "one": "Last day",
+      "other": "{count} days left"
+    },
+    "coming": {
+      "one": "Starts tomorrow",
+      "other": "Starts in {count} days"
+    },
+    "over": "Finished",
+    "goal": {
+      "total_km": "{value} km in total",
+      "active_days": "{value} days with a run",
+      "longest_run": "{value} km in one run"
+    },
+    "how": {
+      "total_km": "All your runs together",
+      "active_days": "Each day with a run counts once",
+      "longest_run": "Only your longest run"
+    },
+    "days": {
+      "one": "{count} day",
+      "other": "{count} days"
+    },
+    "dates": "{from} to {to}",
+    "join": "Join this challenge",
+    "closed": "You cannot join this challenge any more.",
+    "people": {
+      "one": "{count} person has joined",
+      "other": "{count} people have joined"
+    },
+    "mine": "You have {done} of {goal}",
+    "reached": "You reached the goal",
+    "ticket": "Your ticket for the lucky draw: {ticket}",
+    "medal": "Your medal",
+    "medalAlt": "Medal for {name}",
+    "logTitle": "Add a run",
+    "screenshot": "Screenshot from your running app",
+    "screenshotHint": "It must show the distance, the date and the time.",
+    "km": "Distance in km",
+    "time": "Running time",
+    "checkNote": "A person compares these numbers with your screenshot. After that the run counts.",
+    "send": "Send this run",
+    "sent": "Thank you. Your run waits for a check.",
+    "myRuns": "My runs",
+    "runLine": "{km} in {time}",
+    "status": {
+      "pending": "Waiting for a check",
+      "approved": "Counts",
+      "rejected": "Does not count"
+    },
+    "takeBack": "Take it back",
+    "board": "Leaderboard",
+    "boardEmpty": "Nobody has a checked run yet.",
+    "boardNote": "Only runners with a public page are named.",
+    "done": "Goal reached",
+    "rules": "Rules",
+    "goalLabel": "Goal",
+    "counts": "What counts",
+    "everywhere": "All of Pakistan",
+    "privacy": "The brand never sees your name, phone or email. We delete your screenshots 30 days after the challenge ends and never train a computer model with them.",
+    "prizes": "Prizes",
+    "shareText": "{name}: {goal}",
+    "leave": "Leave this challenge",
+    "leaveSure": "Yes, delete my runs in this challenge",
+    "drawSoon": {
+      "one": "A lucky draw picks {count} winner from everyone who reaches the goal.",
+      "other": "A lucky draw picks {count} winners from everyone who reaches the goal."
+    },
+    "drawHow": "How to check that the draw is fair",
+    "drawBefore": "We have already chosen a secret seed for the draw. This is its fingerprint. After the draw we show the seed, and anyone can see that it fits.",
+    "drawAfter": "Take the SHA-256 of the seed, a colon and a ticket. Do this for every ticket. The lowest numbers win. The SHA-256 of the seed alone is the fingerprint that we showed before the draw.",
+    "won": "You won a prize",
+    "wonText": "Take a picture of this page and show it to the brand.",
+    "winners": "Winning tickets",
+    "fair": "We worked the draw out again just now, and the winners are the same.",
+    "notFair": "The winners do not match the seed. Please tell the organiser.",
+    "seed": "Seed",
+    "seedHash": "Fingerprint",
+    "tickets": {
+      "one": "{count} ticket in the draw",
+      "other": "{count} tickets in the draw"
+    },
+    "medalShare": "Share my medal"
+  },
+  "report": {
+    "title": "Challenge report",
+    "joined": "People joined",
+    "active": "People active",
+    "km": "Total km",
+    "finishers": "Finishers",
+    "note": "Only checked runs count. This report never shows names, phone numbers or emails."
+  },
+  "league": {
+    "description": "Teams of four from the same company collect points in official races.",
+    "none": "There is no season yet.",
+    "table": "Table",
+    "noTeams": "There are no approved teams yet.",
+    "races": "Races in this season",
+    "noRaces": "The races of this season are not chosen yet.",
+    "finishes": {
+      "one": "{count} finish",
+      "other": "{count} finishes"
+    },
+    "rules": {
+      "team": "A team has four people. One person runs for one team in a season.",
+      "points": "Each finished race gives 10 points, and 1 more point for each full km.",
+      "official": "Only official results count, after you tap \"This is me\" and the admin approves it."
+    },
+    "create": "Start a team",
+    "company": "Company",
+    "teamName": "Name of the team",
+    "createNote": "The admin checks the names before the team is in the table. Your team mates see your name.",
+    "mine": "My team",
+    "missing": {
+      "one": "You need {count} more person. Send them this invitation.",
+      "other": "You need {count} more people. Send them this invitation."
+    },
+    "inviteText": "Run with me in the team {team} of {company}",
+    "pending": "Your team waits for the admin. It is not in the table yet.",
+    "rejected": "The admin did not approve this team. Leave it and start a new one.",
+    "leave": "Leave this team",
+    "joinTitle": "Join a team",
+    "join": "Join this team",
+    "joinNote": "The people in the team will see your name.",
+    "people": "{people} of {size} people",
+    "howTitle": "How it works"
+  },
+  "ramadan": {
+    "title": "Running in Ramadan in {city}",
+    "description": "Sehri and iftar times in {city}, with three easy runs a week around them.",
+    "over": "This Ramadan is over. The next plan comes before the next Ramadan.",
+    "fast": "Fast {number}",
+    "sehri": "Sehri ends",
+    "iftar": "Iftar",
+    "times": "Sehri ends {sehri}. Iftar {iftar}.",
+    "beforeIftar": "Easy run before iftar: {from} to {to}",
+    "afterIftar": "Easy run after iftar: {from} to {to}",
+    "beforeSehri": "Easy run before sehri: {from} to {to}",
+    "rest": "Rest day",
+    "moon": "We expect the first fast on {date}. The moon decides, so the dates can move by a day.",
+    "health": "This is a general guide, not medical advice. If you are ill, pregnant or take medicine, ask a doctor first.",
+    "plan": "The 30 days",
+    "planNote": "Follow the times of your own mosque for the fast.",
+    "tips": "Keep it easy",
+    "tip": {
+      "easy": "Run so slowly that you can talk. Walk when you want.",
+      "drink": "Drink water in small amounts from iftar until sehri.",
+      "stop": "Stop at once if you feel dizzy or unwell.",
+      "taraweeh": "If a run is at the time of your Taraweeh prayer, move it or skip it."
+    }
+  },
+  "privacy": {
+    "intro": "What we keep about you, who can see it and how to delete it.",
+    "keepTitle": "What we keep",
+    "keep": "You can look around without an account. When you sign in, we keep your email, the name you give us, your city and club, and a yes or no to \"Are you 18 or older?\". We also keep what you do here: the runs you join, the results you claim, your reviews, your clubs, your challenges and your team.",
+    "neverTitle": "What we never ask for",
+    "never": "Your CNIC, blood group, home address or medical details. We do not sell your data and show no advertising that follows you.",
+    "seeTitle": "Who can see it",
+    "see": "Your page is private until you make it public. People under 18 cannot make it public. Other people who come to the same run see your name. Club leaders see the names of their members. Nobody else sees your email. Official race results are public, and anyone can ask us to hide a result.",
+    "challengeTitle": "Screenshots in a challenge",
+    "challenge": "Only you and the admin see a screenshot. We take out hidden details such as the place, delete it 30 days after the challenge ends, and never train a computer model with it. The brand gets numbers only.",
+    "partnersTitle": "Companies that help us",
+    "partners": "Supabase stores the data in France. Vercel runs the website. Google helps you sign in, only if you choose it, and gives us your name and email. Open-Meteo gives us the weather and learns nothing about you.",
+    "cookiesTitle": "Cookies",
+    "cookies": "We use cookies only to keep you signed in and to remember your language.",
+    "yoursTitle": "Your data is yours",
+    "yours": "In settings you can change your details, download everything we have about you and delete your account. A deleted account is gone at once. One thing stays: a code made from each challenge screenshot, so nobody can send the same picture twice. It does not say whose picture it was."
   }
 }

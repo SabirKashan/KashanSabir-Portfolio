@@ -23,11 +23,11 @@ export async function ResultCard({ result, heading: Heading = "h2", lead = "runn
   const [title, line] = lead === "runner" ? [result.name, result.race_name] : [result.race_name, null];
   return (
     <article className="bib">
-      <p className="mb-2 flex flex-wrap justify-between gap-x-4 font-semibold">
+      <p className="bib-band justify-between">
         <span>
           <Name>{t.data(result.distance_label)}</Name>
         </span>
-        <span className="text-soft">{formatDay(t, result.race_date, "plain")}</span>
+        <span>{formatDay(t, result.race_date, "plain")}</span>
       </p>
       <FinishTime result={result} />
       <Heading className="mt-3 text-2xl">

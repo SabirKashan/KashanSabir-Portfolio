@@ -32,8 +32,8 @@ export async function RaceDay({ race, today }: { race: Race; today: Day }) {
   const t = await getTranslate();
   const days = daysToGo(race, today);
   return (
-    <p className="mb-2 flex flex-wrap justify-between gap-x-4 font-semibold">
-      <span className="text-soft">
+    <p className="bib-band justify-between">
+      <span>
         {race.date_confirmed ? weekdayName(t, weekdayOf(race.race_date)) : t("races.notConfirmed")}
       </span>
       {days !== null && <span>{days === 0 ? t("countdown.today") : t("countdown.days", { count: days })}</span>}

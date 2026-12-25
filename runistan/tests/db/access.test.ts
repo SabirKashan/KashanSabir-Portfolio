@@ -22,7 +22,7 @@ describe("row level security", () => {
        from pg_class c join pg_namespace n on n.oid = c.relnamespace
        where n.nspname = 'public' and c.relkind in ('r', 'p')`,
     );
-    expect(tables.length).toBe(14);
+    expect(tables.length).toBe(28);
     expect(tables.filter((table) => !table.rls)).toEqual([]);
   });
 
@@ -34,7 +34,10 @@ describe("row level security", () => {
          and has_any_column_privilege('anon', c.oid, 'select')
        order by 1`,
     );
-    expect(readable.map((table) => table.name)).toEqual(["cities", "clubs", "race_distances", "races"]);
+    expect(readable.map((table) => table.name)).toEqual([
+      "challenge_logos", "challenge_tickets", "challenge_winners", "challenges", "cities", "clubs",
+      "race_distances", "races", "season_races", "seasons",
+    ]);
   });
 
   it("lets a visitor without an account write only a request to hide a result", async () => {
@@ -60,10 +63,16 @@ describe("row level security", () => {
       ).map((row) => row.name);
 
     const open = [
+      "count_challenge_members",
+      "count_club_members",
+      "get_challenge_report",
       "get_profile",
       "get_race_review_summary",
       "get_result",
       "get_run",
+      "get_team_invite",
+      "list_leaderboard",
+      "list_league",
       "list_loaded_results",
       "list_profile_results",
       "list_race_results",
@@ -76,9 +85,23 @@ describe("row level security", () => {
       [
         ...open,
         "can_review_race",
+        "check_in",
+        "create_team",
+        "decide_challenge_run",
         "decide_review",
         "delete_my_account",
+        "get_attendance_code",
+        "get_my_challenge_score",
         "get_my_data",
+        "join_team",
+        "list_attendance",
+        "list_club_members",
+        "list_my_team",
+        "log_challenge_run",
+        "register_club",
+        "run_lucky_draw",
+        "save_my_club",
+        "set_club_leader",
         "list_people_coming",
         "list_run_requests",
         "save_race",
