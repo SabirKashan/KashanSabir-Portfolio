@@ -139,7 +139,8 @@ was sure, the runner changed nothing, and the date, the image and the pace give 
 
 The server signs what the reader saw, and the database checks the signature, so nobody can say "the reader was sure" by
 hand. The limits for each day (10 readings for a person, 300 for everyone) are in `start_reading()`. The model is in
-`src/config/running.ts`. It keeps what it gets for up to 30 days, and the privacy page says so when the reader is on.
+`src/config/running.ts`: a small and cheap one. When it reads too many screenshots wrong, choose a stronger one there.
+Anthropic keeps what it gets for up to 30 days, and the privacy page says so when the reader is on.
 
 ## Tests
 

@@ -102,6 +102,6 @@ export const ramadan = {
 
 /** Reads the screenshots of challenge runs. The limits for each day are in the database, in start_reading(). */
 export const screenshotReader = {
-  model: "claude-opus-5-6",
+  model: "claude-haiku-5-5",
   timeoutMs: 20_000,
 } as const;

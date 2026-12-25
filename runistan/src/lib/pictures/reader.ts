@@ -1,6 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { env } from "@/config/env";
 import { screenshotReader } from "@/config/running";
@@ -58,12 +58,9 @@ export const canRead = () => Boolean(env.anthropicKey && env.readerSecret);
 export async function readScreenshot(picture: Buffer, today: Day): Promise<Reading | null> {
   try {
     const client = new Anthropic({ apiKey: env.anthropicKey, timeout: screenshotReader.timeoutMs, maxRetries: 1 });
-    const response = await client.beta.messages.parse({
+    const response = await client.messages.parse({
       model: screenshotReader.model,
       max_tokens: 4000,
-      // When the model declines a picture by mistake, another model gets the same question.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
       system: instructions(today),
       messages: [
         {
@@ -74,7 +71,7 @@ export async function readScreenshot(picture: Buffer, today: Day): Promise<Readi
           ],
         },
       ],
-      output_config: { effort: "low", format: betaZodOutputFormat(Answer) },
+      output_config: { effort: "medium", format: zodOutputFormat(Answer) },
     });
     if (response.stop_reason !== "end_turn" || !response.parsed_output) {
       console.error("The screenshot reader gave no answer:", response.stop_reason);
