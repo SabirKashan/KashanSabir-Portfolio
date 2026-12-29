@@ -5,10 +5,10 @@ withDatabase();
 
 // These compare the seed with the brief, so they need a database that holds only the seed.
 describe.runIf(isFreshDatabase)("seed data", () => {
-  it("has the 5 cities, 5 clubs, 9 races and 9 weekly runs, and nothing else", async () => {
+  it("has 5 cities on the board, 5 clubs, 9 races and 9 weekly runs, and nothing else", async () => {
     const count = async (table: string) => (await sql(`select 1 from public.${table}`)).length;
     expect({
-      cities: await count("cities"),
+      cities: (await sql("select 1 from public.cities where featured")).length,
       clubs: await count("clubs"),
       races: await count("races"),
       weekly_runs: await count("weekly_runs"),

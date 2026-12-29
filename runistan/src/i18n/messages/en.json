@@ -22,7 +22,8 @@
     "ramadan": "Ramadan plan",
     "addClub": "Register your club",
     "privacy": "Your privacy",
-    "about": "About Runistan"
+    "about": "About Runistan",
+    "addRace": "Add a race"
   },
   "time": {
     "full": "{time} {part}",
@@ -455,7 +456,7 @@
     "disclaimer": "Based on weather model data, not a sensor on your street. General guide, not medical advice.",
     "credit": "Weather data by Open-Meteo.com",
     "airCredit": "Air data by atmosphere.copernicus.eu",
-    "cities": "Other cities",
+    "cities": "Other places",
     "howTitle": "How we choose",
     "how": "Each hour starts with 100 points. Dirty air, heat, cold, rain and the dark take points off. We never suggest an hour with an AQI above 200 or one that feels like 38°C or more.",
     "seeRuns": "See club runs this week",
@@ -511,8 +512,6 @@
     "nameHint": "People who join the same run can see it.",
     "handle": "Page address",
     "handleHint": "Your page is {url}",
-    "city": "City",
-    "noCity": "No city",
     "club": "Club",
     "noClub": "No club",
     "adult": "Are you 18 or older?",
@@ -587,7 +586,9 @@
       "seasonClosed": "This season is closed for new teams.",
       "teamFull": "This team already has four people.",
       "oneTeam": "You are already in a team in this season.",
-      "teamTaken": "This company already has a team with this name."
+      "teamTaken": "This company already has a team with this name.",
+      "dateOver": "This date is already over.",
+      "tooManyRaces": "Five of your races already wait for the admin."
     }
   },
   "notFound": {
@@ -691,7 +692,6 @@
       "editTitle": "Edit club",
       "name": "Name",
       "slug": "Address of the page",
-      "city": "City",
       "about": "About",
       "website": "Website",
       "instagram": "Instagram link",
@@ -814,7 +814,10 @@
       "add": "Add a season",
       "edit": "Edit season",
       "open": "Teams can still join"
-    }
+    },
+    "raceRequests": "Races people told us about",
+    "raceRequestsNote": "Check the date and the organiser first. Then make the page of the race.",
+    "makeRace": "Make its page"
   },
   "card": {
     "finisher": "Finisher",
@@ -1084,7 +1087,7 @@
   "privacy": {
     "intro": "What we keep about you, who can see it and how to delete it.",
     "keepTitle": "What we keep",
-    "keep": "You can look around without an account. When you sign in, we keep your email, the name you give us, your city and club, and a yes or no to \"Are you 18 or older?\". We also keep what you do here: the runs you join, the results you claim, your reviews, your clubs, your challenges and your team.",
+    "keep": "You can look around without an account. When you sign in, we keep your email, the name you give us, your city and club, and a yes or no to \"Are you 18 or older?\". We also keep what you do here: the runs you join, the results you claim, your reviews, your clubs, the races you tell us about, your challenges and your team.",
     "neverTitle": "What we never ask for",
     "never": "Your CNIC, blood group, home address or medical details. We do not sell your data and show no advertising that follows you.",
     "seeTitle": "Who can see it",
@@ -1094,7 +1097,7 @@
     "readerTitle": "Reading a screenshot",
     "reader": "When you choose a screenshot in a challenge, we send it to Anthropic, an AI company. Its program Claude reads the distance, the date and the time. We do not send your name or email with it, but the picture can show them. Anthropic does not train its models with it and normally deletes it within 30 days.",
     "partnersTitle": "Companies that help us",
-    "partners": "Supabase stores the data in France. Vercel runs the website. Google helps you sign in, only if you choose it, and gives us your name and email. Open-Meteo gives us the weather and learns nothing about you.",
+    "partners": "Supabase stores the data in France. Vercel runs the website. Google helps you sign in, only if you choose it, and gives us your name and email. Open-Meteo gives us the weather and learns nothing about you. When you ask for the town nearest to you, your phone finds it by itself. It does not send your place to us.",
     "cookiesTitle": "Cookies",
     "cookies": "We use cookies only to keep you signed in and to remember your language.",
     "yoursTitle": "Your data is yours",
@@ -1142,7 +1145,7 @@
       "races": "races to come",
       "runs": "club runs in 7 days",
       "clubs": "clubs",
-      "cities": "cities with live air data"
+      "cities": "towns with live air data"
     },
     "runners": {
       "for": "For runners",
@@ -1189,6 +1192,53 @@
       "free": "Free for runners and clubs. Nobody has to sign in to look around.",
       "honest": "Real races, runs and results only. When there is nothing yet, the page says so.",
       "private": "Your page is private until you make it public. We never show your email or phone number."
+    }
+  },
+  "place": {
+    "town": "Town or city",
+    "townHint": "Type the name and choose it. Your village is not there? Choose the town nearest to it.",
+    "village": "Village or area",
+    "villageHint": "Only if your place is not a town on the list.",
+    "settingsHint": "Your town comes first on the home page. If you live in a village, choose the town nearest to it.",
+    "choose": "We do not know this town. Type the name and choose one from the list, or choose the town nearest to you.",
+    "unknown": "We do not know this place. Try the town nearest to it.",
+    "find": "Find your town",
+    "findHint": "More than 400 towns in Pakistan, in English or Urdu.",
+    "show": "Show",
+    "near": "Find the town nearest to me",
+    "looking": "Looking for the nearest town",
+    "denied": "We could not find where you are. Type the name of your town.",
+    "far": "You seem to be far from every town on our list. Type a name.",
+    "pageText": "Air, heat, rain and daylight for more than 400 towns in Pakistan.",
+    "didYouMean": "Did you mean one of these?",
+    "popular": "Well-known places",
+    "villageTitle": "You live in a village?",
+    "villageText": "Choose the town nearest to you. The weather and air data cover a wide area, so the best hour is nearly the same.",
+    "credit": "Towns from GeoNames"
+  },
+  "addRace": {
+    "title": "Tell us about a race",
+    "text": "A race in your town or village? It is free to add, large or small.",
+    "steps": {
+      "one": "Sign in and tell us about the race.",
+      "two": "The admin checks the date and the organiser.",
+      "three": "Then everyone in Pakistan can see it here."
+    },
+    "name": "Name of the race",
+    "dateHint": "Leave it empty if the date is not fixed yet.",
+    "link": "Link",
+    "linkHint": "A page or a post where we can check the race.",
+    "about": "More about the race",
+    "aboutHint": "Who organises it, the distances and the fees.",
+    "noPhone": "Do not write a phone number or an email.",
+    "send": "Send the race",
+    "sent": "Thank you. The admin checks the race, and then it is on the site.",
+    "mine": "Races you told us about",
+    "noDate": "No date yet",
+    "status": {
+      "pending": "Waiting",
+      "approved": "On the site",
+      "rejected": "Not added"
     }
   }
 }

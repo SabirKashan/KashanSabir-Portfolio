@@ -4,7 +4,7 @@ import { AppLink } from "@/components/link";
 import { Page, PageTitle } from "@/components/page";
 import { Empty, Name } from "@/components/text";
 import { getTranslate } from "@/i18n/server";
-import { cityName, listCities, listClubs } from "@/lib/data/places";
+import { listCities, listClubs, placeName } from "@/lib/data/places";
 import { listRuns } from "@/lib/data/runs";
 import { formatDay, formatTime } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
@@ -46,7 +46,7 @@ export default async function ClubsPage() {
             <li key={club.id}>
               <article className="bib h-full">
                 <p className="bib-band">
-                  <span className="me-auto">{cityName(t.locale, city)}</span>
+                  <span className="me-auto">{placeName(t.locale, city, club.village)}</span>
                   <span className="tag">{t(club.verified ? "clubs.verified" : "clubs.notVerified")}</span>
                   {club.women_only && <span className="tag">{t("clubs.womenOnly")}</span>}
                 </p>

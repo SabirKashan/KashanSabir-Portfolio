@@ -23,7 +23,7 @@ export interface Race {
 
 const columns = `
   id, slug, name, organiser, race_date, date_confirmed, venue, signup_url, source_url, last_checked_at,
-  city:cities (id, slug, name, name_ur, lat, lng),
+  city:cities (id, slug, name, name_ur, lat, lng, featured),
   distances:race_distances (id, label, km, fee_min_pkr, fee_max_pkr, note, is_kids)
 ` as const;
 

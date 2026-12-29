@@ -11,6 +11,8 @@ export interface City {
   name_ur: string;
   lat: number;
   lng: number;
+  /** On the board on Home. Every other town is found by its name. */
+  featured: boolean;
 }
 
 export interface Club {
@@ -18,6 +20,8 @@ export interface Club {
   slug: string;
   name: string;
   city_id: string;
+  /** A village that is not on the list. The city is then the nearest town. */
+  village: string | null;
   about: string | null;
   website: string | null;
   instagram: string | null;
@@ -30,7 +34,7 @@ export interface Club {
 
 export const listCities = cache(async (): Promise<City[]> => {
   const db = await getDb();
-  return rows(db.from("cities").select("id, slug, name, name_ur, lat, lng").order("name"));
+  return rows(db.from("cities").select("id, slug, name, name_ur, lat, lng, featured").order("name"));
 });
 
 export const listClubs = cache(async (): Promise<Club[]> => {
@@ -45,3 +49,7 @@ export const getClub = cache(async (slug: string): Promise<Club | null> => {
 
 export const cityName = (locale: Locale, city: Pick<City, "name" | "name_ur">) =>
   locale === "ur" ? city.name_ur : city.name;
+
+/** "Mankiala, Gujar Khan": the village first, then the town next to it. */
+export const placeName = (locale: Locale, city: Pick<City, "name" | "name_ur">, village: string | null) =>
+  [village, cityName(locale, city)].filter((name) => name !== null).join(locale === "ur" ? "، " : ", ");

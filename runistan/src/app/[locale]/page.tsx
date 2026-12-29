@@ -8,6 +8,7 @@ import { AppLink } from "@/components/link";
 import { Page, Section } from "@/components/page";
 import { ResultSearch } from "@/components/result-search";
 import { RunCard } from "@/components/run-card";
+import { FindTown } from "@/components/town-finder";
 import { site } from "@/config/site";
 import { isLocale } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
@@ -71,6 +72,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Suspense fallback={<div className="board min-h-96 p-5 text-mist">{t("home.loadingHours")}</div>}>
           <ConditionsBoard cities={cities} now={now} />
         </Suspense>
+        <div className="mt-5">
+          <FindTown />
+        </div>
       </Section>
 
       <Section title={t("home.runsTitle")}>

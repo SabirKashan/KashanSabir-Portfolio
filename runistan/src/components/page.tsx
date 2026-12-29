@@ -20,9 +20,10 @@ const more = [
   { key: "challenges", href: "/challenges" },
   { key: "league", href: "/league" },
   { key: "ramadan", href: `/ramadan/${site.defaultCity}` },
-  { key: "bestTime", href: `/best-time/${site.defaultCity}` },
+  { key: "bestTime", href: "/best-time" },
   { key: "about", href: "/about" },
   { key: "addClub", href: "/clubs/new" },
+  { key: "addRace", href: "/races/new" },
   { key: "privacy", href: "/privacy" },
 ] as const;
 
@@ -149,5 +150,21 @@ export function Section({ title, action, children }: { title: ReactNode; action?
       </div>
       {children}
     </section>
+  );
+}
+
+/** What happens next, above a form. */
+export function NumberedSteps({ steps }: { steps: string[] }) {
+  return (
+    <ol className="mb-8 space-y-3">
+      {steps.map((step, i) => (
+        <li key={step} className="flex items-center gap-4">
+          <span aria-hidden className="grid size-11 flex-none place-items-center rounded-button bg-ink font-number text-2xl leading-none font-bold text-card">
+            {i + 1}
+          </span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

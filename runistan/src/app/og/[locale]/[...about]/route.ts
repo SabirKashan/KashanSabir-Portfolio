@@ -4,7 +4,7 @@ import { isLocale } from "@/i18n/config";
 import { goalText } from "@/components/challenge-card";
 import { createTranslate, formatNumber, type Translate } from "@/i18n/translate";
 import { getChallenge } from "@/lib/data/challenges";
-import { cityName, getClub, listCities } from "@/lib/data/places";
+import { cityName, getClub, listCities, placeName } from "@/lib/data/places";
 import { getProfile, listProfileResults } from "@/lib/data/profiles";
 import { getRace } from "@/lib/data/races";
 import { getResult } from "@/lib/data/results";
@@ -69,7 +69,7 @@ const things: Record<string, { cache: string; about: About }> = {
       const club = await getClub(slug);
       if (!club) return null;
       const city = (await listCities()).find(({ id }) => id === club.city_id)!;
-      return { kind: { text: t("card.runningClub") }, title: club.name, facts: [cityName(t.locale, city)] };
+      return { kind: { text: t("card.runningClub") }, title: club.name, facts: [placeName(t.locale, city, club.village)] };
     },
   },
 

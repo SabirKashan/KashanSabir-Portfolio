@@ -12,13 +12,14 @@ const resultColumns = `
 ` as const;
 const personColumns = `handle, display_name, is_public` as const;
 
-type Queue = "result_claims" | "race_reviews" | "club_claims" | "hide_requests" | "clubs" | "challenge_runs" | "teams";
+type Queue = "result_claims" | "race_reviews" | "club_claims" | "hide_requests" | "clubs" | "challenge_runs" | "teams" | "race_suggestions";
 
 /** Clubs that people registered: the ones that wait, and the ones that were rejected. */
 export async function listClubRequests() {
   const db = await getDb();
   const columns = `
     id, slug, name, about, website, instagram, strava_club, status, created_at,
+    village, city:cities (name, name_ur),
     leaders:club_leaders (person:profiles (${personColumns}))
   ` as const;
   const [waiting, decided] = await Promise.all([

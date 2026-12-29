@@ -5,6 +5,7 @@ import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config"
 import type { Translate } from "@/i18n/translate";
 import { isId } from "@/lib/data/query";
 import { FormProblem, readForm } from "@/lib/form-reader";
+import { readPlace } from "@/lib/place-form";
 import { readClub, readWeeklyRun } from "@/lib/club-forms";
 import type { FormState } from "@/lib/forms";
 import { done, explain, failed, forAdmin, outcome } from "./shared";
@@ -39,6 +40,13 @@ export async function decideClubClaim(locale: Locale, claimId: string, status: D
 export async function decideClub(locale: Locale, clubId: string, status: Decision): Promise<FormState> {
   return forAdmin(locale, async ({ t, db }) =>
     outcome(t, await db.from("clubs").update({ status }).eq("id", clubId).select("id")),
+  );
+}
+
+/** Says no to a race that someone told us about. Saying yes means making its page. */
+export async function rejectSuggestion(locale: Locale, suggestionId: string): Promise<FormState> {
+  return forAdmin(locale, async ({ t, db }) =>
+    outcome(t, await db.from("race_suggestions").update({ status: "rejected" }).eq("id", suggestionId).select("id")),
   );
 }
 
@@ -98,7 +106,7 @@ export async function saveRace(locale: Locale, race: { id: string; slug: string 
       name,
       slug: form.slug("slug", t("admin.race.slug"), name),
       organiser: form.needed("organiser", t("admin.race.organiser"), 120),
-      city_id: form.needed("city", t("admin.race.city"), 36),
+      city_id: await readPlace(t, data, t("admin.race.city")),
       // Without a confirmed date only the month counts.
       race_date: confirmed ? day : `${day.slice(0, 7)}-01`,
       date_confirmed: confirmed,
@@ -107,6 +115,8 @@ export async function saveRace(locale: Locale, race: { id: string; slug: string 
       source_url: form.link("source_url", t("admin.race.source")),
       last_checked_at: form.ticked("checked") ? new Date().toISOString() : null,
     };
+    // This is the address of the form for a race that someone tells us about.
+    if (details.slug === "new") return failed(t("form.error.slugTaken"));
     const { data: saved, error } = await db.rpc("save_race", {
       // The generated type does not know that this one can be empty: it is for a new race.
       p_race_id: (race?.id ?? null) as string,
@@ -116,6 +126,9 @@ export async function saveRace(locale: Locale, race: { id: string; slug: string 
     if (error?.message.includes("foreign key")) return failed(t("form.error.distanceHasResults"));
     if (error) return explain(t, error);
     slug = saved;
+    // A race that someone told us about is now on the site, so it leaves the list.
+    const suggestion = form.text("suggestion", "", 36);
+    if (!race && suggestion) await db.from("race_suggestions").update({ status: "approved" }).eq("id", suggestion);
     return done(t("admin.saved"));
   });
   // A new race, or a race with a new address, has its form on another page.
@@ -161,7 +174,7 @@ export async function saveClub(locale: Locale, club: { id: string; slug: string 
     const details = {
       name,
       slug: form.slug("slug", t("admin.club.slug"), name),
-      ...readClub(t, data),
+      ...(await readClub(t, data)),
       verified: form.ticked("verified"),
     };
     const result = club

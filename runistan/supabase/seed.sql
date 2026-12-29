@@ -1,13 +1,13 @@
--- The only data the app starts with. Checked on 24 December 2026.
+-- The data the app starts with, next to the list of places in the migrations. Checked on 24 December 2026.
 -- Safe to run again: rows that already exist are left as they are.
 -- There are no race results here. Load them on the admin page, from a CSV that the organiser agreed to share.
 
-insert into public.cities (slug, name, name_ur, lat, lng) values
-  ('islamabad', 'Islamabad', 'اسلام آباد', 33.6844, 73.0479),
-  ('rawalpindi', 'Rawalpindi', 'راولپنڈی', 33.5651, 73.0169),
-  ('lahore', 'Lahore', 'لاہور', 31.5204, 74.3587),
-  ('karachi', 'Karachi', 'کراچی', 24.8607, 67.0011),
-  ('nathia-gali', 'Nathia Gali', 'نتھیا گلی', 34.0729, 73.3812)
+insert into public.cities (slug, name, name_ur, lat, lng, featured) values
+  ('islamabad', 'Islamabad', 'اسلام آباد', 33.6844, 73.0479, true),
+  ('rawalpindi', 'Rawalpindi', 'راولپنڈی', 33.5651, 73.0169, true),
+  ('lahore', 'Lahore', 'لاہور', 31.5204, 74.3587, true),
+  ('karachi', 'Karachi', 'کراچی', 24.8607, 67.0011, true),
+  ('nathia-gali', 'Nathia Gali', 'نتھیا گلی', 34.0729, 73.3812, true)
 on conflict do nothing;
 
 insert into public.clubs (slug, name, city_id, website, strava_club)

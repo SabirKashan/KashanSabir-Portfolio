@@ -1,7 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 import { getTranslate } from "@/i18n/server";
+import { cityName, type City } from "@/lib/data/places";
 import { SendButton } from "./action-form";
 import { PhotoInput, ScreenshotInput } from "./photo-field";
+import { PlaceInput } from "./place-input";
 
 const looks = { plain: "button", main: "button button-main", bad: "button button-bad" };
 
@@ -81,6 +83,28 @@ export function TextArea({ label, hint, optional, form, ...input }: Labelled & C
     <div>
       <Label id={idOf(field)} label={label} hint={hint} optional={optional} />
       <textarea id={idOf(field)} aria-describedby={describe(field)} required={!optional} className="field" {...input} />
+    </div>
+  );
+}
+
+/** Any town in Pakistan, by its name. */
+export async function PlaceField({ city, label, hint, optional, form, ...input }: Omit<Labelled, "label"> & { label: string; city?: City; placeholder?: string }) {
+  const t = await getTranslate();
+  const field = { name: input.name, label, hint, optional, form };
+  const id = idOf(field);
+  return (
+    <div>
+      <Label id={id} label={label} hint={hint} optional={optional} />
+      <PlaceInput
+        id={id}
+        aria-describedby={describe(field)}
+        listLabel={label}
+        required={!optional}
+        locale={t.locale}
+        defaultValue={city && cityName(t.locale, city)}
+        unknownText={t("place.unknown")}
+        {...input}
+      />
     </div>
   );
 }

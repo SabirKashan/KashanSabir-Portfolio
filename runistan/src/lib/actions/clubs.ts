@@ -32,7 +32,7 @@ export async function registerClub(locale: Locale, _: FormState, data: FormData)
   let slug: string | null = null;
   const state = await forUser(locale, async ({ t, db }) => {
     const name = readForm(t, data).needed("name", t("admin.club.name"), 80);
-    const details = { name, ...readClub(t, data) };
+    const details = { name, ...(await readClub(t, data)) };
     const base = slugFrom(name) || "club";
     // Another club can have the same name, and "new" is the address of the form itself.
     for (const address of [base, `${base}-${randomBytes(2).toString("hex")}`]) {
@@ -54,7 +54,7 @@ export async function saveMyClub(locale: Locale, clubId: string, _: FormState, d
   return forUser(locale, async ({ t, db }) => {
     // The name is only in the form while the club waits for the admin.
     const name = readForm(t, data).text("name", t("admin.club.name"), 80);
-    const { error } = await db.rpc("save_my_club", { p_club_id: clubId, p_club: { name, ...readClub(t, data) } });
+    const { error } = await db.rpc("save_my_club", { p_club_id: clubId, p_club: { name, ...(await readClub(t, data)) } });
     return error ? explain(t, error) : done(t("admin.saved"));
   });
 }

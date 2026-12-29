@@ -1,5 +1,6 @@
 import { bestTime } from "@/config/running";
 import { getTranslate } from "@/i18n/server";
+import { getMyProfile } from "@/lib/auth";
 import type { BestTimePlan } from "@/lib/best-time";
 import { airBand } from "@/lib/best-time/aqi";
 import { cityName, type City } from "@/lib/data/places";
@@ -8,12 +9,15 @@ import { formatTime } from "@/lib/format";
 import { dayOf } from "@/lib/time";
 import { AppLink } from "./link";
 
-/** Every city on one board: the best hour to run, the air right now, and the shape of the next 24 hours. */
+/** The large cities on one board, below the town of the person who is signed in: the best hour to run, the air right now, and the shape of the next 24 hours. */
 export async function ConditionsBoard({ cities, now }: { cities: City[]; now: Date }) {
-  const plans = await Promise.all(cities.map((city) => getBestTime(city, now)));
+  const profile = await getMyProfile();
+  const mine = cities.find(({ id }) => id === profile?.city_id);
+  const shown = [...(mine ? [mine] : []), ...cities.filter((city) => city.featured && city !== mine)];
+  const plans = await Promise.all(shown.map((city) => getBestTime(city, now)));
   return (
     <ul className="board divide-y divide-lane">
-      {cities.map((city, i) => (
+      {shown.map((city, i) => (
         <li key={city.id}>
           <CityRow city={city} plan={plans[i]} now={now} />
         </li>

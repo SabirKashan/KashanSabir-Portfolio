@@ -1,15 +1,18 @@
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { AdminPage, adminMetadata } from "@/components/admin/admin-page";
-import { CheckField, SelectField, Submit, TextField } from "@/components/fields";
+import { CheckField, PlaceField, Submit, TextField } from "@/components/fields";
 import { AppLink } from "@/components/link";
 import { Section } from "@/components/page";
+import { Words } from "@/components/text";
 import { getTranslate } from "@/i18n/server";
 import { deleteRace, saveRace } from "@/lib/actions/admin";
 import { requireAdmin } from "@/lib/auth";
-import { cityName, listCities } from "@/lib/data/places";
+import { listCities } from "@/lib/data/places";
+import { getSuggestion } from "@/lib/data/race-suggestions";
 import { getRace, type Race } from "@/lib/data/races";
 import { formatDay } from "@/lib/format";
+import { one } from "@/lib/search-params";
 import { dayOf } from "@/lib/time";
 
 export const generateMetadata = adminMetadata("admin.races");
@@ -23,6 +26,8 @@ export default async function AdminRacePage({ params, searchParams }: PageProps<
   const [{ id: slug }, search] = await Promise.all([params, searchParams]);
   const [t, race, cities] = await Promise.all([getTranslate(), slug === "new" ? null : getRace(slug), listCities()]);
   if (!race && slug !== "new") notFound();
+  // A race that someone told us about fills in the form. The admin checks it and adds the rest.
+  const told = race ? null : await getSuggestion(one(search.from) ?? "");
 
   return (
     <AdminPage
@@ -32,7 +37,9 @@ export default async function AdminRacePage({ params, searchParams }: PageProps<
       message={search.saved ? t("admin.saved") : null}
     >
       <ActionForm action={saveRace.bind(null, t.locale, race && { id: race.id, slug: race.slug })} className="space-y-5">
-        <TextField name="name" label={t("admin.race.name")} defaultValue={race?.name} maxLength={120} dir="auto" />
+        {told && <input type="hidden" name="suggestion" value={told.id} />}
+        {told?.about && <Words className="panel p-4">{told.about}</Words>}
+        <TextField name="name" label={t("admin.race.name")} defaultValue={(race ?? told)?.name} maxLength={120} dir="auto" />
         <TextField
           name="slug"
           label={t("admin.race.slug")}
@@ -43,13 +50,8 @@ export default async function AdminRacePage({ params, searchParams }: PageProps<
           dir="ltr"
         />
         <TextField name="organiser" label={t("admin.race.organiser")} defaultValue={race?.organiser} maxLength={120} dir="auto" />
-        <SelectField
-          name="city"
-          label={t("admin.race.city")}
-          defaultValue={race?.city.id}
-          options={cities.map((city) => ({ value: city.id, label: cityName(t.locale, city) }))}
-        />
-        <TextField type="date" name="date" label={t("admin.race.date")} defaultValue={race?.race_date} />
+        <PlaceField name="city" label={t("admin.race.city")} city={cities.find(({ id }) => id === (race ?? told)?.city.id)} />
+        <TextField type="date" name="date" label={t("admin.race.date")} defaultValue={(race ?? told)?.race_date ?? undefined} />
         <CheckField
           name="confirmed"
           label={t("admin.race.confirmed")}
@@ -60,13 +62,13 @@ export default async function AdminRacePage({ params, searchParams }: PageProps<
           name="venue"
           label={t("admin.race.venue")}
           hint={t("admin.race.venueHint")}
-          defaultValue={race?.venue ?? ""}
+          defaultValue={race?.venue ?? told?.village ?? ""}
           maxLength={160}
           optional
           dir="auto"
         />
         <TextField type="url" name="signup_url" label={t("admin.race.signUp")} defaultValue={race?.signup_url ?? ""} optional dir="ltr" />
-        <TextField type="url" name="source_url" label={t("admin.race.source")} defaultValue={race?.source_url ?? ""} optional dir="ltr" />
+        <TextField type="url" name="source_url" label={t("admin.race.source")} defaultValue={race?.source_url ?? told?.link ?? ""} optional dir="ltr" />
 
         <div>
           <h2 className="mt-8 text-2xl">{t("admin.race.distances")}</h2>

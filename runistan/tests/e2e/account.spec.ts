@@ -46,7 +46,7 @@ test("a page is private until the runner makes it public", async ({ page, browse
 
   await page.goto("/settings");
   await page.getByLabel("Everyone").check();
-  await page.getByLabel("City").selectOption("Lahore");
+  await page.getByLabel("Town or city").fill("Lahore");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved.")).toBeVisible();
 

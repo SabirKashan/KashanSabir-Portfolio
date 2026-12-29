@@ -48,7 +48,15 @@ export default async function RacesPage({ searchParams }: PageProps<"/[locale]/r
 
   return (
     <Page nav="races" path={pathWith("/races", { ...when, ...filters })} wide>
-      <PageTitle>{t("races.title")}</PageTitle>
+      <PageTitle
+        more={
+          <AppLink href="/races/new" className="button mt-4">
+            {t("nav.addRace")}
+          </AppLink>
+        }
+      >
+        {t("races.title")}
+      </PageTitle>
 
       <ul aria-label={t("races.whenLabel")} className="mb-4 flex gap-2">
         {([false, true] as const).map((past) => (

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/action-form";
-import { CheckField, RadioField, SelectField, Submit, TextField } from "@/components/fields";
+import { CheckField, PlaceField, RadioField, SelectField, Submit, TextField } from "@/components/fields";
 import { AppLink } from "@/components/link";
 import { Page, PageTitle, Section } from "@/components/page";
 import { site } from "@/config/site";
 import { getTranslate } from "@/i18n/server";
 import { deleteAccount, saveSettings, signOut } from "@/lib/actions/account";
 import { getMyProfile, requireUser } from "@/lib/auth";
-import { cityName, listCities, listClubs } from "@/lib/data/places";
+import { listCities, listClubs } from "@/lib/data/places";
 import { safePath } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
 import { one, pathWith } from "@/lib/search-params";
@@ -52,13 +52,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/[locale
           autoComplete="off"
           dir="ltr"
         />
-        <SelectField
-          name="city"
-          label={t("settings.city")}
-          empty={t("settings.noCity")}
-          defaultValue={profile.city_id ?? ""}
-          options={cities.map((city) => ({ value: city.id, label: cityName(t.locale, city) }))}
-        />
+        <PlaceField name="city" label={t("place.town")} hint={t("place.settingsHint")} city={cities.find(({ id }) => id === profile.city_id)} optional />
         <SelectField
           name="club"
           label={t("settings.club")}

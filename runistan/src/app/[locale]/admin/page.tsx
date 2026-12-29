@@ -9,13 +9,14 @@ export const generateMetadata = adminMetadata("admin.title");
 
 export default async function AdminHome() {
   await requireAdmin();
-  const [t, claims, reviews, clubClaims, hideRequests, clubs, challengeRuns, teams] = await Promise.all([
+  const [t, claims, reviews, clubClaims, hideRequests, clubs, races, challengeRuns, teams] = await Promise.all([
     getTranslate(),
     countWaiting("result_claims"),
     countWaiting("race_reviews"),
     countWaiting("club_claims"),
     countWaiting("hide_requests"),
     countWaiting("clubs"),
+    countWaiting("race_suggestions"),
     countWaiting("challenge_runs"),
     countWaiting("teams"),
   ]);
@@ -26,6 +27,7 @@ export default async function AdminHome() {
     { href: "/admin/reviews", label: t("admin.reviews"), count: reviews },
     { href: "/admin/club-claims", label: t("admin.clubClaims"), count: clubClaims },
     { href: "/admin/club-requests", label: t("admin.clubRequests"), count: clubs },
+    { href: "/admin/race-requests", label: t("admin.raceRequests"), count: races },
     { href: "/admin/challenge-runs", label: t("admin.challengeRuns"), count: challengeRuns },
     { href: "/admin/teams", label: t("admin.teams"), count: teams },
   ];

@@ -14,7 +14,7 @@ import { localePath } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
 import { claimClub, joinClub, leaveClub, takeBackClubClaim } from "@/lib/actions/clubs";
 import { getUser } from "@/lib/auth";
-import { cityName, getClub, listCities, type Club } from "@/lib/data/places";
+import { getClub, listCities, placeName, type Club } from "@/lib/data/places";
 import { countMembers, getMyClubStatus, getMyMembership } from "@/lib/data/club-claims";
 import { listRuns, type Run } from "@/lib/data/runs";
 import { formatDayFromNow, formatTime, weekdayName } from "@/lib/format";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/clubs/[s
   const { slug } = await params;
   const [t, club, cities] = await Promise.all([getTranslate(), getClub(slug), listCities()]);
   if (!club) notFound();
-  const city = cityName(t.locale, cities.find(({ id }) => id === club.city_id)!);
+  const city = placeName(t.locale, cities.find(({ id }) => id === club.city_id)!, club.village);
   return pageMetadata(t, {
     path: `/clubs/${slug}`,
     title: club.name,
@@ -51,7 +51,7 @@ export default async function ClubPage({ params }: PageProps<"/[locale]/clubs/[s
 
   const path = `/clubs/${slug}`;
   const cityRow = cities.find(({ id }) => id === club.city_id)!;
-  const city = cityName(t.locale, cityRow);
+  const city = placeName(t.locale, cityRow, club.village);
   const next = runs.find(({ status }) => status === "scheduled");
   const links = [
     { href: club.website, label: t("club.website") },

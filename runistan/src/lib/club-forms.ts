@@ -2,6 +2,7 @@ import type { Translate } from "@/i18n/translate";
 import { levels, runTypes } from "./data/runs";
 import { FormProblem, readForm } from "./form-reader";
 import { parsePace } from "./format";
+import { readPlace } from "./place-form";
 
 const oneOf = <T extends string>(list: T[], value: string | null): T | null => list.find((item) => item === value) ?? null;
 
@@ -37,10 +38,11 @@ export function readWeeklyRun(t: Translate, data: FormData) {
 }
 
 /** What a club says about itself. The name, the address and "verified" are not in here. */
-export function readClub(t: Translate, data: FormData) {
+export async function readClub(t: Translate, data: FormData) {
   const form = readForm(t, data);
   return {
-    city_id: form.needed("city", t("admin.club.city"), 36),
+    city_id: await readPlace(t, data, t("place.town")),
+    village: form.text("village", t("place.village"), 60),
     about: form.text("about", t("admin.club.about"), 1000),
     website: form.link("website", t("admin.club.website")),
     instagram: form.link("instagram", t("admin.club.instagram")),

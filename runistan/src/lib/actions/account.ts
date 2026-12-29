@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { site } from "@/config/site";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 import { readForm } from "@/lib/form-reader";
+import { readOptionalPlace } from "@/lib/place-form";
 import type { FormState } from "@/lib/forms";
 import { safePath } from "@/lib/links";
 import { getDb } from "@/lib/supabase/server";
@@ -52,7 +53,7 @@ export async function saveSettings(locale: Locale, next: string | null, _: FormS
       .update({
         display_name: form.needed("name", t("settings.name"), 60).replace(/\s+/g, " "),
         handle: form.needed("handle", t("settings.handle"), 60).toLowerCase().replace(/\s+/g, "-"),
-        city_id: form.text("city", t("settings.city"), 36),
+        city_id: await readOptionalPlace(t, data, t("place.town")),
         club_id: form.text("club", t("settings.club"), 36),
         // Only "yes" or "no" is stored, never an age or a date of birth.
         is_adult: adult === "yes" ? true : adult === "no" ? false : null,

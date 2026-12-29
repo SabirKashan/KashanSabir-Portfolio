@@ -22,7 +22,7 @@ describe("row level security", () => {
        from pg_class c join pg_namespace n on n.oid = c.relnamespace
        where n.nspname = 'public' and c.relkind in ('r', 'p')`,
     );
-    expect(tables.length).toBe(28);
+    expect(tables.length).toBe(29);
     expect(tables.filter((table) => !table.rls)).toEqual([]);
   });
 

@@ -21,6 +21,7 @@ test("a club signs up, adds a run, and is on the site after the admin approves i
   const name = `E2E Club ${unique()}`;
   const slug = name.toLowerCase().replaceAll(" ", "-");
   await page.getByLabel("Name of the club").fill(name);
+  await page.getByLabel("Town or city").fill("Lahore");
   await page.getByLabel("About").first().fill("Call us on 0300 1234567");
   await page.getByRole("button", { name: "Register the club" }).click();
   await expect(page.getByText("Take the phone number or email out of the text.")).toBeVisible();

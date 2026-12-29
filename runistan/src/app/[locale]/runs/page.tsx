@@ -66,7 +66,10 @@ export default async function RunsPage({ searchParams }: PageProps<"/[locale]/ru
           label={t("filters.city")}
           empty={t("filters.anyCity")}
           defaultValue={city?.slug ?? ""}
-          options={cities.map((item) => ({ value: item.slug, label: cityName(t.locale, item) }))}
+          // Only towns with a run, and the town that is already chosen.
+          options={cities
+            .filter((item) => item === city || runs.some((run) => run.city_slug === item.slug))
+            .map((item) => ({ value: item.slug, label: cityName(t.locale, item) }))}
         />
         <SelectField
           name="club"

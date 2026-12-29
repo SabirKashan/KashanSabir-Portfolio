@@ -4,6 +4,7 @@ import { BestTimeAdvice, BestTimeStrip, HourList, StripLegend } from "@/componen
 import { AppLink, OutLink } from "@/components/link";
 import { Page, PageTitle, Section } from "@/components/page";
 import { WhatsAppButton } from "@/components/share";
+import { FindTown, TownLinks } from "@/components/town-finder";
 import { bestTime } from "@/config/running";
 import { getTranslate } from "@/i18n/server";
 import type { Translate } from "@/i18n/translate";
@@ -61,6 +62,9 @@ export default async function BestTimePage({ params }: PageProps<"/[locale]/best
           <OutLink href="https://atmosphere.copernicus.eu/" className="link link-row">
             {t("bestTime.airCredit")}
           </OutLink>
+          <OutLink href="https://www.geonames.org/" className="link link-row">
+            {t("place.credit")}
+          </OutLink>
         </p>
       </div>
 
@@ -80,17 +84,10 @@ export default async function BestTimePage({ params }: PageProps<"/[locale]/best
       </Section>
 
       <Section title={t("bestTime.cities")}>
-        <ul className="flex flex-wrap gap-x-6">
-          {cities
-            .filter((other) => other.slug !== slug)
-            .map((other) => (
-              <li key={other.id}>
-                <AppLink href={`/best-time/${other.slug}`} className="link link-row">
-                  {cityName(t.locale, other)}
-                </AppLink>
-              </li>
-            ))}
-        </ul>
+        <TownLinks cities={cities.filter((other) => other.featured && other.slug !== slug)} />
+        <div className="mt-3">
+          <FindTown />
+        </div>
       </Section>
     </Page>
   );

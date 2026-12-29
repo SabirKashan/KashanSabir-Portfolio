@@ -6,6 +6,7 @@ import { getTranslate } from "@/i18n/server";
 import { decideClub } from "@/lib/actions/admin";
 import { requireAdmin } from "@/lib/auth";
 import { listClubRequests } from "@/lib/data/admin";
+import { placeName } from "@/lib/data/places";
 
 export const generateMetadata = adminMetadata("admin.clubRequests");
 
@@ -23,6 +24,7 @@ export default async function ClubRequestsPage() {
                 <Name>{club.name}</Name>
               </AppLink>
             </p>
+            <p>{placeName(t.locale, club.city, club.village)}</p>
             {club.leaders.map(({ person }) => (
               <AskedBy key={person.handle} person={person} />
             ))}

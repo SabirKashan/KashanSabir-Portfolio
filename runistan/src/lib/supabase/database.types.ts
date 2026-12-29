@@ -205,14 +205,14 @@ isOneToOne: false
                   ]
                 },"cities": {
                   Row: {
-                    "id": string,"lat": number,"lng": number,"name": string,"name_ur": string,"slug": string
+                    "featured": boolean,"id": string,"lat": number,"lng": number,"name": string,"name_ur": string,"slug": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: string,"lat": number,"lng": number,"name": string,"name_ur": string,"slug": string
+                    "featured"?: boolean,"id"?: string,"lat": number,"lng": number,"name": string,"name_ur": string,"slug": string
                   }
                   Update: {
-                    "id"?: string,"lat"?: number,"lng"?: number,"name"?: string,"name_ur"?: string,"slug"?: string
+                    "featured"?: boolean,"id"?: string,"lat"?: number,"lng"?: number,"name"?: string,"name_ur"?: string,"slug"?: string
                   }
                   Relationships: [
                     
@@ -297,14 +297,14 @@ isOneToOne: false
                   ]
                 },"clubs": {
                   Row: {
-                    "about": string | null,"city_id": string,"created_at": string,"id": string,"instagram": string | null,"name": string,"slug": string,"status": string,"strava_club": string | null,"verified": boolean,"website": string | null,"women_only": boolean
+                    "about": string | null,"city_id": string,"created_at": string,"id": string,"instagram": string | null,"name": string,"slug": string,"status": string,"strava_club": string | null,"verified": boolean,"village": string | null,"website": string | null,"women_only": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "about"?: string | null,"city_id": string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name": string,"slug": string,"status"?: string,"strava_club"?: string | null,"verified"?: boolean,"website"?: string | null,"women_only"?: boolean
+                    "about"?: string | null,"city_id": string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name": string,"slug": string,"status"?: string,"strava_club"?: string | null,"verified"?: boolean,"village"?: string | null,"website"?: string | null,"women_only"?: boolean
                   }
                   Update: {
-                    "about"?: string | null,"city_id"?: string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name"?: string,"slug"?: string,"status"?: string,"strava_club"?: string | null,"verified"?: boolean,"website"?: string | null,"women_only"?: boolean
+                    "about"?: string | null,"city_id"?: string,"created_at"?: string,"id"?: string,"instagram"?: string | null,"name"?: string,"slug"?: string,"status"?: string,"strava_club"?: string | null,"verified"?: boolean,"village"?: string | null,"website"?: string | null,"women_only"?: boolean
                   }
                   Relationships: [
                     {
@@ -401,6 +401,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "race_reviews_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"race_suggestions": {
+                  Row: {
+                    "about": string | null,"city_id": string,"created_at": string,"id": string,"link": string | null,"name": string,"race_date": string | null,"status": string,"user_id": string,"village": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "about"?: string | null,"city_id": string,"created_at"?: string,"id"?: string,"link"?: string | null,"name": string,"race_date"?: string | null,"status"?: string,"user_id": string,"village"?: string | null
+                  }
+                  Update: {
+                    "about"?: string | null,"city_id"?: string,"created_at"?: string,"id"?: string,"link"?: string | null,"name"?: string,"race_date"?: string | null,"status"?: string,"user_id"?: string,"village"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "race_suggestions_city_id_fkey"
+      columns: ["city_id"]
+isOneToOne: false
+      referencedRelation: "cities"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "race_suggestions_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"

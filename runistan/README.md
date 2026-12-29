@@ -31,7 +31,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The database starts with the five cities, nine races, nine weekly runs and five clubs from the brief, and nothing
+The database starts with about 440 towns in Pakistan and the nine races, nine weekly runs and five clubs from the brief, and nothing
 else. `npm run db:reset` brings it back to that point.
 
 Emails do not leave your computer. Read the sign-in link at http://127.0.0.1:54324.
@@ -96,12 +96,20 @@ The admin area is at `/admin`. Everyone else gets "page not found" there.
 | Colours, fonts and the bib card | `src/app/globals.css`, and `src/lib/pictures/picture.ts` for the images |
 | Races, runs, clubs, results, challenges and league seasons | the admin area |
 
-A new city needs one line of SQL. It then shows up in every filter and gets its own "best time" page:
+## Towns
+
+The towns come from GeoNames (CC BY 4.0, with corrections) and are in `supabase/migrations/20261229000001_places.sql`.
+A missing one needs one line of SQL. People then find it in every form, and it has its own "best time" page:
 
 ```sql
 insert into public.cities (slug, name, name_ur, lat, lng)
-values ('peshawar', 'Peshawar', 'پشاور', 34.0151, 71.5249);
+values ('mankiala', 'Mankiala', 'مانکیالہ', 33.42, 73.25);
 ```
+
+`featured = true` puts a town on the board on Home. A club or a race in a village names its nearest town and the
+village. "Find the town nearest to me" compares the place of the phone with the list on the phone itself.
+
+People send in races at `/races/new`. The admin checks them at `/admin/race-requests` and makes the page from there.
 
 ## The skylines and the bib
 

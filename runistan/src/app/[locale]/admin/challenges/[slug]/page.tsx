@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { AdminPage, adminMetadata } from "@/components/admin/admin-page";
-import { CheckField, PhotoField, SelectField, Submit, TextArea, TextField } from "@/components/fields";
+import { CheckField, PhotoField, PlaceField, SelectField, Submit, TextArea, TextField } from "@/components/fields";
 import { AppLink } from "@/components/link";
 import { Section } from "@/components/page";
 import { getTranslate } from "@/i18n/server";
 import { drawPrizes, saveChallenge } from "@/lib/actions/challenges";
 import { requireAdmin } from "@/lib/auth";
 import { getChallenge, getReportToken, goalTypes } from "@/lib/data/challenges";
-import { cityName, listCities } from "@/lib/data/places";
+import { listCities } from "@/lib/data/places";
 
 export const generateMetadata = adminMetadata("nav.challenges");
 
@@ -33,12 +33,12 @@ export default async function EditChallengePage({ params, searchParams }: PagePr
         <TextField name="brand" label={t("admin.challenge.brand")} defaultValue={challenge?.brand} maxLength={60} dir="auto" />
         <PhotoField name="logo" label={t("admin.challenge.logo")} hint={t("admin.challenge.logoHint")} optional />
         <TextField type="color" name="colour" label={t("admin.challenge.colour")} defaultValue={challenge?.colour ?? "#0b1f4b"} />
-        <SelectField
+        <PlaceField
           name="city"
           label={t("admin.race.city")}
-          empty={t("challenge.everywhere")}
-          defaultValue={challenge?.city_id ?? ""}
-          options={cities.map((city) => ({ value: city.id, label: cityName(t.locale, city) }))}
+          placeholder={t("challenge.everywhere")}
+          city={cities.find(({ id }) => id === challenge?.city_id)}
+          optional
         />
         <TextField type="date" name="from" label={t("admin.challenge.from")} defaultValue={challenge?.starts_on} />
         <TextField type="date" name="to" label={t("admin.challenge.to")} defaultValue={challenge?.ends_on} />

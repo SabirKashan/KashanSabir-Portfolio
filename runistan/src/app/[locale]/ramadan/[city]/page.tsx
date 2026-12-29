@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MoonIcon, SunIcon } from "@/components/icons";
-import { AppLink } from "@/components/link";
 import { Page, PageTitle, Section } from "@/components/page";
 import { WhatsAppButton } from "@/components/share";
 import { Big, Notice } from "@/components/text";
 import { ramadan } from "@/config/running";
+import { FindTown, TownLinks } from "@/components/town-finder";
 import { getTranslate } from "@/i18n/server";
 import { cityName, listCities } from "@/lib/data/places";
 import { clockParts, formatDay, formatTime } from "@/lib/format";
@@ -110,17 +110,10 @@ export default async function RamadanPage({ params }: PageProps<"/[locale]/ramad
       </Section>
 
       <Section title={t("bestTime.cities")}>
-        <ul className="flex flex-wrap gap-x-6">
-          {cities
-            .filter((other) => other.slug !== slug)
-            .map((other) => (
-              <li key={other.id}>
-                <AppLink href={`/ramadan/${other.slug}`} className="link link-row">
-                  {cityName(t.locale, other)}
-                </AppLink>
-              </li>
-            ))}
-        </ul>
+        <TownLinks target="ramadan" cities={cities.filter((other) => other.featured && other.slug !== slug)} />
+        <div className="mt-3">
+          <FindTown target="ramadan" />
+        </div>
       </Section>
     </Page>
   );

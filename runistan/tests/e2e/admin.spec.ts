@@ -19,7 +19,7 @@ test("the admin adds, changes and deletes a race", async ({ page, browser }) => 
   await page.getByLabel("Name").fill(`Test Race ${mark}`);
   await page.getByLabel("Address of the page").fill(slug);
   await page.getByLabel("Organiser", { exact: true }).fill("Test Organiser");
-  await page.getByLabel("City").selectOption("Lahore");
+  await page.getByLabel("City").fill("Lahore");
   await page.getByLabel("Date", { exact: true }).fill("2030-03-10");
   await page.getByLabel("Sign-up link").fill("https://example.com/sign-up");
   await page.getByLabel("Distance 1").fill("10K");
@@ -58,6 +58,7 @@ test("the admin adds a club and a weekly run, and stops the run again", async ({
   await page.goto("/admin/clubs/new");
   await page.getByLabel("Name").fill(`Test Club ${mark}`);
   await page.getByLabel("Address of the page").fill(`e2e-club-${mark}`);
+  await page.getByLabel("Town or city").fill("Lahore");
   await page.getByLabel("About").fill("We run together.");
   await page.getByLabel("Website").fill("https://example.com");
   await page.getByRole("button", { name: "Save" }).click();

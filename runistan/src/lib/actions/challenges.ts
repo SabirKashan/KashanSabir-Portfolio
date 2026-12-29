@@ -6,6 +6,7 @@ import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config"
 import { getUser } from "@/lib/auth";
 import { goalTypes } from "@/lib/data/challenges";
 import { FormProblem, readForm } from "@/lib/form-reader";
+import { readOptionalPlace } from "@/lib/place-form";
 import type { FormState } from "@/lib/forms";
 import { signReading } from "@/lib/pictures/proof";
 import { canRead, readScreenshot } from "@/lib/pictures/reader";
@@ -108,7 +109,7 @@ export async function saveChallenge(locale: Locale, challenge: { id: string; slu
       slug: form.slug("slug", t("admin.race.slug"), name),
       brand: form.needed("brand", t("admin.challenge.brand"), 60),
       colour: /^#[0-9a-f]{6}$/.test(colour) ? colour : "#0b1f4b",
-      city_id: form.text("city", t("admin.race.city"), 36),
+      city_id: await readOptionalPlace(t, data, t("admin.race.city")),
       starts_on: form.day("from"),
       ends_on: form.day("to"),
       goal_type: goal,
