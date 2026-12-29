@@ -19,6 +19,7 @@ export async function GET(_: Request, { params }: RouteContext<"/calendar/[file]
     headers: {
       "content-type": "text/calendar; charset=utf-8",
       "content-disposition": `attachment; filename="${race.slug}.ics"`,
+      "cache-control": "public, max-age=300",
     },
   });
 }

@@ -12,20 +12,21 @@ export async function joinRun(locale: Locale, runId: string): Promise<FormState>
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("rsvps").insert({ session_id: runId, user_id: user.id });
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 export async function leaveRun(locale: Locale, runId: string): Promise<FormState> {
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("rsvps").delete().eq("session_id", runId).eq("user_id", user.id);
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 /** The club leader says yes or no to a request for a women-only run. */
 export async function answerRequest(locale: Locale, runId: string, userId: string, status: "approved" | "declined"): Promise<FormState> {
   return forUser(locale, async ({ t, db }) =>
     outcome(t, await db.from("rsvps").update({ status }).eq("session_id", runId).eq("user_id", userId).select("user_id")),
+    { quiet: true },
   );
 }
 

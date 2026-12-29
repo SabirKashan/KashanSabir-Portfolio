@@ -22,7 +22,7 @@ export async function joinChallenge(locale: Locale, challengeId: string): Promis
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("challenge_members").insert({ challenge_id: challengeId, user_id: user.id });
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 export async function leaveChallenge(locale: Locale, challengeId: string, _: FormState, data: FormData): Promise<FormState> {
@@ -86,7 +86,7 @@ export async function logRun(locale: Locale, challengeId: string, _: FormState, 
       p_proof: form.text("proof", "", 64) ?? undefined,
     });
     return error ? explain(t, error) : done(t(status === "approved" ? "challenge.sentCounts" : "challenge.sent"));
-  });
+  }, { quiet: true });
 }
 
 export async function takeRunBack(locale: Locale, runId: string): Promise<FormState> {

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, localeCookie } from "@/i18n/config";
-import { renewSession } from "@/lib/supabase/session";
+import { isSessionCookie } from "@/lib/supabase/session-cookie";
+import { hasReadyPage } from "@/lib/visitor-pages";
 
 /**
  * Runs before every page. English pages have no prefix in the address, so /races is answered by
@@ -29,13 +30,26 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`/ur${pathname === "/" ? "" : pathname}${search}`, request.url));
   }
 
-  const finish = await renewSession(request);
-  const forward = { request: { headers: request.headers } };
-  if (prefix === "ur") return finish(NextResponse.next(forward));
+  const locale = prefix === "ur" ? "ur" : defaultLocale;
+  const path = (prefix === "ur" ? pathname.slice(3) : pathname) || "/";
+  const inside = (folder: string) => {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}${folder}${path === "/" ? "" : path}`;
+    return url;
+  };
+  // The ready-made pages have no address of their own.
+  if (path === "/visitor" || path.startsWith("/visitor/")) return NextResponse.rewrite(inside("/unknown"));
 
-  const url = request.nextUrl.clone();
-  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
-  return finish(NextResponse.rewrite(url, forward));
+  // Without a session everyone gets the same page, so most visits need no work at all.
+  if (!request.cookies.getAll().some(({ name }) => isSessionCookie(name))) {
+    const ready = isPageView && process.env.PAGE_CACHE !== "off" && hasReadyPage(path, request.nextUrl.searchParams);
+    return NextResponse.rewrite(inside(ready ? "/visitor" : ""));
+  }
+
+  // Only people with an account need this code, so visitors never wait for it.
+  const { renewSession } = await import("@/lib/supabase/session");
+  const finish = await renewSession(request);
+  return finish(NextResponse.rewrite(inside(""), { request: { headers: request.headers } }));
 }
 
 export const config = {

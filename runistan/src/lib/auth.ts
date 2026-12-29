@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { localePath } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
 import { firstRow } from "./data/query";
-import { isSessionCookie } from "./supabase/session";
+import { isSessionCookie } from "./supabase/session-cookie";
 import { getDb } from "./supabase/server";
 
 export interface User {

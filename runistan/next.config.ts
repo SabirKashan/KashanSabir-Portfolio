@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // A ready-made page is renewed after 5 minutes (see app/[locale]/visitor). When nobody came for a while,
+  // the next visitor waits for a new one: nobody ever reads advice about the air that is 15 minutes old.
+  expireTime: 900,
   // Draws the preview images and the share card. It has native code, so it stays outside the bundle.
   serverExternalPackages: ["@napi-rs/canvas"],
   // A host that copies only the files it can trace also needs the fonts for those images.

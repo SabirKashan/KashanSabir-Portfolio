@@ -1,17 +1,16 @@
 import "server-only";
-import { cache } from "react";
 import { getDb } from "@/lib/supabase/server";
 import { firstRow, rows } from "./query";
+import { shared } from "./shared";
 
 const columns = "id, slug, name, open, races:season_races (race:races (id, slug, name, race_date, date_confirmed))" as const;
 
 export const teamSize = 4;
 
 /** The newest season comes first. */
-export const listSeasons = cache(async () => {
-  const db = await getDb();
-  return rows(db.from("seasons").select(columns).order("created_at", { ascending: false }));
-});
+export const listSeasons = shared("seasons", (db) =>
+  rows(db.from("seasons").select(columns).order("created_at", { ascending: false })),
+);
 
 export async function getSeason(slug: string) {
   const db = await getDb();

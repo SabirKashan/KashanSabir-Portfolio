@@ -18,6 +18,8 @@ export interface ForecastOptions {
   apiKey?: string;
   fetch?: typeof fetch;
   now?: () => Date;
+  /** Shares a forecast with the other servers of the app. Without it, each server asks Open-Meteo itself. */
+  share?: (place: Place, load: () => Promise<Forecast>) => Promise<Forecast>;
 }
 
 /**
@@ -43,7 +45,8 @@ export function createForecastSource(options: ForecastOptions) {
     // Many people can open the page in the same second. They all wait for one request.
     let request = running.get(place.slug);
     if (!request) {
-      request = load(place, options, now())
+      const ask = () => load(place, options, now());
+      request = (options.share ? options.share(place, ask) : ask())
         .then((forecast) => {
           kept.set(place.slug, forecast);
           failedAt.delete(place.slug);

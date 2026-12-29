@@ -17,14 +17,14 @@ export async function claimClub(locale: Locale, clubId: string, _: FormState, da
     const message = readForm(t, data).needed("message", t("club.claimMessage"), 500);
     const { error } = await db.from("club_claims").insert({ club_id: clubId, user_id: user.id, message });
     return error ? explain(t, error) : done(t("club.claimSent"));
-  });
+  }, { quiet: true });
 }
 
 export async function takeBackClubClaim(locale: Locale, clubId: string): Promise<FormState> {
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("club_claims").delete().eq("club_id", clubId).eq("user_id", user.id).eq("status", "pending");
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 /** Someone registers a club and becomes its first leader. The admin approves it before others see it. */
@@ -45,7 +45,7 @@ export async function registerClub(locale: Locale, _: FormState, data: FormData)
       if (!error.message.includes("clubs_slug_key")) return explain(t, error);
     }
     return failed(t("form.error.slugTaken"));
-  });
+  }, { quiet: true });
   if (slug) redirect(clubPath(locale, slug, "?saved=1"));
   return state;
 }
@@ -79,25 +79,27 @@ export async function joinClub(locale: Locale, clubId: string): Promise<FormStat
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("club_members").insert({ club_id: clubId, user_id: user.id });
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 export async function leaveClub(locale: Locale, clubId: string): Promise<FormState> {
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("club_members").delete().eq("club_id", clubId).eq("user_id", user.id);
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 export async function acceptMember(locale: Locale, clubId: string, userId: string): Promise<FormState> {
   return forUser(locale, async ({ t, db }) =>
     outcome(t, await db.from("club_members").update({ status: "member" }).eq("club_id", clubId).eq("user_id", userId).select("user_id")),
+    { quiet: true },
   );
 }
 
 export async function removeMember(locale: Locale, clubId: string, userId: string): Promise<FormState> {
   return forUser(locale, async ({ t, db }) =>
     outcome(t, await db.from("club_members").delete().eq("club_id", clubId).eq("user_id", userId).select("user_id")),
+    { quiet: true },
   );
 }
 
@@ -113,5 +115,5 @@ export async function checkIn(locale: Locale, runId: string, code: string): Prom
   return forUser(locale, async ({ t, db }) => {
     const { error } = await db.rpc("check_in", { p_session_id: runId, p_code: code });
     return error ? explain(t, error) : done(t("attend.done"));
-  });
+  }, { quiet: true });
 }

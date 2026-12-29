@@ -7,6 +7,8 @@ import { loadEnvFile } from "node:process";
 loadEnvFile(".env.local");
 
 export const appUrl = "http://localhost:3100";
+/** The same app with its ready-made pages. Both share their cookies, because only the port differs. */
+export const cachedAppUrl = "http://localhost:3101";
 export const weatherUrl = "http://127.0.0.1:3998";
 export const readerUrl = "http://127.0.0.1:3997";
 /** Signs readings in the tests only. The live secret is another one. */

@@ -8,6 +8,9 @@ const units = ["days", "hours", "minutes", "seconds"] as const;
 export function Countdown({ to, now, names }: { to: number; now: number; names: Record<(typeof units)[number], string> }) {
   const [at, setAt] = useState(now);
   useEffect(() => {
+    // The page can be a few minutes old.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the server cannot know the time on the phone
+    setAt(Date.now());
     const timer = setInterval(() => setAt(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);

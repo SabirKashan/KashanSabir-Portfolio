@@ -1,9 +1,8 @@
 import "server-only";
-import { cache } from "react";
 import { sortDistances, type RaceDistance } from "@/lib/races";
-import { getDb } from "@/lib/supabase/server";
 import type { City } from "./places";
 import { firstRow, rows } from "./query";
+import { shared } from "./shared";
 
 export interface Race {
   id: string;
@@ -33,19 +32,16 @@ const complete = <T extends { city: City; distances: RaceDistance[] }>(race: T) 
   distances: sortDistances(race.distances),
 });
 
-export const listRaces = cache(async (): Promise<Race[]> => {
-  const db = await getDb();
-  return (await rows(db.from("races").select(columns).order("race_date").order("name"))).map(complete);
-});
+export const listRaces = shared("races", async (db): Promise<Race[]> =>
+  (await rows(db.from("races").select(columns).order("race_date").order("name"))).map(complete),
+);
 
-export const getRace = cache(async (slug: string): Promise<Race | null> => {
-  const db = await getDb();
+export const getRace = shared("race", async (db, slug: string): Promise<Race | null> => {
   const race = await firstRow(db.from("races").select(columns).eq("slug", slug));
   return race && complete(race);
 });
 
 /** How many finishers each distance has. A race without results is not in the list. */
-export const listLoadedResults = cache(async () => {
-  const db = await getDb();
-  return rows<{ race_id: string; race_distance_id: string; finishers: number }>(db.rpc("list_loaded_results"));
-});
+export const listLoadedResults = shared("loaded results", (db) =>
+  rows<{ race_id: string; race_distance_id: string; finishers: number }>(db.rpc("list_loaded_results")),
+);

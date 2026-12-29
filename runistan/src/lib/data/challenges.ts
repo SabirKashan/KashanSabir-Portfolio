@@ -4,6 +4,7 @@ import { getUser } from "@/lib/auth";
 import type { Day } from "@/lib/time";
 import { getDb } from "@/lib/supabase/server";
 import { firstRow, isId, rows } from "./query";
+import { shared } from "./shared";
 
 export const goalTypes = ["total_km", "active_days", "longest_run"] as const;
 export type GoalType = (typeof goalTypes)[number];
@@ -30,12 +31,16 @@ export interface Challenge {
 
 type Rows = PromiseLike<{ data: Challenge[] | null; error: null }>;
 
-/** The challenges on the site. The admin also gets the drafts. */
-export const listChallenges = cache(async (withDrafts = false): Promise<Challenge[]> => {
+/** The challenges on the site. */
+export const listChallenges = shared("challenges", (db): Promise<Challenge[]> =>
+  rows(db.from("challenges").select("*").eq("published", true).order("ends_on", { ascending: false }) as unknown as Rows),
+);
+
+/** For the admin: also the drafts. */
+export async function listChallengesAndDrafts(): Promise<Challenge[]> {
   const db = await getDb();
-  const all = db.from("challenges").select("*").order("ends_on", { ascending: false });
-  return rows((withDrafts ? all : all.eq("published", true)) as unknown as Rows);
-});
+  return rows(db.from("challenges").select("*").order("ends_on", { ascending: false }) as unknown as Rows);
+}
 
 export const getChallenge = cache(async (slug: string): Promise<Challenge | null> => {
   const db = await getDb();

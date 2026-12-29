@@ -3,6 +3,7 @@ import { refresh } from "next/cache";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { createTranslate, type MessageKey, type Translate } from "@/i18n/translate";
 import { getUser, type User } from "@/lib/auth";
+import { forgetShared } from "@/lib/data/shared";
 import { FormProblem } from "@/lib/form-reader";
 import type { FormState } from "@/lib/forms";
 import { getDb } from "@/lib/supabase/server";
@@ -36,14 +37,26 @@ export async function forAnyone(locale: unknown, run: (visit: Visit) => Promise<
 /**
  * Runs an action for a signed-in person. Anyone can call a server action by hand, so each one checks
  * who is asking, and the database checks the rules again.
+ *
+ * Visitors see the change at once, because the ready-made pages are thrown away. With "quiet" they stay.
+ * That is only for changes that visitors see as a number or not at all, such as one more person who is
+ * coming. Those show up within a few minutes. Never use it where a name or a place has to disappear.
  */
-export async function forUser(locale: unknown, run: (session: Session) => Promise<FormState>): Promise<FormState> {
+export async function forUser(
+  locale: unknown,
+  run: (session: Session) => Promise<FormState>,
+  { quiet = false } = {},
+): Promise<FormState> {
   return forAnyone(locale, async (visit) => {
     const user = await getUser();
     if (!user) return failed(visit.t("form.error.signIn"));
-    const state = await run({ ...visit, user });
-    refresh();
-    return state;
+    try {
+      return await run({ ...visit, user });
+    } finally {
+      // Also after an error, because a part of the change can be in the database already.
+      if (!quiet) forgetShared();
+      refresh();
+    }
   });
 }
 

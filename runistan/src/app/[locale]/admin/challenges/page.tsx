@@ -3,7 +3,7 @@ import { AppLink } from "@/components/link";
 import { Empty, Name } from "@/components/text";
 import { getTranslate } from "@/i18n/server";
 import { requireAdmin } from "@/lib/auth";
-import { listChallenges, phaseOf } from "@/lib/data/challenges";
+import { listChallengesAndDrafts, phaseOf } from "@/lib/data/challenges";
 import { dayOf } from "@/lib/time";
 
 export const generateMetadata = adminMetadata("nav.challenges");
@@ -11,7 +11,7 @@ export const generateMetadata = adminMetadata("nav.challenges");
 export default async function AdminChallengesPage() {
   await requireAdmin();
   const today = dayOf(new Date());
-  const [t, challenges] = await Promise.all([getTranslate(), listChallenges(true)]);
+  const [t, challenges] = await Promise.all([getTranslate(), listChallengesAndDrafts()]);
   return (
     <AdminPage title={t("nav.challenges")} path="/challenges">
       <AppLink href="/admin/challenges/new" className="button button-main mb-5 w-full">

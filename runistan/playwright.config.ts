@@ -1,5 +1,13 @@
 import { defineConfig } from "@playwright/test";
-import { appUrl, readerSecret, readerUrl, weatherUrl } from "./tests/e2e/support/setup";
+import { appUrl, cachedAppUrl, readerSecret, readerUrl, weatherUrl } from "./tests/e2e/support/setup";
+
+const env = {
+  OPEN_METEO_FORECAST_URL: weatherUrl,
+  OPEN_METEO_AIR_QUALITY_URL: weatherUrl,
+  ANTHROPIC_BASE_URL: readerUrl,
+  ANTHROPIC_API_KEY: "test",
+  READER_SECRET: readerSecret,
+};
 
 /** The browser tests use the built app and the local Supabase. The README says how to run them. */
 export default defineConfig({
@@ -34,14 +42,14 @@ export default defineConfig({
     {
       command: `npx next start -p ${new URL(appUrl).port}`,
       url: `${appUrl}/robots.txt`,
-      env: {
-        SITE_URL: appUrl,
-        OPEN_METEO_FORECAST_URL: weatherUrl,
-        OPEN_METEO_AIR_QUALITY_URL: weatherUrl,
-        ANTHROPIC_BASE_URL: readerUrl,
-        ANTHROPIC_API_KEY: "test",
-        READER_SECRET: readerSecret,
-      },
+      // Most tests put their data straight into the database, so this app keeps no pages.
+      env: { ...env, SITE_URL: appUrl, PAGE_CACHE: "off" },
+    },
+    {
+      // The app as visitors get it. Only ready-pages.spec.ts uses it.
+      command: `npx next start -p ${new URL(cachedAppUrl).port}`,
+      url: `${cachedAppUrl}/robots.txt`,
+      env: { ...env, SITE_URL: cachedAppUrl, PAGE_CACHE: "" },
     },
   ],
 });

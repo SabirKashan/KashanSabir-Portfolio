@@ -21,6 +21,8 @@ export const env = {
   forecastUrl: (process.env.OPEN_METEO_FORECAST_URL || "https://api.open-meteo.com").replace(/\/+$/, ""),
   airQualityUrl: (process.env.OPEN_METEO_AIR_QUALITY_URL || "https://air-quality-api.open-meteo.com").replace(/\/+$/, ""),
   openMeteoKey: process.env.OPEN_METEO_API_KEY || undefined,
+  /** With PAGE_CACHE=off every page is made again for every visit. */
+  keepPages: process.env.PAGE_CACHE !== "off",
   /** Both are needed to read screenshots. The database holds the same secret, in private.reader_key. */
   anthropicKey: process.env.ANTHROPIC_API_KEY || undefined,
   readerSecret: process.env.READER_SECRET || undefined,

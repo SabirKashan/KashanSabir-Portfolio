@@ -23,5 +23,5 @@ export async function suggestRace(locale: Locale, _: FormState, data: FormData):
       about: form.text("about", t("addRace.about"), 500),
     });
     return error ? explain(t, error) : done(t("addRace.sent"));
-  });
+  }, { quiet: true });
 }

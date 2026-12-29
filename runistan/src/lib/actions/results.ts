@@ -11,14 +11,14 @@ export async function claimResult(locale: Locale, resultId: string): Promise<For
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("result_claims").insert({ result_id: resultId, user_id: user.id });
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 export async function takeBackClaim(locale: Locale, resultId: string): Promise<FormState> {
   return forUser(locale, async ({ t, db, user }) => {
     const { error } = await db.from("result_claims").delete().eq("result_id", resultId).eq("user_id", user.id);
     return error ? explain(t, error) : null;
-  });
+  }, { quiet: true });
 }
 
 /** Anyone can send this, also without an account. */

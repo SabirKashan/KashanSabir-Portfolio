@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { site } from "@/config/site";
 import { localePath } from "@/i18n/config";
 import { listCities, listClubs } from "@/lib/data/places";
@@ -10,6 +11,8 @@ import { dayOf } from "@/lib/time";
 
 /** Every page for Google, in both languages. Runners, results and single dates of a run are not in it. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // The address of the site comes from the server that runs the app, as in robots.ts.
+  await connection();
   const [races, clubs, cities, challenges] = await Promise.all([listRaces(), listClubs(), listCities(), listChallenges()]);
   const today = dayOf(new Date());
   // Hundreds of towns have a page. Only those with something of their own go to Google.

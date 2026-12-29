@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { Locale } from "@/i18n/config";
 import { getDb } from "@/lib/supabase/server";
 import { firstRow, rows } from "./query";
+import { shared } from "./shared";
 
 export interface City {
   id: string;
@@ -32,17 +33,18 @@ export interface Club {
   status: string;
 }
 
-export const listCities = cache(async (): Promise<City[]> => {
-  const db = await getDb();
-  return rows(db.from("cities").select("id, slug, name, name_ur, lat, lng, featured").order("name"));
-});
+export const listCities = shared("cities", (db): Promise<City[]> =>
+  rows(db.from("cities").select("id, slug, name, name_ur, lat, lng, featured").order("name")),
+);
 
-export const listClubs = cache(async (): Promise<Club[]> => {
-  const db = await getDb();
-  return rows(db.from("clubs").select("*").eq("status", "approved").order("name"));
-});
+export const listClubs = shared("clubs", (db): Promise<Club[]> =>
+  rows(db.from("clubs").select("*").eq("status", "approved").order("name")),
+);
 
 export const getClub = cache(async (slug: string): Promise<Club | null> => {
+  const approved = (await listClubs()).find((club) => club.slug === slug);
+  if (approved) return approved;
+  // Its leaders and the admin also see a club that waits.
   const db = await getDb();
   return firstRow(db.from("clubs").select("*").eq("slug", slug));
 });
