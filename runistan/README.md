@@ -6,6 +6,8 @@ of your race results on one page. Nobody has to install anything or sign in to l
 Clubs register and look after their own page, members, co-leaders and weekly runs. Brands run challenges with a
 leaderboard, a medal and a lucky draw that anyone can check. Companies enter teams in a league.
 
+To show it to someone, open `/about`, then Home, then "Make my bib". The numbers on `/about` are counted from the database.
+
 Two parts of phase 2 wait for an account that costs money. Reading a screenshot with a vision model is built and needs a
 key (until then the admin checks every run by hand). Paying for T-shirts through Safepay is not built. Phase 3 (mobile
 app) is not built.
@@ -100,6 +102,12 @@ A new city needs one line of SQL. It then shows up in every filter and gets its 
 insert into public.cities (slug, name, name_ur, lat, lng)
 values ('peshawar', 'Peshawar', 'پشاور', 34.0151, 71.5249);
 ```
+
+## The skylines and the bib
+
+The city shapes are in `src/lib/skylines.ts`. A city without its own shapes gets the hills. The bib on
+`/races/{race}/plan` is drawn by the browser (`src/lib/pictures/runner-bib.ts`), so the name on it never reaches the
+server. The page exists for races that are still to come and have a distance in km.
 
 ## Race results
 

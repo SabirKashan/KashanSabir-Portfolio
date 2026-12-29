@@ -21,7 +21,8 @@
     "league": "Company league",
     "ramadan": "Ramadan plan",
     "addClub": "Register your club",
-    "privacy": "Your privacy"
+    "privacy": "Your privacy",
+    "about": "About Runistan"
   },
   "time": {
     "full": "{time} {part}",
@@ -115,6 +116,13 @@
     "days": {
       "one": "{count} day to go",
       "other": "{count} days to go"
+    },
+    "until": "Race day starts in",
+    "unit": {
+      "days": "days",
+      "hours": "hours",
+      "minutes": "min",
+      "seconds": "sec"
     }
   },
   "share": {
@@ -124,7 +132,7 @@
     "file": "Calendar file for a phone or computer"
   },
   "home": {
-    "title": "Races, club runs and your results",
+    "title": "Where Pakistan runs",
     "nextRace": "Next race",
     "seeRace": "See this race",
     "noRace": "There is no race with a confirmed date on our list right now.",
@@ -134,14 +142,12 @@
     "noMoreRunsToday": "There are no more runs today.",
     "noRunsTomorrow": "There are no runs tomorrow.",
     "allRuns": "All runs this week",
-    "bestTimeTitle": "Best time to run today",
-    "bestTimeCity": "In {city}",
-    "seeHours": "See the next 24 hours",
     "loadingHours": "Getting the air and weather data",
     "findTitle": "Find my results",
     "clubTitle": "Do you run a club?",
     "clubText": "Give your club its own page. Add your weekly runs, see who is coming and manage your members. It is free.",
-    "clubButton": "Register your club"
+    "clubButton": "Register your club",
+    "raceWhen": "{date}, {city}"
   },
   "races": {
     "title": "Races",
@@ -1000,7 +1006,13 @@
       "one": "{count} ticket in the draw",
       "other": "{count} tickets in the draw"
     },
-    "medalShare": "Share my medal"
+    "medalShare": "Share my medal",
+    "stepsTitle": "How a challenge works",
+    "steps": {
+      "join": "Join with one tap.",
+      "run": "Run with any app and send a screenshot.",
+      "medal": "Reach the goal, get your medal and a ticket for the lucky draw."
+    }
   },
   "report": {
     "title": "Challenge report",
@@ -1087,5 +1099,96 @@
     "cookies": "We use cookies only to keep you signed in and to remember your language.",
     "yoursTitle": "Your data is yours",
     "yours": "In settings you can change your details, download everything we have about you and delete your account. A deleted account is gone at once. One thing stays: a code made from each challenge screenshot, so nobody can send the same picture twice. It does not say whose picture it was."
+  },
+  "plan": {
+    "open": "Make my bib",
+    "title": "My race bib",
+    "titleFor": "My bib for {race}",
+    "description": "Choose a goal time and make a bib to share. No sign-in, and your name stays on your phone.",
+    "name": "Name on the bib",
+    "nameHint": "Up to 24 letters",
+    "defaultName": "Your name",
+    "goal": "My goal time",
+    "myGoal": "My goal",
+    "look": "Colour",
+    "looks": {
+      "navy": "Navy",
+      "amber": "Yellow",
+      "green": "Green"
+    },
+    "pace": "{pace} for each km",
+    "splits": "When to pass each mark",
+    "splitsNote": "At an even pace. Hills, heat and water stops take extra time.",
+    "finish": "Finish",
+    "time": "Time",
+    "share": "Share my bib",
+    "save": "Save picture",
+    "alt": "Race bib of {name} with the goal {time}",
+    "note": "A bib to share, not the official one. {address}",
+    "shareText": "Make your own bib for {race}"
+  },
+  "board": {
+    "title": "Best time to run, city by city",
+    "text": "The best hour in the next 24, from the air, heat, rain and daylight.",
+    "today": "Run at {time}",
+    "tomorrow": "{time} tomorrow",
+    "stayIn": "Run indoors",
+    "noData": "No data now"
+  },
+  "about": {
+    "title": "Running in Pakistan, all in one place",
+    "text": "Races, free club runs, clean-air hours and challenges. In English and Urdu, on any phone, with no app to install.",
+    "numbers": {
+      "races": "races to come",
+      "runs": "club runs in 7 days",
+      "clubs": "clubs",
+      "cities": "cities with live air data"
+    },
+    "runners": {
+      "for": "For runners",
+      "title": "Know where and when to run",
+      "points": {
+        "one": "Every race with its date, distances and fee",
+        "two": "The best hour to run in your city, with prayer times",
+        "three": "A bib and split times for your goal"
+      },
+      "link": "See the races"
+    },
+    "clubs": {
+      "for": "For clubs",
+      "title": "Run your club from a phone",
+      "points": {
+        "one": "Your own page with your weekly runs",
+        "two": "See who is coming before the run",
+        "three": "Runners scan a QR code when they arrive"
+      },
+      "link": "Register your club"
+    },
+    "brands": {
+      "for": "For brands",
+      "title": "Start a challenge people finish",
+      "points": {
+        "one": "Your name and logo on the challenge and the medal",
+        "two": "A lucky draw that anyone can check",
+        "three": "A report with numbers, and no private details"
+      },
+      "link": "See how challenges work"
+    },
+    "companies": {
+      "for": "For companies",
+      "title": "Four colleagues, one team",
+      "points": {
+        "one": "A team of four from the same company",
+        "two": "Points for every official race that you finish",
+        "three": "One table for the whole season"
+      },
+      "link": "See the company league"
+    },
+    "promise": {
+      "title": "What we promise",
+      "free": "Free for runners and clubs. Nobody has to sign in to look around.",
+      "honest": "Real races, runs and results only. When there is nothing yet, the page says so.",
+      "private": "Your page is private until you make it public. We never show your email or phone number."
+    }
   }
 }

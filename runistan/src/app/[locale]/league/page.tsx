@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/action-form";
+import { TeamArt } from "@/components/art";
 import { Submit, TextField } from "@/components/fields";
 import { AppLink } from "@/components/link";
 import { Page, PageTitle, Section } from "@/components/page";
 import { WhatsAppButton } from "@/components/share";
+import { Steps } from "@/components/steps";
 import { Empty, Name, Notice } from "@/components/text";
 import { getTranslate } from "@/i18n/server";
 import { createTeam, leaveTeam } from "@/lib/actions/league";
@@ -24,13 +26,11 @@ export default async function LeaguePage() {
     <Page path="/league">
       <PageTitle note={t("league.description")}>{t("nav.league")}</PageTitle>
       {season ? <Season season={season} signedIn={user !== null} /> : <Empty>{t("league.none")}</Empty>}
-      <Section title={t("league.howTitle")}>
-        <ul className="list-disc space-y-2 ps-5">
-          {(["team", "points", "official"] as const).map((rule) => (
-            <li key={rule}>{t(`league.rules.${rule}`)}</li>
-          ))}
-        </ul>
-      </Section>
+      <Steps
+        art={<TeamArt className="mx-auto h-44" />}
+        title={t("league.howTitle")}
+        steps={[t("league.rules.team"), t("league.rules.points"), t("league.rules.official")]}
+      />
     </Page>
   );
 }

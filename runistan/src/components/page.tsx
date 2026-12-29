@@ -4,6 +4,7 @@ import { otherLocale } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
 import { HomeIcon, Lanes, MeIcon, RacesIcon, ResultsIcon, Ridge, RunsIcon } from "./icons";
 import { AppLink } from "./link";
+import { Skyline } from "./skyline";
 
 const items = [
   { key: "home", href: "/", icon: HomeIcon },
@@ -20,6 +21,7 @@ const more = [
   { key: "league", href: "/league" },
   { key: "ramadan", href: `/ramadan/${site.defaultCity}` },
   { key: "bestTime", href: `/best-time/${site.defaultCity}` },
+  { key: "about", href: "/about" },
   { key: "addClub", href: "/clubs/new" },
   { key: "privacy", href: "/privacy" },
 ] as const;
@@ -31,10 +33,12 @@ interface PageProps {
   path: string;
   /** Lists use two columns on a wide screen. A page about one thing stays narrow. */
   wide?: boolean;
+  /** Goes from one edge of the screen to the other, above the rest. */
+  hero?: ReactNode;
   children: ReactNode;
 }
 
-export async function Page({ nav, path, wide = false, children }: PageProps) {
+export async function Page({ nav, path, wide = false, hero, children }: PageProps) {
   const t = await getTranslate();
   const other = otherLocale(t.locale);
   const width = wide ? "max-w-4xl" : "max-w-xl";
@@ -82,8 +86,11 @@ export async function Page({ nav, path, wide = false, children }: PageProps) {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="px-4 pb-10">
-        <div className={`mx-auto ${width}`}>{children}</div>
+      <main id="main" tabIndex={-1} className="pb-10">
+        {hero}
+        <div className="px-4">
+          <div className={`mx-auto ${width}`}>{children}</div>
+        </div>
       </main>
 
       <Ridge />
@@ -109,12 +116,13 @@ export async function Page({ nav, path, wide = false, children }: PageProps) {
   );
 }
 
-/** A navy field with a link back. The bib that comes after it lies half on the field. */
-export function BackField({ children }: { children: ReactNode }) {
+/** A navy field with a link back, and the city when the page is about a place. The bib that comes after it lies half on the field. */
+export function BackField({ city, children }: { city?: string; children: ReactNode }) {
   return (
     <div className="field-of-play field-tall">
-      <Lanes />
+      {city ? null : <Lanes />}
       {children}
+      {city && <Skyline city={city} className="-mb-2 w-full" />}
     </div>
   );
 }

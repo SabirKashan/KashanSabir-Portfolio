@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BestTimeCard } from "@/components/best-time";
+import { ConditionsBoard } from "@/components/conditions-board";
+import { CityField, RaceHero } from "@/components/hero";
 import { ChallengeIcon, ClubsIcon, Lanes, LeagueIcon, MoonIcon } from "@/components/icons";
 import { AppLink } from "@/components/link";
 import { Page, Section } from "@/components/page";
-import { RaceCard } from "@/components/race-card";
 import { ResultSearch } from "@/components/result-search";
 import { RunCard } from "@/components/run-card";
-import { Empty } from "@/components/text";
 import { site } from "@/config/site";
 import { isLocale } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
-import { cityName, listCities, type City } from "@/lib/data/places";
-import { listRaces } from "@/lib/data/races";
+import { listCities } from "@/lib/data/places";
+import { listLoadedResults, listRaces } from "@/lib/data/races";
 import { listRuns } from "@/lib/data/runs";
-import { getBestTime } from "@/lib/forecast";
 import { formatDayFromNow } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { nextRace } from "@/lib/races";
@@ -44,49 +42,36 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = await getTranslate();
   const now = new Date();
   const today = dayOf(now);
-  const [races, cities, runs] = await Promise.all([
+  const [races, cities, runs, loaded] = await Promise.all([
     listRaces(),
     listCities(),
     listRuns(startOfDay(today), startOfDay(addDays(today, 2))),
+    listLoadedResults(),
   ]);
   const race = nextRace(races, today);
-  const city = cities.find(({ slug }) => slug === site.defaultCity) ?? cities[0];
 
   return (
-    <Page nav="home" path="/">
-      <div className="field-of-play field-tall">
-        <Lanes />
-        <h1 className="text-5xl min-[22rem]:text-6xl rtl:text-4xl">{t("home.title")}</h1>
-        <h2 className="mt-7 mb-3 text-2xl text-mist">{t("home.nextRace")}</h2>
-      </div>
-      <section aria-label={t("home.nextRace")}>
-        {race ? (
-          <RaceCard race={race} today={today} heading="h3">
-            {/* The title is already a link to the race. This button is the same link, for the thumb. */}
-            <AppLink href={`/races/${race.slug}`} aria-hidden tabIndex={-1} className="button button-main w-full">
-              {t("home.seeRace")}
-            </AppLink>
-          </RaceCard>
+    <Page
+      nav="home"
+      path="/"
+      wide
+      hero={
+        race ? (
+          <RaceHero race={race} today={today} now={now} />
         ) : (
-          <Empty>{t("home.noRace")}</Empty>
-        )}
-        <AppLink href="/races" className="link link-row">
-          {t("home.allRaces")}
-        </AppLink>
-      </section>
-
-      <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {tiles.map(({ key, href, icon: Icon }) => (
-          <li key={key}>
-            <AppLink href={href} className="panel flex h-full min-h-28 flex-col justify-between gap-3 p-4 hover:border-ink">
-              <span className="grid size-11 place-items-center rounded-button bg-ink text-card">
-                <Icon />
-              </span>
-              <span className="font-number text-xl leading-tight font-bold rtl:text-lg rtl:leading-loose">{t(`nav.${key}`)}</span>
-            </AppLink>
-          </li>
-        ))}
-      </ul>
+          <CityField city={site.defaultCity}>
+            <h1 className="text-5xl min-[22rem]:text-6xl md:text-7xl rtl:text-4xl">{t("home.title")}</h1>
+            <p className="mt-4 text-lg text-mist">{t("home.noRace")}</p>
+          </CityField>
+        )
+      }
+    >
+      <Section title={t("board.title")}>
+        <p className="-mt-2 mb-4 text-soft">{t("board.text")}</p>
+        <Suspense fallback={<div className="board min-h-96 p-5 text-mist">{t("home.loadingHours")}</div>}>
+          <ConditionsBoard cities={cities} now={now} />
+        </Suspense>
+      </Section>
 
       <Section title={t("home.runsTitle")}>
         {[today, addDays(today, 1)].map((day) => {
@@ -96,9 +81,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <div key={day} className="mb-6">
               <p className="mb-2 font-semibold">{formatDayFromNow(t, day, today)}</p>
               {toCome.length > 0 ? (
-                <ul className="space-y-3">
+                <ul className="grid gap-3 md:grid-cols-2">
                   {toCome.map((run) => (
-                    <li key={run.id}>
+                    <li key={run.id} className="rise">
                       <RunCard run={run} now={now} />
                     </li>
                   ))}
@@ -116,17 +101,24 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </AppLink>
       </Section>
 
-      {city && (
-        <Section title={t("home.bestTimeTitle")}>
-          <Suspense fallback={<div className="bib min-h-56 text-soft">{t("home.loadingHours")}</div>}>
-            <BestTimeToday city={city} now={now} />
-          </Suspense>
+      <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {tiles.map(({ key, href, icon: Icon }) => (
+          <li key={key}>
+            <AppLink href={href} className="panel flex h-full min-h-28 flex-col justify-between gap-3 p-4 hover:border-ink">
+              <span className="grid size-11 place-items-center rounded-button bg-ink text-card">
+                <Icon />
+              </span>
+              <span className="font-number text-xl leading-tight font-bold rtl:text-lg rtl:leading-loose">{t(`nav.${key}`)}</span>
+            </AppLink>
+          </li>
+        ))}
+      </ul>
+
+      {loaded.length > 0 && (
+        <Section title={t("home.findTitle")}>
+          <ResultSearch />
         </Section>
       )}
-
-      <Section title={t("home.findTitle")}>
-        <ResultSearch />
-      </Section>
 
       <section className="relative isolate mt-12 overflow-hidden rounded-card bg-ink px-5 py-7 text-card">
         <Lanes />
@@ -138,10 +130,4 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
     </Page>
   );
-}
-
-/** Waits for Open-Meteo on its own, so a slow answer never holds up the rest of Home. */
-async function BestTimeToday({ city, now }: { city: City; now: Date }) {
-  const { locale } = await getTranslate();
-  return <BestTimeCard plan={await getBestTime(city, now)} now={now} city={{ slug: city.slug, label: cityName(locale, city) }} />;
 }

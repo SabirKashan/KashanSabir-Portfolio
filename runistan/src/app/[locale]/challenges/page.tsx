@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { MedalArt } from "@/components/art";
 import { ChallengeBib } from "@/components/challenge-card";
 import { Page, PageTitle, Section } from "@/components/page";
+import { Steps } from "@/components/steps";
 import { Empty } from "@/components/text";
 import { getTranslate } from "@/i18n/server";
 import { listChallenges, phaseOf } from "@/lib/data/challenges";
@@ -21,7 +23,16 @@ export default async function ChallengesPage() {
   return (
     <Page path="/challenges" wide>
       <PageTitle note={t("challenge.description")}>{t("nav.challenges")}</PageTitle>
-      {groups.length === 0 && <Empty>{t("challenge.none")}</Empty>}
+      {groups.length === 0 && (
+        <>
+          <Empty>{t("challenge.none")}</Empty>
+          <Steps
+            art={<MedalArt className="mx-auto h-52" />}
+            title={t("challenge.stepsTitle")}
+            steps={[t("challenge.steps.join"), t("challenge.steps.run"), t("challenge.steps.medal")]}
+          />
+        </>
+      )}
       {groups.map(({ phase, list }) => (
         <Section key={phase} title={t(`challenge.title.${phase}`)}>
           <ul className="grid gap-4 md:grid-cols-2">

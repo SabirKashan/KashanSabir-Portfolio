@@ -12,7 +12,7 @@ test("home shows the next race and today's runs on a small phone", async ({ page
   await expect(next).toContainText(race.name);
   await expect(next).toContainText("1 day to go");
   await expect(page.locator("section").filter({ hasText: "Runs today and tomorrow" }).getByRole("link", { name: run.title })).toBeVisible();
-  await expect(page.getByLabel("Your name or bib number")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Lahore/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 

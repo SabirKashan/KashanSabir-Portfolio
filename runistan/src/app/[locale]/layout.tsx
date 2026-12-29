@@ -13,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: `${name}: ${t("meta.title")}`, template: `%s | ${name}` },
     description: t("meta.description"),
+    appleWebApp: { title: name, statusBarStyle: "black" },
     // Phones turn a bib number or a finish time into a phone link without this.
     formatDetection: { telephone: false, date: false, address: false, email: false },
   };

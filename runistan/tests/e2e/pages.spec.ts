@@ -39,13 +39,13 @@ async function checkPage(page: Page, path: string, { lang, dir, prefix }: Langua
     const mainButtons = [...document.querySelectorAll(".button-main")].filter(isShown).length;
 
     // English words on an Urdu page have to be marked as English, or somebody forgot to translate them.
-    // Web and email addresses are the same in every language.
+    // Web and email addresses, and the code on a ticket, are the same in every language.
     const english: string[] = [];
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const parent = walker.currentNode.parentElement!;
       if (parent.closest("script, style, option, textarea, [lang=en]")?.matches(":not(html)") || !parent.checkVisibility()) continue;
-      const words = walker.currentNode.textContent!.replace(/\S+[@/.:]\S+/g, "").match(/[A-Za-z]{3,}/g);
+      const words = walker.currentNode.textContent!.replace(/\S+[@/.:]\S+|\b(?=\w*\d)[0-9A-F]{6,}\b/gi, "").match(/[A-Za-z]{3,}/g);
       if (words) english.push(...words);
     }
     return { wide, width: window.innerWidth, small, mainButtons, english };

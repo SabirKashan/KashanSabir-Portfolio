@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { shareFile } from "./share-file";
 
 interface ShareCardPictureProps {
   src: string;
@@ -20,17 +21,7 @@ export function ShareCardPicture({ src, fileName, alt, shareText, saveText, main
   const save = useRef<HTMLAnchorElement>(null);
 
   async function share() {
-    const file = image.current && (await fileFrom(image.current, fileName));
-    if (!file || !navigator.canShare?.({ files: [file] })) {
-      save.current?.click();
-      return;
-    }
-    try {
-      await navigator.share({ files: [file] });
-    } catch (error) {
-      // Closing the share sheet is not a problem.
-      if (!(error instanceof DOMException && error.name === "AbortError")) save.current?.click();
-    }
+    await shareFile(image.current && (await fileFrom(image.current, fileName)), () => save.current?.click());
   }
 
   return (

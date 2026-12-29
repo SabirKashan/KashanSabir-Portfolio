@@ -70,6 +70,7 @@ export const visitorPages: Record<string, (world: World) => string> = {
   "races without a match": () => "/races?city=karachi&price=3000",
   "a coming race": () => "/races/byd-karachi-marathon-2027",
   "a race without a confirmed date": () => "/races/galiyat-mountain-trail-2027",
+  "a plan for a race": () => "/races/lahore-marathon-2027/plan",
   "a race with results": ({ race }) => `/races/${race.slug}`,
   runs: () => "/runs",
   "a run": ({ session }) => `/runs/${session.id}`,
@@ -95,6 +96,7 @@ export const visitorPages: Record<string, (world: World) => string> = {
   "a lucky draw": ({ drawn }) => `/challenges/${drawn.slug}`,
   league: () => "/league",
   ramadan: () => "/ramadan/islamabad",
+  about: () => "/about",
   privacy: () => "/privacy",
 };
 

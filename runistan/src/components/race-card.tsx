@@ -7,6 +7,7 @@ import { groupOf } from "@/lib/distances";
 import { daysToGo, isPast, lowestFee } from "@/lib/races";
 import { partsOf, weekdayOf, type Day } from "@/lib/time";
 import { AppLink } from "./link";
+import { Skyline } from "./skyline";
 import { Big, Name } from "./text";
 
 /** The date is the largest thing on the bib of a race. Without a confirmed date it is the month. */
@@ -72,7 +73,8 @@ interface RaceCardProps {
 export async function RaceCard({ race, today, heading: Heading = "h2", children }: RaceCardProps) {
   const t = await getTranslate();
   return (
-    <article className="bib">
+    <article className="bib isolate overflow-hidden">
+      <Skyline city={race.city.slug} tone="white" className="absolute end-0 bottom-0 -z-10 w-72 max-w-[85%]" />
       <RaceDay race={race} today={today} />
       <RaceDate race={race} />
       <Heading className="mt-3 text-2xl">

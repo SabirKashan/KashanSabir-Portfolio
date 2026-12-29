@@ -8,6 +8,10 @@
   /* The lanes of a track on navy, and quiet text on navy. */
   --color-lane: #1d3567;
   --color-mist: #c3d0e6;
+  /* The buildings of a city: behind and in front on navy, and as a watermark on white. */
+  --color-far: #142b5c;
+  --color-near: #34528f;
+  --color-pale: #dbe4ee;
   --color-ink: #0b1f4b;
   --color-soft: #43537a;
   --color-line: #b9c6d8;
@@ -32,6 +36,7 @@
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
   --text-6xl: 4rem;
+  --text-7xl: 5.5rem;
 
   --radius-*: initial;
   --radius-card: 10px;
@@ -219,6 +224,110 @@ html[lang="ur"] {
     min-width: 1rem;
     height: 6px;
     border-block: 2px solid var(--color-line);
+  }
+
+  /* The first screen of Home: a city at the foot, and one runner who never stops. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-card);
+  }
+  .hero :focus-visible {
+    outline-color: var(--color-card);
+  }
+  .hero-ground {
+    position: relative;
+    height: 7px;
+    background: var(--color-near);
+  }
+  .hero-runner {
+    position: absolute;
+    bottom: 3px;
+    inset-inline-start: 0;
+    width: 100%;
+    color: var(--color-main);
+    animation: cross 16s linear -4s infinite;
+  }
+  html[dir="rtl"] .hero-runner {
+    animation-name: cross-back;
+  }
+  .hero-runner .step {
+    animation: step 0.56s steps(1) infinite;
+  }
+  .hero-runner .step + .step {
+    animation-delay: -0.28s;
+  }
+
+  /* One cell of the countdown. */
+  .count {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.625rem 0.25rem 0.5rem;
+    border: 1px solid var(--color-near);
+    border-radius: var(--radius-button);
+    background: var(--color-far);
+  }
+  .count > :first-child {
+    font-family: var(--font-condensed), sans-serif;
+    font-size: clamp(2.75rem, 14vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The board with the air in every city, like the one in a train station. */
+  .board {
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-ink);
+    color: var(--color-card);
+  }
+  .board :focus-visible {
+    outline-color: var(--color-main);
+    outline-offset: -3px;
+  }
+
+  /* Things slide into their place while someone scrolls. They only move, so nothing is ever hidden. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rise {
+        animation: rise both ease-out;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  .slider {
+    width: 100%;
+    height: 3rem;
+    accent-color: var(--color-ink);
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .choice {
+    position: relative;
+  }
+  .choice > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .choice > input:checked + .button {
+    background: var(--color-ink);
+    color: var(--color-card);
+  }
+  .choice > input:focus-visible + .button {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
   }
 
   .panel {
@@ -462,6 +571,36 @@ html[lang="ur"] {
   }
 }
 
+@keyframes cross {
+  from {
+    transform: translateX(-3rem);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes cross-back {
+  from {
+    transform: translateX(3rem);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes step {
+  from {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(1rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -470,5 +609,15 @@ html[lang="ur"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .hero-runner {
+    animation: none !important;
+    transform: translateX(45%);
+  }
+  .hero-runner .step {
+    animation: none !important;
+  }
+  .hero-runner .step + .step {
+    display: none;
   }
 }

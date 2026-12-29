@@ -16,6 +16,7 @@ import { getRace, listLoadedResults, type Race } from "@/lib/data/races";
 import { formatDay, formatFee, formatRaceDate } from "@/lib/format";
 import { googleCalendarLink } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
+import { planDistances } from "@/lib/pacing";
 import { feeOf, isPast } from "@/lib/races";
 import { one, pageNumber, pathWith } from "@/lib/search-params";
 import { raceData } from "@/lib/structured-data";
@@ -52,7 +53,7 @@ export default async function RacePage({ params, searchParams }: PageProps<"/[lo
   return (
     <Page nav="races" path={pathWith(path, { distance: distance?.id, page: one(search.page) })}>
       <StructuredData data={raceData(race, site.url + localePath(t.locale, path))} />
-      <BackField>
+      <BackField city={race.city.slug}>
         <AppLink href="/races" className="link link-row">
           {t("races.backToAll")}
         </AppLink>
@@ -72,6 +73,11 @@ export default async function RacePage({ params, searchParams }: PageProps<"/[lo
             </OutLink>
             <p className="mt-2 text-sm text-soft">{t("races.signUpNote")}</p>
           </div>
+        )}
+        {!past && planDistances(race.distances).length > 0 && (
+          <AppLink href={`${path}/plan`} className="button mt-3 w-full">
+            {t("plan.open")}
+          </AppLink>
         )}
       </article>
 

@@ -157,6 +157,7 @@ things.ramadan = {
 
 const lists: Record<string, (t: Translate) => Preview> = {
   home: (t) => ({ title: t("meta.title"), facts: [t("meta.description")] }),
+  about: (t) => ({ title: t("about.title"), facts: [t("about.text")] }),
   races: (t) => ({ title: t("races.title"), facts: [t("races.description")] }),
   runs: (t) => ({ title: t("runs.title"), facts: [t("runs.description")] }),
   clubs: (t) => ({ title: t("clubs.title"), facts: [t("clubs.description")] }),

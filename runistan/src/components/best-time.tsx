@@ -5,7 +5,6 @@ import { airBand } from "@/lib/best-time/aqi";
 import type { RatedHour } from "@/lib/best-time/score";
 import { clockParts, formatTime } from "@/lib/format";
 import { clockOf, dayOf, nextFullHour } from "@/lib/time";
-import { AppLink } from "./link";
 
 const HOUR = 60 * 60 * 1000;
 
@@ -245,21 +244,5 @@ async function HourFacts({ hour, isBest }: { hour: RatedHour; isBest: boolean })
         </>
       )}
     </>
-  );
-}
-
-/** The small card on Home. */
-export async function BestTimeCard({ plan, now, city }: { plan: BestTimePlan; now: Date; city: { slug: string; label: string } }) {
-  const t = await getTranslate();
-  return (
-    <article className="bib">
-      <p className="mb-2 font-semibold text-soft">{t("home.bestTimeCity", { city: city.label })}</p>
-      <BestTimeAdvice plan={plan} now={now} />
-      <div className="bib-strip">
-        <AppLink href={`/best-time/${city.slug}`} className="bib-link link">
-          {t("home.seeHours")}
-        </AppLink>
-      </div>
-    </article>
   );
 }
