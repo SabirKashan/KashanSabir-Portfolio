@@ -5,9 +5,13 @@ import { AppLink } from "@/components/link";
 import { ManagePage } from "@/components/manage-page";
 import { Section } from "@/components/page";
 import { Empty, Name } from "@/components/text";
+import type { joinLevels } from "@/config/running";
 import { getTranslate } from "@/i18n/server";
 import { acceptMember, removeMember, setLeader } from "@/lib/actions/clubs";
 import { listMembers, requireLeader } from "@/lib/data/club-claims";
+import { cityName, listCities } from "@/lib/data/places";
+import { formatDay } from "@/lib/format";
+import { dayOf } from "@/lib/time";
 
 export const generateMetadata = adminMetadata("manage.members");
 
@@ -39,7 +43,9 @@ export default async function MembersPage({ params }: PageProps<"/[locale]/clubs
 }
 
 async function MemberRow({ person, clubId, isLastLeader }: { person: Member; clubId: string; isLastLeader: boolean }) {
-  const t = await getTranslate();
+  const [t, cities] = await Promise.all([getTranslate(), listCities()]);
+  const city = cities.find(({ slug }) => slug === person.city_slug);
+  const isWaiting = person.status === "pending";
   const name = <Name>{person.display_name ?? t("run.someone")}</Name>;
   return (
     <>
@@ -54,7 +60,25 @@ async function MemberRow({ person, clubId, isLastLeader }: { person: Member; clu
         {person.is_leader && <span className="tag">{t("manage.leader")}</span>}
         {person.is_me && <span className="tag">{t("run.you")}</span>}
       </p>
-      {person.came_count > 0 && <p className="text-soft">{t("manage.came", { count: person.came_count })}</p>}
+      <ul className="dots text-soft">
+        {city && <li>{cityName(t.locale, city)}</li>}
+        {person.level && <li>{t(`level.${person.level as (typeof joinLevels)[number]}`)}</li>}
+        {(isWaiting || person.came_count > 0) && (
+          <li>{person.came_count > 0 ? t("manage.came", { count: person.came_count }) : t("manage.neverCame")}</li>
+        )}
+      </ul>
+      {isWaiting && (
+        <>
+          {person.message ? (
+            <p dir="auto" className="mt-2 border-s-4 border-line ps-3 break-words whitespace-pre-line">
+              {person.message}
+            </p>
+          ) : (
+            <p className="mt-2 text-soft">{t("manage.noMessage")}</p>
+          )}
+          <p className="mt-2 text-sm text-soft">{t("manage.asked", { date: formatDay(t, dayOf(new Date(person.created_at))) })}</p>
+        </>
+      )}
       <div className="mt-3 flex flex-wrap gap-3">
         {person.status === "pending" && (
           <ActionForm action={acceptMember.bind(null, t.locale, clubId, person.user_id)}>

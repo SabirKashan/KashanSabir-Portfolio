@@ -87,6 +87,7 @@ const rules: [name: string, message: MessageKey][] = [
   ["clubs_no_contact", "form.error.contact"],
   ["weekly_runs_no_contact", "form.error.contact"],
   ["run_sessions_place_no_contact", "form.error.contact"],
+  ["club_members_no_contact", "form.error.contact"],
   ["club_members_pkey", "form.error.alreadyAsked"],
   ["too_many_clubs", "form.error.tooManyClubs"],
   ["clubs_village_no_contact", "form.error.contact"],

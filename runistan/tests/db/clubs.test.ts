@@ -92,6 +92,31 @@ describe("club members", () => {
     expect(await one("select public.count_club_members($1) as n", [club])).toEqual({ n: 1 });
   });
 
+  it("tell the leaders their level, a message and the city that the form named, and nobody else", async () => {
+    const [leader, adult, minor, older, other] = [await createUser(), await createUser(), await createUser(), await createUser(), await createUser()];
+    const club = await createClub({ leader });
+    await sql("update public.profiles set city_id = (select id from public.cities where slug = 'lahore'), is_adult = user_id <> $1 where user_id = any($2)", [minor, [adult, minor, older]]);
+    const ask = (who: string, message: string) =>
+      as(who, () =>
+        sql("insert into public.club_members (club_id, user_id, level, message, show_city) values ($1, $2, 'beginner', $3, true)", [club, who, message]));
+    await expect(ask(adult, "Call me on 0300 1234567")).rejects.toThrow(/club_members_no_contact/);
+    await expect(ask(adult, "Write to me@example.com")).rejects.toThrow(/club_members_no_contact/);
+    await ask(adult, "I run 5 km on Sundays");
+    await ask(minor, "I am new");
+    // A request from before the form asked anything.
+    await as(older, () => sql("insert into public.club_members (club_id, user_id) values ($1, $2)", [club, older]));
+
+    const list = await as(leader, () => sql<{ user_id: string }>("select * from public.list_club_members($1)", [club]));
+    const row = (id: string) => list.find(({ user_id }) => user_id === id);
+    expect(row(adult)).toMatchObject({ level: "beginner", message: "I run 5 km on Sundays", city_slug: "lahore" });
+    expect(row(minor)).toMatchObject({ message: "I am new", city_slug: null });
+    expect(row(older)).toMatchObject({ level: null, message: null, city_slug: null });
+    expect(await as(other, () => sql("select * from public.list_club_members($1)", [club]))).toEqual([]);
+    expect(await as(other, () => sql("select message from public.club_members where club_id = $1", [club]))).toEqual([]);
+    const [{ data }] = await as(adult, () => sql<{ data: unknown }>("select public.get_my_data() as data"));
+    expect(JSON.stringify(data)).toContain("I run 5 km on Sundays");
+  });
+
   it("can become leaders, but a club keeps at least one", async () => {
     const [leader, runner] = [await createUser(), await createUser()];
     const club = await createClub({ leader });

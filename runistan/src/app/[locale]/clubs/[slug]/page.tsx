@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
-import { Submit, TextArea } from "@/components/fields";
+import { SelectField, Submit, TextArea } from "@/components/fields";
 import { Crest, Lanes } from "@/components/icons";
 import { AppLink, OutLink } from "@/components/link";
 import { Page, Section } from "@/components/page";
@@ -9,11 +9,12 @@ import { RunTime } from "@/components/run-card";
 import { WhatsAppButton } from "@/components/share";
 import { StructuredData } from "@/components/structured-data";
 import { Empty, Name, Notice, Words } from "@/components/text";
+import { joinLevels } from "@/config/running";
 import { site } from "@/config/site";
 import { localePath } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
 import { claimClub, joinClub, leaveClub, takeBackClubClaim } from "@/lib/actions/clubs";
-import { getUser } from "@/lib/auth";
+import { getMyProfile, getUser } from "@/lib/auth";
 import { getClub, listCities, placeName, type Club } from "@/lib/data/places";
 import { countMembers, getMyClubStatus, getMyMembership } from "@/lib/data/club-claims";
 import { listRuns, type Run } from "@/lib/data/runs";
@@ -196,16 +197,47 @@ async function Membership({ club, path }: { club: Club; path: string }) {
       </AppLink>
     );
   }
+  if (member) {
+    return (
+      <>
+        <p role="status" className="mb-3 text-lg font-semibold">
+          {t(member === "member" ? "club.youAreIn" : "run.youAreWaiting")}
+        </p>
+        <ActionForm action={leaveClub.bind(null, t.locale, club.id)}>
+          <Submit className="w-full">{t(member === "member" ? "club.leave" : "run.takeBack")}</Submit>
+        </ActionForm>
+      </>
+    );
+  }
+  const me = await getMyProfile();
+  if (!me?.display_name) {
+    return (
+      <>
+        <p className="mb-3">{t("club.nameFirst")}</p>
+        <AppLink href={`/settings?next=${encodeURIComponent(path)}`} className="button w-full">
+          {t("club.addName")}
+        </AppLink>
+      </>
+    );
+  }
+  // The leaders see the city only after this form has said so, and never the city of someone under 18.
+  const showsCity = me.is_adult === true && me.city_id !== null;
   return (
-    <>
-      <p role="status" className={member ? "mb-3 text-lg font-semibold" : ""}>
-        {member && t(member === "member" ? "club.youAreIn" : "run.youAreWaiting")}
-      </p>
-      <ActionForm action={(member ? leaveClub : joinClub).bind(null, t.locale, club.id)}>
-        <Submit className="w-full">{t(member === "member" ? "club.leave" : member ? "run.takeBack" : "club.join")}</Submit>
-      </ActionForm>
-      {!member && <p className="mt-2 text-sm text-soft">{t("club.joinNote")}</p>}
-    </>
+    <ActionForm action={joinClub.bind(null, t.locale, club.id)} className="space-y-4">
+      <SelectField
+        form="join"
+        name="level"
+        label={t("club.yourLevel")}
+        empty={t("club.chooseLevel")}
+        required
+        defaultValue=""
+        options={joinLevels.map((level) => ({ value: level, label: t(`level.${level}`) }))}
+      />
+      <TextArea form="join" name="message" label={t("club.aboutYou")} hint={t("club.aboutYouHint")} maxLength={300} rows={3} dir="auto" />
+      {showsCity && <input type="hidden" name="city" value="yes" />}
+      <p className="text-sm text-soft">{t(showsCity ? "club.joinNoteCity" : "club.joinNote")}</p>
+      <Submit className="w-full">{t("club.join")}</Submit>
+    </ActionForm>
   );
 }
 

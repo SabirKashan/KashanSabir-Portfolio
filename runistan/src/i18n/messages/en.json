@@ -336,10 +336,17 @@
       "other": "{count} members"
     },
     "join": "Become a member",
-    "joinNote": "The club leaders see your name and how often you came to a run.",
+    "joinNote": "The club leaders see your name, these answers and how often you came to a run.",
     "youAreIn": "You are a member of this club",
     "leave": "Leave this club",
-    "notPublic": "Only you and the admin can see this page now. It is public after the admin approves the club."
+    "notPublic": "Only you and the admin can see this page now. It is public after the admin approves the club.",
+    "joinNoteCity": "The club leaders see your name, your city, these answers and how often you came to a run.",
+    "yourLevel": "How much do you run?",
+    "chooseLevel": "Choose one",
+    "aboutYou": "Tell the leader about yourself",
+    "aboutYouHint": "For example how far you run, and why you want to join. Leave out your phone number and address.",
+    "nameFirst": "Add your name first, so the club leader knows who is asking.",
+    "addName": "Add my name"
   },
   "results": {
     "title": "Results",
@@ -894,7 +901,10 @@
     "addRun": "Add a weekly run",
     "invite": "Invite your runners",
     "inviteText": "Send the page to your WhatsApp group. Runners tap \"Become a member\" there.",
-    "inviteMessage": "Become a member of {club}"
+    "inviteMessage": "Become a member of {club}",
+    "neverCame": "Has not come to a run yet",
+    "noMessage": "This runner did not write a message.",
+    "asked": "Asked on {date}"
   },
   "attend": {
     "title": "I am here",
@@ -1095,7 +1105,7 @@
     "neverTitle": "What we never ask for",
     "never": "Your CNIC, blood group, home address or medical details. We do not sell your data and show no advertising that follows you.",
     "seeTitle": "Who can see it",
-    "see": "Your page is private until you make it public. People under 18 cannot make it public. Other people who come to the same run see your name. Club leaders see the names of their members. Nobody else sees your email. Official race results are public, and anyone can ask us to hide a result.",
+    "see": "Your page is private until you make it public. People under 18 cannot make it public. Other people who come to the same run see your name. Club leaders see the name of everyone who asks to join, the city of adults, what they write in the request, and how often they came to a run. Nobody else sees your email. Official race results are public, and anyone can ask us to hide a result.",
     "challengeTitle": "Screenshots in a challenge",
     "challenge": "Only you and the admin see a screenshot. We take out hidden details such as the place, delete it 30 days after the challenge ends, and never train a computer model with it. The brand gets numbers only.",
     "readerTitle": "Reading a screenshot",

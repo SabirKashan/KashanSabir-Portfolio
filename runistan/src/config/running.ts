@@ -105,3 +105,6 @@ export const screenshotReader = {
   model: "claude-haiku-5-5",
   timeoutMs: 20_000,
 } as const;
+
+/** What a runner can say about themselves when they ask to join a club. */
+export const joinLevels = ["beginner", "intermediate", "advanced"] as const;

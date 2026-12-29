@@ -271,14 +271,14 @@ isOneToOne: false
                   ]
                 },"club_members": {
                   Row: {
-                    "club_id": string,"created_at": string,"status": string,"user_id": string
+                    "club_id": string,"created_at": string,"level": string | null,"message": string | null,"show_city": boolean,"status": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "club_id": string,"created_at"?: string,"status"?: string,"user_id": string
+                    "club_id": string,"created_at"?: string,"level"?: string | null,"message"?: string | null,"show_city"?: boolean,"status"?: string,"user_id": string
                   }
                   Update: {
-                    "club_id"?: string,"created_at"?: string,"status"?: string,"user_id"?: string
+                    "club_id"?: string,"created_at"?: string,"level"?: string | null,"message"?: string | null,"show_city"?: boolean,"status"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -744,7 +744,7 @@ isOneToOne: false
                            },
 "list_club_members":
 { Args: { "p_club_id": string }; Returns: {
-              "came_count": number,"created_at": string,"display_name": string,"handle": string,"is_leader": boolean,"is_me": boolean,"status": string,"user_id": string
+              "came_count": number,"city_slug": string,"created_at": string,"display_name": string,"handle": string,"is_leader": boolean,"is_me": boolean,"level": string,"message": string,"status": string,"user_id": string
             }[]
                            },
 "list_leaderboard":

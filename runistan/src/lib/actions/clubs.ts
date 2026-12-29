@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 import { readClub, readWeeklyRun } from "@/lib/club-forms";
+import { joinLevels } from "@/config/running";
 import { readForm, slugFrom } from "@/lib/form-reader";
 import type { FormState } from "@/lib/forms";
 import { done, explain, failed, forUser, outcome } from "./shared";
@@ -75,9 +76,19 @@ export async function saveClubRun(locale: Locale, club: { id: string; slug: stri
 
 // Members ---------------------------------------------------------------------------------------
 
-export async function joinClub(locale: Locale, clubId: string): Promise<FormState> {
+/** Asks to join. The leaders see the answers, so they know who is asking. */
+export async function joinClub(locale: Locale, clubId: string, _: FormState, data: FormData): Promise<FormState> {
   return forUser(locale, async ({ t, db, user }) => {
-    const { error } = await db.from("club_members").insert({ club_id: clubId, user_id: user.id });
+    const form = readForm(t, data);
+    const level = form.needed("level", t("club.yourLevel"), 20);
+    if (!joinLevels.some((known) => known === level)) return failed(t("form.error.generic"));
+    const { error } = await db.from("club_members").insert({
+      club_id: clubId,
+      user_id: user.id,
+      level,
+      message: form.needed("message", t("club.aboutYou"), 300),
+      show_city: form.ticked("city"),
+    });
     return error ? explain(t, error) : null;
   }, { quiet: true });
 }

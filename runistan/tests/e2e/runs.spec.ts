@@ -114,14 +114,14 @@ test("the meeting point of a women-only run is hidden until the leader says yes"
   await page.goto(`/runs/${today.id}`);
   await expect(page.getByRole("listitem").filter({ hasText: runner.person.name })).toBeVisible();
   await page.getByRole("button", { name: "Say yes" }).click();
-  await expect(page.getByText("You said yes")).toBeVisible();
+  await expect(page.getByText("You said yes", { exact: true })).toBeVisible();
 
   await runner.page.reload();
   await expect(runner.page.getByText("The club leader said yes. You are coming")).toBeVisible();
   await expect(runner.page.getByRole("main")).toContainText(secret);
 
   await page.getByRole("button", { name: "Say no" }).click();
-  await expect(page.getByText("You said no")).toBeVisible();
+  await expect(page.getByText("You said no", { exact: true })).toBeVisible();
   await runner.page.reload();
   await expect(runner.page.getByText("The club leader said no to your request for this run")).toBeVisible();
   expect(await runner.page.content()).not.toContain(secret);

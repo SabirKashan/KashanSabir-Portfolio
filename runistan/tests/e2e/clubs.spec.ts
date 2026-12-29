@@ -62,6 +62,12 @@ test("a runner becomes a member, and the leader manages the members", async ({ p
   await runner.page.goto(`/clubs/${club.slug}`);
   expect((await runner.page.goto(`/clubs/${club.slug}/manage`))!.status()).toBe(404);
   await runner.page.goto(`/clubs/${club.slug}`);
+  await expect(runner.page.getByText("The club leaders see your name")).toBeVisible();
+  await runner.page.getByLabel("How much do you run?").selectOption("Beginner");
+  await runner.page.getByLabel("Tell the leader about yourself").fill("Call me on 0300 1234567");
+  await runner.page.getByRole("button", { name: "Become a member" }).click();
+  await expect(runner.page.getByText("Take the phone number or email out")).toBeVisible();
+  await runner.page.getByLabel("Tell the leader about yourself").fill("I run 5 km on Sundays");
   await runner.page.getByRole("button", { name: "Become a member" }).click();
   await expect(runner.page.getByText("Your request is waiting for the club leader")).toBeVisible();
 
@@ -70,6 +76,9 @@ test("a runner becomes a member, and the leader manages the members", async ({ p
   await expect(page.getByText("1 request waits for you")).toBeVisible();
   await page.getByRole("link", { name: /Members/ }).click();
   const row = page.getByRole("listitem").filter({ hasText: runner.person.name });
+  await expect(row.getByText("Beginner")).toBeVisible();
+  await expect(row.getByText("I run 5 km on Sundays")).toBeVisible();
+  await expect(row.getByText("Has not come to a run yet")).toBeVisible();
   await row.getByRole("button", { name: "Say yes" }).click();
   await row.getByRole("button", { name: "Make a leader" }).click();
   await expect(row.getByText("Leader", { exact: true })).toBeVisible();
