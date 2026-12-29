@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
       ],
     },
+    // Search engines ask for these all day. The network of the host keeps them for an hour.
+    ...["/robots.txt", "/sitemap.xml"].map((source) => ({
+      source,
+      headers: [{ key: "CDN-Cache-Control", value: "public, max-age=3600" }],
+    })),
   ],
 };
 

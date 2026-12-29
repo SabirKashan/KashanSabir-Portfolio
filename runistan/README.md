@@ -205,6 +205,10 @@ The database keeps the rules about people and results, so no page or script can 
 - The dates of the weekly runs need no scheduled job. Opening a list of runs adds the dates that are missing.
 - A runner under 18 is counted in "people are coming", but their name is not shown to other runners.
 - Pages about one person ask search engines to stay away.
+- Visitors without an account get ready-made pages from `src/app/[locale]/visitor`. They are renewed after 5
+  minutes, are never older than 15, and are thrown away at once when someone changes something in the app.
+  `src/lib/visitor-pages.ts` lists them, and `src/lib/data/shared.ts` holds the data that visitors share. After a
+  change straight in the database, wait up to 25 minutes or publish the app again.
 - `cacheComponents` is off on purpose: with it, a page that does not exist would answer with status 200.
 - After a change to the database, run `npm run db:types`.
 - Let someone who reads Urdu every day check `ur.json` before you share the site.
