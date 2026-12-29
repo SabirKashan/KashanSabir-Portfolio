@@ -28,6 +28,9 @@ export default async function ClubsPage() {
     myClubs(),
   ]);
 
+  // A leader has their own clubs in the box at the top, so the list does not repeat them.
+  const others = clubs.filter(({ id }) => !mine.some((club) => club.id === id));
+
   return (
     <Page nav="clubs" path="/clubs" wide>
       <PageTitle
@@ -49,8 +52,9 @@ export default async function ClubsPage() {
         </ul>
       )}
       {clubs.length === 0 && <Empty>{t("clubs.none")}</Empty>}
+      {mine.length > 0 && others.length > 0 && <h2 className="heading-line mb-4 text-3xl">{t("clubs.others")}</h2>}
       <ul className="grid gap-4 md:grid-cols-2">
-        {clubs.map((club) => {
+        {others.map((club) => {
           const next = runs.find((run) => run.club_slug === club.slug && run.status === "scheduled");
           const city = cities.find(({ id }) => id === club.city_id)!;
           return (

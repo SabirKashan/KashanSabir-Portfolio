@@ -130,6 +130,9 @@ test("everyone has the same menu, and only a leader gets the box with their club
     await expect(menu.getByRole("link", { name: "Clubs" })).toHaveAttribute("aria-current", "page");
     await expect(viewer.getByText("My club", { exact: true })).toHaveCount(viewer === page ? 1 : 0);
     await expect(viewer.getByText("1 request waits for you")).toHaveCount(viewer === page ? 1 : 0);
+    // The club is there once for everyone: in the box for its leader, in the list for the others.
+    await expect(viewer.getByRole("heading", { name: club.name })).toHaveCount(1);
+    await expect(viewer.getByRole("heading", { name: "Other clubs" })).toHaveCount(viewer === page ? 1 : 0);
   }
   await page.goto(`/r/${leader.handle}`);
   await expect(page.getByText("My club", { exact: true })).toBeVisible();

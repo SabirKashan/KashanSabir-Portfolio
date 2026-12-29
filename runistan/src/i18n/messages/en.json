@@ -307,7 +307,8 @@
     "noNextRun": "We do not know a weekly run of this club yet.",
     "backToAll": "All clubs",
     "find": "Find a club",
-    "joinIn": "Run with other people, or register the club that you lead."
+    "joinIn": "Run with other people, or register the club that you lead.",
+    "others": "Other clubs"
   },
   "club": {
     "mine": "My club",

@@ -40,7 +40,9 @@ export async function MyClub({ club, main = false }: { club: Club; main?: boolea
       <div className="flex items-center gap-4">
         <Crest name={club.name} />
         <h2 className="min-w-0 text-3xl">
-          <Name>{club.name}</Name>
+          <AppLink href={`/clubs/${club.slug}`} className="link">
+            <Name>{club.name}</Name>
+          </AppLink>
         </h2>
       </div>
       {waiting > 0 && (
