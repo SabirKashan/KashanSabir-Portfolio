@@ -50,9 +50,14 @@ export default async function RacesPage({ searchParams }: PageProps<"/[locale]/r
     <Page nav="races" path={pathWith("/races", { ...when, ...filters })} wide>
       <PageTitle
         more={
-          <AppLink href="/races/new" className="button mt-4">
-            {t("nav.addRace")}
-          </AppLink>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <AppLink href="/results" className="button">
+              {t("profile.find")}
+            </AppLink>
+            <AppLink href="/races/new" className="button">
+              {t("nav.addRace")}
+            </AppLink>
+          </div>
         }
       >
         {t("races.title")}

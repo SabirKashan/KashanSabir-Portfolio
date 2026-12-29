@@ -43,14 +43,6 @@ export const RunsIcon = () => (
   </Icon>
 );
 
-/** A stopwatch. */
-export const ResultsIcon = () => (
-  <Icon>
-    <circle cx="12" cy="13.5" r="7" />
-    <path d="M9.5 3h5M12 3v3.5M12 10v3.5l2.25 1.5" />
-  </Icon>
-);
-
 export const MeIcon = () => (
   <Icon>
     <circle cx="12" cy="8" r="4" />

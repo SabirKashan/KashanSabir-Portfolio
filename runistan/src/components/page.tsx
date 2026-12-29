@@ -2,21 +2,22 @@ import type { ReactNode } from "react";
 import { site } from "@/config/site";
 import { otherLocale } from "@/i18n/config";
 import { getTranslate } from "@/i18n/server";
-import { HomeIcon, Lanes, MeIcon, RacesIcon, ResultsIcon, Ridge, RunsIcon } from "./icons";
+import { ClubsIcon, HomeIcon, Lanes, MeIcon, RacesIcon, Ridge, RunsIcon } from "./icons";
 import { AppLink } from "./link";
 import { Skyline } from "./skyline";
 
+/** The same menu for everyone. A club leader is a runner too, and gets the club office on Clubs and Me. */
 const items = [
   { key: "home", href: "/", icon: HomeIcon },
   { key: "races", href: "/races", icon: RacesIcon },
   { key: "runs", href: "/runs", icon: RunsIcon },
-  { key: "results", href: "/results", icon: ResultsIcon },
+  { key: "clubs", href: "/clubs", icon: ClubsIcon },
   { key: "me", href: "/me", icon: MeIcon },
 ] as const;
 
 /** Everything that does not fit in the menu. It stands at the foot of every page. */
 const more = [
-  { key: "clubs", href: "/clubs" },
+  { key: "results", href: "/results" },
   { key: "challenges", href: "/challenges" },
   { key: "league", href: "/league" },
   { key: "ramadan", href: `/ramadan/${site.defaultCity}` },

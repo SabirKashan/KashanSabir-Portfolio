@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Lanes } from "@/components/icons";
 import { AppLink } from "@/components/link";
+import { MyClub, myClubs } from "@/components/my-clubs";
 import { Page, Section } from "@/components/page";
 import { ResultCard } from "@/components/result-card";
 import { ShareCard } from "@/components/share-card";
@@ -12,7 +13,6 @@ import { site } from "@/config/site";
 import { getTranslate } from "@/i18n/server";
 import { getMyProfile, getUser } from "@/lib/auth";
 import { cityName, listCities } from "@/lib/data/places";
-import { listMyClubs } from "@/lib/data/club-claims";
 import { getProfile, listProfileResults, type Profile } from "@/lib/data/profiles";
 import { listMyWaitingResults, type Result } from "@/lib/data/results";
 import { pageMetadata } from "@/lib/metadata";
@@ -120,8 +120,7 @@ const listWaiting = async () => {
 
 /** Only the runner sees this: whether the page is private, and the way to the settings. */
 async function OwnerBar({ isPublic }: { isPublic: boolean }) {
-  const [t, me] = await Promise.all([getTranslate(), getMyProfile()]);
-  const clubs = me ? await listMyClubs(me.user_id) : [];
+  const [t, me, clubs] = await Promise.all([getTranslate(), getMyProfile(), myClubs()]);
   return (
     <div className="mb-5">
       {!isPublic && (
@@ -135,14 +134,6 @@ async function OwnerBar({ isPublic }: { isPublic: boolean }) {
             {t(isPublic ? "profile.settings" : "profile.makePublic")}
           </AppLink>
         </li>
-        {clubs.map((club) => (
-          <li key={club.slug}>
-            <AppLink href={`/clubs/${club.slug}/manage`} className="link link-row">
-              {`${t("manage.title")}: `}
-              <Name>{club.name}</Name>
-            </AppLink>
-          </li>
-        ))}
         {me?.role === "admin" && (
           <li>
             <AppLink href="/admin" className="link link-row">
@@ -151,6 +142,25 @@ async function OwnerBar({ isPublic }: { isPublic: boolean }) {
           </li>
         )}
       </ul>
+      <div className="mt-4 space-y-4">
+        {clubs.map((club) => (
+          <MyClub key={club.id} club={club} />
+        ))}
+        {clubs.length === 0 && (
+          <section className="panel p-4">
+            <h2 className="text-2xl">{t("clubs.title")}</h2>
+            <p className="mt-1 mb-3">{t("clubs.joinIn")}</p>
+            <div className="flex flex-wrap gap-2">
+              <AppLink href="/clubs" className="button">
+                {t("clubs.find")}
+              </AppLink>
+              <AppLink href="/clubs/new" className="button">
+                {t("nav.addClub")}
+              </AppLink>
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

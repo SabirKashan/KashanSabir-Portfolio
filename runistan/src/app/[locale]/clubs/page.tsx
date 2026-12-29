@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Crest } from "@/components/icons";
 import { AppLink } from "@/components/link";
+import { MyClub, myClubs } from "@/components/my-clubs";
 import { Page, PageTitle } from "@/components/page";
 import { Empty, Name } from "@/components/text";
 import { getTranslate } from "@/i18n/server";
@@ -19,24 +20,34 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ClubsPage() {
   const now = new Date();
-  const [t, cities, clubs, runs] = await Promise.all([
+  const [t, cities, clubs, runs, mine] = await Promise.all([
     getTranslate(),
     listCities(),
     listClubs(),
     listRuns(now, new Date(now.getTime() + WEEK)),
+    myClubs(),
   ]);
 
   return (
-    <Page path="/clubs" wide>
+    <Page nav="clubs" path="/clubs" wide>
       <PageTitle
         more={
-          <AppLink href="/clubs/new" className="button button-main mt-4">
+          <AppLink href="/clubs/new" className={`button mt-4 ${mine.length > 0 ? "" : "button-main"}`}>
             {t("nav.addClub")}
           </AppLink>
         }
       >
         {t("clubs.title")}
       </PageTitle>
+      {mine.length > 0 && (
+        <ul className="mb-8 grid gap-4 md:grid-cols-2">
+          {mine.map((club) => (
+            <li key={club.id}>
+              <MyClub club={club} main />
+            </li>
+          ))}
+        </ul>
+      )}
       {clubs.length === 0 && <Empty>{t("clubs.none")}</Empty>}
       <ul className="grid gap-4 md:grid-cols-2">
         {clubs.map((club) => {

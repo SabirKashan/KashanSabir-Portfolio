@@ -46,7 +46,7 @@ export async function listMembers(clubId: string) {
 /** The clubs that this person leads, also the ones that wait for the admin. */
 export async function listMyClubs(userId: string) {
   const db = await getDb();
-  const found = await rows(db.from("club_leaders").select("club:clubs (slug, name, status)").eq("user_id", userId));
+  const found = await rows(db.from("club_leaders").select("club:clubs (id, slug, name, status)").eq("user_id", userId));
   return found.map(({ club }) => club);
 }
 

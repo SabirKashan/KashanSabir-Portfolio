@@ -33,7 +33,7 @@ export default async function ResultsPage({ searchParams }: PageProps<"/[locale]
   const page = pageNumber(params.page);
 
   return (
-    <Page nav="results" path={pathWith("/results", { q: query, page: page > 1 ? page : null })} wide>
+    <Page nav="races" path={pathWith("/results", { q: query, page: page > 1 ? page : null })} wide>
       <PageTitle>{t("results.title")}</PageTitle>
       <div className="max-w-xl">
         <ResultSearch query={query} main />

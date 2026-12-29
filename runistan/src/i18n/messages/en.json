@@ -305,9 +305,12 @@
     "womenOnly": "Women only",
     "nextRun": "Next run",
     "noNextRun": "We do not know a weekly run of this club yet.",
-    "backToAll": "All clubs"
+    "backToAll": "All clubs",
+    "find": "Find a club",
+    "joinIn": "Run with other people, or register the club that you lead."
   },
   "club": {
+    "mine": "My club",
     "about": "About",
     "noAbout": "The club has not written about itself yet.",
     "weeklyRuns": "Weekly runs",

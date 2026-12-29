@@ -60,7 +60,7 @@ export default async function ClubPage({ params }: PageProps<"/[locale]/clubs/[s
   ].filter((link): link is { href: string; label: string } => link.href !== null);
 
   return (
-    <Page path={path}>
+    <Page nav="clubs" path={path}>
       <StructuredData data={clubData(club, cityRow.name, site.url + localePath(t.locale, path))} />
       <div className="field-of-play">
         <Lanes />

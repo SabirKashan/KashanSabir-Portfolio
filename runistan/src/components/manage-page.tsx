@@ -20,7 +20,7 @@ export async function ManagePage({ club, path, title, note, message, children }:
   const t = await getTranslate();
   const back = path === "" ? `/clubs/${club.slug}` : `/clubs/${club.slug}/manage`;
   return (
-    <Page nav="me" path={`/clubs/${club.slug}/manage${path}`}>
+    <Page nav="clubs" path={`/clubs/${club.slug}/manage${path}`}>
       <PageTitle
         note={note ?? (path === "" ? t("manage.title") : undefined)}
         more={

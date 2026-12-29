@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RegisterClubPage() {
   const [t, user, cities] = await Promise.all([getTranslate(), getUser(), listCities()]);
   return (
-    <Page path="/clubs/new">
+    <Page nav="clubs" path="/clubs/new">
       <PageTitle note={t("register.text")}>{t("register.title")}</PageTitle>
       <NumberedSteps steps={(["one", "two", "three"] as const).map((step) => t(`register.steps.${step}`))} />
       {user ? (

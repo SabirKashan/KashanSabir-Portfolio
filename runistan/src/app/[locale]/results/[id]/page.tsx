@@ -39,7 +39,7 @@ export default async function ResultPage({ params }: PageProps<"/[locale]/result
   const isMine = claim?.status === "approved";
 
   return (
-    <Page nav="results" path={`/results/${id}`}>
+    <Page nav="races" path={`/results/${id}`}>
       <BackField>
         <AppLink href={`/races/${result.race_slug}#results`} className="link link-row">
           <Name>{result.race_name}</Name>

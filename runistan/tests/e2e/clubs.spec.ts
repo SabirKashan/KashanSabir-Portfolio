@@ -113,3 +113,37 @@ test("runners scan the QR code of the leader to say that they are here", async (
   await expect(page.getByText("1 person came")).toBeVisible();
   await expect(page.getByRole("main")).toContainText(runner.person.name);
 });
+
+test("everyone has the same menu, and only a leader gets the box with their club", async ({ page, browser }) => {
+  const club = await createClub();
+  await createWeeklyRun(club.id);
+  const leader = await signIn(page);
+  await makeLeader(club.id, leader.id);
+  const runner = await signInElsewhere(browser);
+  await sql("insert into public.club_members (club_id, user_id) values ($1, $2)", [club.id, runner.person.id]);
+  const visitor = await (await browser.newContext()).newPage();
+
+  for (const viewer of [page, runner.page, visitor]) {
+    await viewer.goto("/clubs");
+    const menu = viewer.getByRole("navigation", { name: "Main menu" });
+    await expect(menu.getByRole("link")).toHaveText(["Home", "Races", "Runs", "Clubs", "Me"]);
+    await expect(menu.getByRole("link", { name: "Clubs" })).toHaveAttribute("aria-current", "page");
+    await expect(viewer.getByText("My club", { exact: true })).toHaveCount(viewer === page ? 1 : 0);
+    await expect(viewer.getByText("1 request waits for you")).toHaveCount(viewer === page ? 1 : 0);
+  }
+  await page.goto(`/r/${leader.handle}`);
+  await expect(page.getByText("My club", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 request waits for you")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Find a club" })).toHaveCount(0);
+
+  await runner.page.goto(`/r/${runner.person.handle}`);
+  await expect(runner.page.getByText("My club", { exact: true })).toHaveCount(0);
+  await runner.page.getByRole("link", { name: "Find a club" }).click();
+  await expect(runner.page).toHaveURL("/clubs");
+
+  // Results left the menu, but they are one tap away from the races and at the foot of every page.
+  await visitor.goto("/races");
+  await visitor.getByRole("link", { name: "Find my results" }).click();
+  await expect(visitor).toHaveURL("/results");
+  await expect(visitor.getByRole("contentinfo").getByRole("link", { name: "Results" })).toBeVisible();
+});
