@@ -37,6 +37,13 @@ export async function countMembers(clubId: string): Promise<number> {
   return data ?? 0;
 }
 
+/** Without a leader here, nobody can answer a request to join. */
+export async function clubHasLeader(slug: string): Promise<boolean> {
+  const db = await getDb();
+  const { data } = await db.rpc("club_has_leader", { p_club_slug: slug });
+  return data ?? false;
+}
+
 /** Everyone who is in the club or has asked, for its leaders. Empty for anyone else. */
 export async function listMembers(clubId: string) {
   const db = await getDb();
@@ -48,6 +55,14 @@ export async function listMyClubs(userId: string) {
   const db = await getDb();
   const found = await rows(db.from("club_leaders").select("club:clubs (id, slug, name, status)").eq("user_id", userId));
   return found.map(({ club }) => club);
+}
+
+/** The clubs that this person is a member of or has asked to join. */
+export async function listMyMemberships(userId: string) {
+  const db = await getDb();
+  return rows(
+    db.from("club_members").select("status, club:clubs!inner (id, slug, name)").eq("user_id", userId).order("created_at"),
+  );
 }
 
 export async function listClubWeeklyRuns(clubId: string) {

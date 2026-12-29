@@ -82,7 +82,7 @@ async function Request({ run, request }: { run: Run; request: RunRequest }) {
     <>
       <p className="mb-2 font-semibold">
         {request.handle ? (
-          <AppLink href={`/r/${request.handle}`} className="link">
+          <AppLink href={`/r/${request.handle}`} className="link link-row">
             {name}
           </AppLink>
         ) : (

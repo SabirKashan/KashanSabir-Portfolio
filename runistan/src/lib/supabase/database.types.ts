@@ -669,6 +669,9 @@ isOneToOne: false
 "check_in":
 { Args: { "p_code": string,"p_session_id": string }; Returns: undefined
                            },
+"club_has_leader":
+{ Args: { "p_club_slug": string }; Returns: boolean
+                           },
 "count_challenge_members":
 { Args: { "p_challenge_id": string }; Returns: number
                            },
@@ -762,6 +765,14 @@ isOneToOne: false
               "finishers": number,"race_distance_id": string,"race_id": string
             }[]
                            },
+"list_my_runs":
+{ Args: Record<PropertyKey, never>; Returns: Database["public"]['CompositeTypes']["run_card"][]
+                          SetofOptions: {
+        from: "*"
+        to: "run_card"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "list_my_team":
 { Args: { "p_season_id": string }; Returns: {
               "code": string,"company": string,"is_me": boolean,"member_name": string,"name": string,"status": string

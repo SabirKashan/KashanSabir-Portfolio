@@ -103,14 +103,18 @@ test("the meeting point of a women-only run is hidden until the leader says yes"
   await page.goto(`/runs/${today.id}`);
   await expect(page.getByRole("main")).toContainText("Test Area");
 
+  // Nobody could answer yet, so the page says so and has no button.
+  await expect(page.getByText("no leader of the club has signed up here yet", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ask to join" })).toHaveCount(0);
+
+  const leader = await signIn(page);
+  await makeLeader(club.id, leader.id);
   const runner = await signInElsewhere(browser);
   await runner.page.goto(`/runs/${today.id}`);
   await runner.page.getByRole("button", { name: "Ask to join" }).click();
   await expect(runner.page.getByText("Your request is waiting for the club leader")).toBeVisible();
   expect(await runner.page.content()).not.toContain(secret);
 
-  const leader = await signIn(page);
-  await makeLeader(club.id, leader.id);
   await page.goto(`/runs/${today.id}`);
   await expect(page.getByRole("listitem").filter({ hasText: runner.person.name })).toBeVisible();
   await page.getByRole("button", { name: "Say yes" }).click();

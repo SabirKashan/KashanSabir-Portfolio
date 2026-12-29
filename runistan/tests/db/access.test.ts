@@ -63,6 +63,7 @@ describe("row level security", () => {
       ).map((row) => row.name);
 
     const open = [
+      "club_has_leader",
       "count_challenge_members",
       "count_club_members",
       "get_challenge_report",
@@ -96,6 +97,7 @@ describe("row level security", () => {
         "join_team",
         "list_attendance",
         "list_club_members",
+        "list_my_runs",
         "list_my_team",
         "log_challenge_run",
         "register_club",

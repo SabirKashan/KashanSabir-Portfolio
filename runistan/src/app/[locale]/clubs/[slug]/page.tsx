@@ -16,7 +16,7 @@ import { getTranslate } from "@/i18n/server";
 import { claimClub, joinClub, leaveClub, takeBackClubClaim } from "@/lib/actions/clubs";
 import { getMyProfile, getUser } from "@/lib/auth";
 import { getClub, listCities, placeName, type Club } from "@/lib/data/places";
-import { countMembers, getMyClubStatus, getMyMembership } from "@/lib/data/club-claims";
+import { clubHasLeader, countMembers, getMyClubStatus, getMyMembership } from "@/lib/data/club-claims";
 import { listRuns, type Run } from "@/lib/data/runs";
 import { formatDayFromNow, formatTime, weekdayName } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
@@ -190,6 +190,15 @@ async function Membership({ club, path }: { club: Club; path: string }) {
       </AppLink>
     );
   }
+  // Someone who has already asked keeps the answer and the button to take it back.
+  if (!member && club.status === "approved" && !(await clubHasLeader(club.slug))) {
+    const hasPage = club.website ?? club.instagram ?? club.strava_club;
+    return (
+      <p className="panel p-4">
+        {t("club.noLeader")} {hasPage && t("club.noLeaderContact")}
+      </p>
+    );
+  }
   if (!user) {
     return (
       <AppLink href={`/sign-in?next=${encodeURIComponent(path)}`} className="button w-full">
@@ -214,7 +223,7 @@ async function Membership({ club, path }: { club: Club; path: string }) {
     return (
       <>
         <p className="mb-3">{t("club.nameFirst")}</p>
-        <AppLink href={`/settings?next=${encodeURIComponent(path)}`} className="button w-full">
+        <AppLink href={`/settings?next=${encodeURIComponent(localePath(t.locale, path))}`} className="button w-full">
           {t("club.addName")}
         </AppLink>
       </>
@@ -223,21 +232,24 @@ async function Membership({ club, path }: { club: Club; path: string }) {
   // The leaders see the city only after this form has said so, and never the city of someone under 18.
   const showsCity = me.is_adult === true && me.city_id !== null;
   return (
-    <ActionForm action={joinClub.bind(null, t.locale, club.id)} className="space-y-4">
-      <SelectField
-        form="join"
-        name="level"
-        label={t("club.yourLevel")}
-        empty={t("club.chooseLevel")}
-        required
-        defaultValue=""
-        options={joinLevels.map((level) => ({ value: level, label: t(`level.${level}`) }))}
-      />
-      <TextArea form="join" name="message" label={t("club.aboutYou")} hint={t("club.aboutYouHint")} maxLength={300} rows={3} dir="auto" />
-      {showsCity && <input type="hidden" name="city" value="yes" />}
-      <p className="text-sm text-soft">{t(showsCity ? "club.joinNoteCity" : "club.joinNote")}</p>
-      <Submit className="w-full">{t("club.join")}</Submit>
-    </ActionForm>
+    <details>
+      <summary className="button w-full">{t("club.join")}</summary>
+      <ActionForm action={joinClub.bind(null, t.locale, club.id)} className="panel mt-3 space-y-4 p-4">
+        <SelectField
+          form="join"
+          name="level"
+          label={t("club.yourLevel")}
+          empty={t("club.chooseLevel")}
+          required
+          defaultValue=""
+          options={joinLevels.map((level) => ({ value: level, label: t(`level.${level}`) }))}
+        />
+        <TextArea form="join" name="message" label={t("club.aboutYou")} hint={t("club.aboutYouHint")} maxLength={300} rows={3} dir="auto" />
+        {showsCity && <input type="hidden" name="city" value="yes" />}
+        <p className="text-sm text-soft">{t(showsCity ? "club.joinNoteCity" : "club.joinNote")}</p>
+        <Submit className="w-full">{t("club.sendRequest")}</Submit>
+      </ActionForm>
+    </details>
   );
 }
 

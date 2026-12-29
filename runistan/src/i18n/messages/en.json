@@ -26,8 +26,8 @@
     "addRace": "Add a race"
   },
   "time": {
-    "full": "{time} {part}",
-    "axis": "{time} {part}",
+    "full": "{time}\u00a0{part}",
+    "axis": "{time}\u00a0{part}",
     "about": "about {time}",
     "aboutShort": "About",
     "part": {
@@ -261,6 +261,7 @@
     "joinWomen": "Ask to join",
     "joinNote": "Other people who are coming will see your name.",
     "joinWomenNote": "The club leader sees your name and says yes or no.",
+    "noLeader": "This run is for women only, and no leader of the club has signed up here yet. So nobody could answer your request. Contact the club on its own page.",
     "signInNote": "You need to sign in first.",
     "leave": "I can't come",
     "takeBack": "Take my request back",
@@ -336,6 +337,9 @@
       "other": "{count} members"
     },
     "join": "Become a member",
+    "sendRequest": "Send my request",
+    "noLeader": "No leader of this club has signed up here yet, so nobody could answer a request to join.",
+    "noLeaderContact": "Contact the club on its own page. The link is further down.",
     "joinNote": "The club leaders see your name, these answers and how often you came to a run.",
     "youAreIn": "You are a member of this club",
     "leave": "Leave this club",
@@ -413,6 +417,11 @@
     "find": "Find my results",
     "waitingTitle": "Waiting for the admin",
     "settings": "Settings",
+    "myRuns": "My next runs",
+    "noRuns": "You have not said yes to a run yet.",
+    "myClubs": "My clubs",
+    "member": "You are a member",
+    "myChallenges": "My challenges",
     "shareText": "{name} on {site}",
     "description": "Race results and best times of {name}."
   },
@@ -440,7 +449,7 @@
     "listTitle": "Hour by hour",
     "prayerTitle": "Prayer times",
     "best": "Best",
-    "aqi": "AQI {aqi}",
+    "aqi": "AQI\u00a0{aqi}",
     "feelsLike": "Feels like {degrees}°C",
     "rainChance": "Rain {chance}%",
     "dark": "Dark",
@@ -524,6 +533,7 @@
     "handle": "Page address",
     "handleHint": "Your page is {url}",
     "club": "Club",
+    "clubHint": "This only shows on your page. To join a club, open its page and tap \"Become a member\".",
     "noClub": "No club",
     "adult": "Are you 18 or older?",
     "adultHint": "We store only yes or no. People under 18 cannot have a public page.",
@@ -1150,7 +1160,8 @@
     "today": "Run at {time}",
     "tomorrow": "{time} tomorrow",
     "stayIn": "Run indoors",
-    "noData": "No data now"
+    "noData": "No data now",
+    "now": "Now: {air}"
   },
   "about": {
     "title": "Running in Pakistan, all in one place",

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { claim, createClub, createRace, createResult, createWeeklyRun, sessionsOf, sql } from "./support/db";
+import { claim, createChallenge, createClub, createRace, createResult, createWeeklyRun, runChallenge, sessionsOf, sql } from "./support/db";
 import { linkFor, newEmail, signIn } from "./support/people";
 
 test("someone signs in from a run, gives a name, and joins the run", async ({ page }) => {
@@ -32,6 +32,43 @@ test("someone signs in from a run, gives a name, and joins the run", async ({ pa
   await page.context().clearCookies();
   await page.goto(link);
   await expect(page.getByText("This sign-in link is too old or was used before. Ask for a new one.")).toBeVisible();
+});
+
+test("the own page shows the next runs, the clubs and the challenges, and nobody else sees them", async ({ page, browser }) => {
+  const club = await createClub();
+  const run = await createWeeklyRun(club.id);
+  const [today, later] = await sessionsOf(run.id);
+  const challenge = await createChallenge();
+  const me = await signIn(page, { isPublic: true });
+  const path = `/r/${me.handle}`;
+  const main = page.getByRole("main");
+
+  await page.goto(path);
+  await expect(main).toContainText("You have not said yes to a run yet.");
+  await expect(page.getByRole("link", { name: "Find a club" })).toBeVisible();
+
+  await sql("insert into public.club_members (club_id, user_id, status) values ($1, $2, 'member')", [club.id, me.id]);
+  await runChallenge(challenge.id, me.id, 3);
+  await page.goto(`/runs/${later.id}`);
+  await page.getByRole("button", { name: "I'm coming" }).click();
+  await expect(page.getByText("You are coming", { exact: true })).toBeVisible();
+  await page.goto(`/runs/${today.id}`);
+  await page.getByRole("button", { name: "I'm coming" }).click();
+  await expect(page.getByText("You are coming", { exact: true })).toBeVisible();
+  await sql("update public.run_sessions set status = 'cancelled' where id = $1", [today.id]);
+
+  await page.goto(path);
+  await expect(main.getByRole("link", { name: run.title })).toHaveCount(2);
+  await expect(main.getByRole("link", { name: run.title }).first()).toContainText("Cancelled");
+  await expect(main.getByRole("link", { name: run.title }).last()).toContainText("You are coming");
+  await expect(main.getByRole("link", { name: club.name })).toContainText("You are a member");
+  await expect(main.getByRole("link", { name: challenge.name })).toContainText("6 days left");
+  await expect(page.getByRole("link", { name: "Find a club" })).toHaveCount(0);
+
+  const visitor = await (await browser.newContext()).newPage();
+  await visitor.goto(path);
+  await expect(visitor.getByRole("heading", { level: 1 })).toHaveText(me.name);
+  for (const secret of [run.title, club.name, challenge.name]) expect(await visitor.content()).not.toContain(secret);
 });
 
 test("a page is private until the runner makes it public", async ({ page, browser }) => {

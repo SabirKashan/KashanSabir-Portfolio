@@ -28,12 +28,17 @@ export async function AdminPage({ title, path, back, message, children }: AdminP
   const up = back ?? { href: "/admin", label: t("admin.back") };
   return (
     <Page nav="me" path={`/admin${path}`}>
-      {path !== "" && (
-        <AppLink href={up.href} className="link link-row">
-          {up.label}
-        </AppLink>
-      )}
-      <PageTitle>{title}</PageTitle>
+      <PageTitle
+        more={
+          path !== "" && (
+            <AppLink href={up.href} className="link link-row">
+              {up.label}
+            </AppLink>
+          )
+        }
+      >
+        {title}
+      </PageTitle>
       {message && (
         <div className="mb-5" role="status">
           <Notice tone="good">{message}</Notice>

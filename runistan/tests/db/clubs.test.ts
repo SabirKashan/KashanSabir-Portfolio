@@ -132,6 +132,46 @@ describe("club members", () => {
   });
 });
 
+describe("a club without a leader on the site", () => {
+  it("is known to everyone, and says nothing about who leads a club", async () => {
+    const leader = await createUser();
+    const has = (who: string | null, slug: string) => as(who, () => one("select public.club_has_leader($1) as yes", [slug]));
+    const slugOf = async (id: string) => (await one<{ slug: string }>("select slug from public.clubs where id = $1", [id])).slug;
+    const id = await createClub();
+    const slug = await slugOf(id);
+    expect(await has(null, slug)).toEqual({ yes: false });
+    await sql("insert into public.club_leaders (club_id, user_id) values ($1, $2)", [id, leader]);
+    expect(await has(null, slug)).toEqual({ yes: true });
+    // A club that waits for the admin stays unknown.
+    await sql("update public.clubs set status = 'pending' where id = $1", [id]);
+    expect(await has(null, slug)).toEqual({ yes: false });
+  });
+});
+
+describe("the runs of one person", () => {
+  it("are only their own, with the cancelled ones, and keep a hidden place hidden", async () => {
+    const [me, other] = [await createUser(), await createUser()];
+    const [open, women] = [await createWeeklyRun(await createClub()), await createWeeklyRun(await createClub({ womenOnly: true }))];
+    const [first] = await sessionsOf(open);
+    const [asked] = await sessionsOf(women);
+    const mine = (who: string) =>
+      as(who, () => sql("select id, status, my_status, meeting_point from public.list_my_runs() order by my_status"));
+    await as(me, () => sql("insert into public.rsvps (session_id, user_id) values ($1, $3), ($2, $3)", [first.id, asked.id, me]));
+
+    expect(await mine(other)).toEqual([]);
+    expect(await mine(me)).toMatchObject([
+      { id: first.id, my_status: "coming" },
+      { id: asked.id, my_status: "waiting_for_approval", meeting_point: null },
+    ]);
+    // The club stops the weekly run. Someone who said yes still gets to know.
+    await sql("update public.weekly_runs set active = false where id = $1", [open]);
+    expect(await mine(me)).toMatchObject([{ id: first.id, status: "cancelled" }, { id: asked.id }]);
+    await sql("update public.run_sessions set starts_at = now() - interval '3 hours' where id = $1", [first.id]);
+    expect(await mine(me)).toMatchObject([{ id: asked.id }]);
+    await expect(as(null, () => sql("select * from public.list_my_runs()"))).rejects.toThrow(/permission denied/);
+  });
+});
+
 describe("QR attendance", () => {
   it("counts with a fresh code, and not with an old or a wrong one", async () => {
     const [leader, runner] = [await createUser(), await createUser()];

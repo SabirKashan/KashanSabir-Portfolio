@@ -50,6 +50,13 @@ export const getChallenge = cache(async (slug: string): Promise<Challenge | null
 export const phaseOf = (challenge: Pick<Challenge, "starts_on" | "ends_on">, today: Day) =>
   today < challenge.starts_on ? "coming" : today > challenge.ends_on ? "over" : "on";
 
+/** The challenges that this person has joined, the newest first. */
+export async function listMyChallenges(userId: string): Promise<Challenge[]> {
+  const db = await getDb();
+  const found = await rows(db.from("challenge_members").select("challenge:challenges!inner (*)").eq("user_id", userId));
+  return found.map(({ challenge }) => challenge as Challenge).sort((a, b) => b.ends_on.localeCompare(a.ends_on));
+}
+
 export async function countJoined(challengeId: string): Promise<number> {
   const db = await getDb();
   const { data } = await db.rpc("count_challenge_members", { p_challenge_id: challengeId });

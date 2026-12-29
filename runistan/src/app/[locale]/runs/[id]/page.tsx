@@ -4,7 +4,7 @@ import { ActionForm } from "@/components/action-form";
 import { Submit } from "@/components/fields";
 import { AppLink, OutLink } from "@/components/link";
 import { BackField, Page, Section } from "@/components/page";
-import { RunTags, RunTime } from "@/components/run-card";
+import { answerKey, RunTags, RunTime } from "@/components/run-card";
 import { RunLeaderTools } from "@/components/run-leader-tools";
 import { WhatsAppButton } from "@/components/share";
 import { Fact, Facts, Name, Notice, Words } from "@/components/text";
@@ -12,6 +12,7 @@ import { getTranslate } from "@/i18n/server";
 import type { Translate } from "@/i18n/translate";
 import { joinRun, leaveRun } from "@/lib/actions/runs";
 import { getUser } from "@/lib/auth";
+import { clubHasLeader } from "@/lib/data/club-claims";
 import { cityName, listCities } from "@/lib/data/places";
 import { getRun, listPeopleComing, type Run } from "@/lib/data/runs";
 import { formatDay, formatDayFromNow, formatKm, formatPaceRange, formatTime } from "@/lib/format";
@@ -155,6 +156,7 @@ async function Answer({ run, signedIn, path, t }: { run: Run; signedIn: boolean;
   const mustAsk = run.women_only && !run.can_manage;
   const join = t(mustAsk ? "run.joinWomen" : "run.join");
   const note = t(mustAsk ? "run.joinWomenNote" : "run.joinNote");
+  if (mustAsk && run.my_status === null && !(await clubHasLeader(run.club_slug))) return <p>{t("run.noLeader")}</p>;
   if (!signedIn) {
     return (
       <>
@@ -169,17 +171,11 @@ async function Answer({ run, signedIn, path, t }: { run: Run; signedIn: boolean;
   }
 
   const status = run.my_status;
-  const said = {
-    coming: "run.youAreComing",
-    waiting_for_approval: "run.youAreWaiting",
-    approved: mustAsk ? "run.youAreApproved" : "run.youAreComing",
-    declined: "run.youAreDeclined",
-  } as const;
   const action = status === null ? joinRun : leaveRun;
   return (
     <>
       <p role="status" className={status === null ? "" : `mb-3 text-lg font-semibold ${status === "coming" || status === "approved" ? "text-good" : ""}`}>
-        {status !== null && t(said[status])}
+        {status !== null && t(answerKey(run, status))}
       </p>
       {status !== "declined" && (
         <ActionForm action={action.bind(null, t.locale, run.id)}>

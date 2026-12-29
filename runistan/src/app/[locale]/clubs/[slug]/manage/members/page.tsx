@@ -51,7 +51,7 @@ async function MemberRow({ person, clubId, isLastLeader }: { person: Member; clu
     <>
       <p className="flex flex-wrap items-center gap-2 text-lg font-semibold">
         {person.handle ? (
-          <AppLink href={`/r/${person.handle}`} className="link">
+          <AppLink href={`/r/${person.handle}`} className="link link-row">
             {name}
           </AppLink>
         ) : (

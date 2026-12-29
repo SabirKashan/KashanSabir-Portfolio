@@ -50,6 +50,12 @@ export async function listRuns(from: Date, to: Date, clubSlug?: string): Promise
   return rows(query as unknown as PromiseLike<{ data: Run[] | null; error: null }>);
 }
 
+/** The coming runs that this person said yes to or asked to join, also the cancelled ones. */
+export async function listMyRuns(): Promise<Run[]> {
+  const db = await getDb();
+  return rows(db.rpc("list_my_runs") as unknown as PromiseLike<{ data: Run[] | null; error: null }>);
+}
+
 export const getRun = cache(async (id: string): Promise<Run | null> => {
   if (!isId(id)) return null;
   const db = await getDb();

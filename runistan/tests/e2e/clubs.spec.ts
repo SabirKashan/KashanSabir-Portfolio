@@ -62,13 +62,16 @@ test("a runner becomes a member, and the leader manages the members", async ({ p
   await runner.page.goto(`/clubs/${club.slug}`);
   expect((await runner.page.goto(`/clubs/${club.slug}/manage`))!.status()).toBe(404);
   await runner.page.goto(`/clubs/${club.slug}`);
+  // The form opens with a tap, so the next run stays near the top.
+  await expect(runner.page.getByText("The club leaders see your name")).toBeHidden();
+  await runner.page.getByText("Become a member", { exact: true }).click();
   await expect(runner.page.getByText("The club leaders see your name")).toBeVisible();
   await runner.page.getByLabel("How much do you run?").selectOption("Beginner");
   await runner.page.getByLabel("Tell the leader about yourself").fill("Call me on 0300 1234567");
-  await runner.page.getByRole("button", { name: "Become a member" }).click();
+  await runner.page.getByRole("button", { name: "Send my request" }).click();
   await expect(runner.page.getByText("Take the phone number or email out")).toBeVisible();
   await runner.page.getByLabel("Tell the leader about yourself").fill("I run 5 km on Sundays");
-  await runner.page.getByRole("button", { name: "Become a member" }).click();
+  await runner.page.getByRole("button", { name: "Send my request" }).click();
   await expect(runner.page.getByText("Your request is waiting for the club leader")).toBeVisible();
 
   await page.goto(`/r/${leader.handle}`);
@@ -150,12 +153,47 @@ test("everyone has the same menu, and only a leader gets the box with their club
 
   await runner.page.goto(`/r/${runner.person.handle}`);
   await expect(runner.page.getByText("My club", { exact: true })).toHaveCount(0);
-  await runner.page.getByRole("link", { name: "Find a club" }).click();
-  await expect(runner.page).toHaveURL("/clubs");
+  await expect(runner.page.getByRole("link", { name: "Find a club" })).toHaveCount(0);
+  await expect(runner.page.getByRole("link", { name: club.name })).toContainText("Your request is waiting for the club leader");
 
   // Results left the menu, but they are one tap away from the races and at the foot of every page.
   await visitor.goto("/races");
   await visitor.getByRole("link", { name: "Find my results" }).click();
   await expect(visitor).toHaveURL("/results");
   await expect(visitor.getByRole("contentinfo").getByRole("link", { name: "Results" })).toBeVisible();
+});
+
+test("a club without a leader here takes no requests, and says why", async ({ page, browser }) => {
+  const club = await createClub();
+  await sql("update public.clubs set website = 'https://example.com' where id = $1", [club.id]);
+  const path = `/clubs/${club.slug}`;
+  const note = "No leader of this club has signed up here yet";
+  const runner = await signInElsewhere(browser);
+  for (const viewer of [page, runner.page]) {
+    await viewer.goto(path);
+    await expect(viewer.getByText(note, { exact: false })).toContainText("Contact the club on its own page.");
+    await expect(viewer.getByText("Become a member")).toHaveCount(0);
+  }
+  // Someone who asked before still sees the request and can take it back.
+  await sql("insert into public.club_members (club_id, user_id) values ($1, $2)", [club.id, runner.person.id]);
+  await runner.page.goto(path);
+  await runner.page.getByRole("button", { name: "Take my request back" }).click();
+  await expect(runner.page.getByText(note, { exact: false })).toBeVisible();
+
+  const leader = await signInElsewhere(browser);
+  await makeLeader(club.id, leader.person.id);
+  await page.goto(path);
+  await expect(page.getByRole("link", { name: "Become a member" })).toBeVisible();
+});
+
+test("someone without a name comes back to the club in Urdu", async ({ page, browser }) => {
+  const club = await createClub();
+  await makeLeader(club.id, (await signInElsewhere(browser)).person.id);
+  const me = await signIn(page);
+  await sql("update public.profiles set display_name = null where user_id = $1", [me.id]);
+  await page.goto(`/ur/clubs/${club.slug}`);
+  await page.getByRole("link", { name: "اپنا نام لکھیں" }).click();
+  await page.getByLabel("نام", { exact: true }).fill("Sana");
+  await page.getByRole("button", { name: "محفوظ کریں" }).click();
+  await expect(page).toHaveURL(`/ur/clubs/${club.slug}`);
 });

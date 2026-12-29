@@ -81,9 +81,9 @@ async function ReviewText({ review }: { review: Review }) {
   const t = await getTranslate();
   return (
     <>
-      <p className="flex flex-wrap justify-between gap-x-4 font-semibold">
+      <p className="flex flex-wrap items-center justify-between gap-x-4 font-semibold">
         {review.reviewer_handle ? (
-          <AppLink href={`/r/${review.reviewer_handle}`} className="link">
+          <AppLink href={`/r/${review.reviewer_handle}`} className="link link-row">
             <Name>{review.reviewer_name ?? t("profile.noName")}</Name>
           </AppLink>
         ) : (

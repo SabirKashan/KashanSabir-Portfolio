@@ -20,6 +20,17 @@ export async function RunTime({ run }: { run: Pick<Run, "starts_at" | "time_is_a
   );
 }
 
+/** What this visitor said to a run. A leader does not have to ask, so for a leader "approved" is just "coming". */
+export function answerKey(run: Pick<Run, "women_only" | "can_manage">, status: NonNullable<Run["my_status"]>) {
+  const said = {
+    coming: "run.youAreComing",
+    waiting_for_approval: "run.youAreWaiting",
+    approved: run.women_only && !run.can_manage ? "run.youAreApproved" : "run.youAreComing",
+    declined: "run.youAreDeclined",
+  } as const;
+  return said[status];
+}
+
 /** Cancelled, started, changed or women only. */
 export async function RunTags({ run, now }: { run: Run; now: Date }) {
   const t = await getTranslate();

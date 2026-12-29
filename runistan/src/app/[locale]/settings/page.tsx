@@ -56,6 +56,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/[locale
         <SelectField
           name="club"
           label={t("settings.club")}
+          hint={t("settings.clubHint")}
           empty={t("settings.noClub")}
           defaultValue={profile.club_id ?? ""}
           options={clubs.map((club) => ({ value: club.id, label: club.name }))}

@@ -33,7 +33,7 @@ async function CityRow({ city, plan, now }: { city: City; plan: BestTimePlan; no
   const next = hours[0];
   const facts = next
     ? [
-        next.aqi !== null && `${t(`bestTime.band.${airBand(next.aqi)}`)} ${t("bestTime.aqi", { aqi: next.aqi })}`,
+        next.aqi !== null && t("board.now", { air: `${t(`bestTime.band.${airBand(next.aqi)}`)} ${t("bestTime.aqi", { aqi: next.aqi })}` }),
         next.degrees !== null && t("bestTime.feelsLike", { degrees: next.degrees }),
       ].filter((fact) => fact !== false)
     : [];

@@ -64,7 +64,7 @@ export async function AskedBy({ person }: { person: { handle: string; display_na
   const name = person.display_name ?? t("profile.noName");
   return (
     <p>
-      {t("admin.askedBy")} {person.is_public ? <AppLink href={`/r/${person.handle}`} className="link"><Name>{name}</Name></AppLink> : <span className="font-semibold"><Name>{name}</Name></span>}{" "}
+      {t("admin.askedBy")} {person.is_public ? <AppLink href={`/r/${person.handle}`} className="link link-row"><Name>{name}</Name></AppLink> : <span className="font-semibold"><Name>{name}</Name></span>}{" "}
       <span className="inline-block text-soft">
         <Name>{person.handle}</Name>
       </span>
@@ -89,12 +89,12 @@ export async function ResultLine({ result }: { result: ShownResult }) {
   const t = await getTranslate();
   return (
     <>
-      <p className="flex justify-between gap-4 text-lg font-semibold">
+      <p className="flex items-center justify-between gap-4 text-lg font-semibold">
         <span className="min-w-0 [overflow-wrap:anywhere]">
           {result.hidden ? (
             <Name>{result.name}</Name>
           ) : (
-            <AppLink href={`/results/${result.id}`} className="link">
+            <AppLink href={`/results/${result.id}`} className="link link-row">
               <Name>{result.name}</Name>
             </AppLink>
           )}

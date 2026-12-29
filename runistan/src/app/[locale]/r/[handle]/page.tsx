@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Lanes } from "@/components/icons";
 import { AppLink } from "@/components/link";
 import { MyClub, myClubs } from "@/components/my-clubs";
+import { MyPlans } from "@/components/my-plans";
 import { Page, Section } from "@/components/page";
 import { ResultCard } from "@/components/result-card";
 import { ShareCard } from "@/components/share-card";
@@ -55,19 +56,19 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/r/[ha
           <Name>{name}</Name>
         </h1>
         <ul className="dots mt-2 text-mist">
-        {city && <li>{cityName(t.locale, city)}</li>}
-        {profile.club_slug && (
-          <li>
-            <AppLink href={`/clubs/${profile.club_slug}`} className="link">
-              <Name>{profile.club_name!}</Name>
-            </AppLink>
-          </li>
-        )}
+          {city && <li>{cityName(t.locale, city)}</li>}
+          {profile.club_slug && (
+            <li>
+              <AppLink href={`/clubs/${profile.club_slug}`} className="link link-row">
+                <Name>{profile.club_name!}</Name>
+              </AppLink>
+            </li>
+          )}
         </ul>
       </div>
       {profile.is_me && <OwnerBar isPublic={profile.is_public} />}
 
-      <section className="bib mt-5">
+      <section className={`bib ${profile.is_me ? "mt-10" : "mt-5"}`}>
         <p className="bib-number [&_.bib-unit]:text-2xl">
           <Big text={t("profile.racesFinished", { count: results.length })} number={String(results.length)} />
         </p>
@@ -118,7 +119,7 @@ const listWaiting = async () => {
   return user ? listMyWaitingResults(user.id) : [];
 };
 
-/** Only the runner sees this: whether the page is private, and the way to the settings. */
+/** Only the runner sees this: whether the page is private, the way to the settings, and what they have joined. */
 async function OwnerBar({ isPublic }: { isPublic: boolean }) {
   const [t, me, clubs] = await Promise.all([getTranslate(), getMyProfile(), myClubs()]);
   return (
@@ -142,25 +143,14 @@ async function OwnerBar({ isPublic }: { isPublic: boolean }) {
           </li>
         )}
       </ul>
-      <div className="mt-4 space-y-4">
-        {clubs.map((club) => (
-          <MyClub key={club.id} club={club} />
-        ))}
-        {clubs.length === 0 && (
-          <section className="panel p-4">
-            <h2 className="text-2xl">{t("clubs.title")}</h2>
-            <p className="mt-1 mb-3">{t("clubs.joinIn")}</p>
-            <div className="flex flex-wrap gap-2">
-              <AppLink href="/clubs" className="button">
-                {t("clubs.find")}
-              </AppLink>
-              <AppLink href="/clubs/new" className="button">
-                {t("nav.addClub")}
-              </AppLink>
-            </div>
-          </section>
-        )}
-      </div>
+      {clubs.length > 0 && (
+        <div className="mt-4 space-y-4">
+          {clubs.map((club) => (
+            <MyClub key={club.id} club={club} />
+          ))}
+        </div>
+      )}
+      <MyPlans leads={clubs.map(({ id }) => id)} />
     </div>
   );
 }
